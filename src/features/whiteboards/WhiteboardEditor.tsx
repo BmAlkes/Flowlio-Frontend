@@ -3,7 +3,9 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
 import { ArrowLeft, Check, CloudOff, ListPlus, Loader2 } from "lucide-react";
-import { CaptureUpdateAction, Excalidraw, hashElementsVersion, newElementWith, reconcileElements } from "@excalidraw/excalidraw";
+import { CaptureUpdateAction, Excalidraw, hashElementsVersion, newElementWith, reconcileElements, useHandleLibrary } from "@excalidraw/excalidraw";
+import { useDataScope } from "@/hooks/useDataScope";
+import { libraryAdapter } from "./library";
 import type { BinaryFileData, BinaryFiles, ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 import type { OrderedExcalidrawElement } from "@excalidraw/excalidraw/element/types";
 import "@excalidraw/excalidraw/index.css";
@@ -29,6 +31,12 @@ export function WhiteboardEditor({ board }: { board: Whiteboard }) {
   const { t, i18n } = useTranslation();
   const { resolvedTheme } = useTheme();
   const api = useRef<ExcalidrawImperativeAPI | null>(null);
+  // The library hook needs the editor as state: it installs items from "Add to Excalidraw" links
+  // (#addLibrary=… when libraries.excalidraw.com sends the person back) and keeps the library saved.
+  const [editorApi, setEditorApi] = useState<ExcalidrawImperativeAPI | null>(null);
+  const scope = useDataScope();
+  const adapter = useMemo(() => libraryAdapter(scope), [scope]);
+  useHandleLibrary({ excalidrawAPI: editorApi, adapter });
   const revision = useRef(board.revision);
   const savedFiles = useRef(new Set(Object.keys(board.files)));
   const savedHash = useRef(hashElementsVersion(board.elements as unknown as OrderedExcalidrawElement[]));
@@ -202,7 +210,7 @@ export function WhiteboardEditor({ board }: { board: Whiteboard }) {
       </div>
       <div className="relative min-h-0 flex-1" dir="ltr">
         <Excalidraw
-          excalidrawAPI={editor => { api.current = editor; }}
+          excalidrawAPI={editor => { api.current = editor; setEditorApi(editor); }}
           initialData={initialData}
           onChange={onChange}
           viewModeEnabled={!board.canEdit}

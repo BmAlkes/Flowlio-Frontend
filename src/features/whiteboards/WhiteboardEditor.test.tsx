@@ -1,4 +1,5 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { useEffect, useState } from "react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router";
@@ -13,24 +14,29 @@ const state = vi.hoisted(() => ({
   save: vi.fn(),
   revision: vi.fn(),
   post: vi.fn(),
+  library: null as unknown,
 }));
+vi.mock("@/hooks/useDataScope", () => ({ useDataScope: () => "org-a" }));
 
 vi.mock("@excalidraw/excalidraw/index.css", () => ({}));
 vi.mock("@excalidraw/excalidraw", () => ({
   CaptureUpdateAction: { NEVER: "NEVER", IMMEDIATELY: "IMMEDIATELY" },
+  useHandleLibrary: (options: unknown) => { state.library = options; },
   hashElementsVersion: (elements: Scene) => elements.map(e => `${e.id}:${e.version}`).join("|"),
   reconcileElements: (_local: Scene, remote: Scene) => remote,
   newElementWith: (element: Scene[number], changes: Record<string, unknown>) => ({ ...element, ...changes, version: element.version + 1 }),
   Excalidraw: (props: Record<string, any>) => {
     state.props = props;
-    props.excalidrawAPI({
+    // Like the real editor: one API object, handed over once, after mount.
+    const [api] = useState(() => ({
       getSceneElementsIncludingDeleted: () => state.scene,
       getSceneElements: () => state.scene.filter(e => !e.isDeleted),
       getAppState: () => ({ viewBackgroundColor: "#ffffff", selectedElementIds: state.selected }),
       getFiles: () => ({}),
       updateScene: ({ elements }: { elements: Scene }) => { state.scene = elements; },
       addFiles: vi.fn(),
-    });
+    }));
+    useEffect(() => { props.excalidrawAPI(api); }, [api]);
     return <div data-testid="canvas" data-view-mode={String(props.viewModeEnabled)} />;
   },
 }));
@@ -94,4 +100,14 @@ it("turns selected sticky notes into tasks of the board's project and paints the
   expect(state.post).toHaveBeenCalledWith("/tasks/create", { title: "Criar landing page", description: "com formulário", projectId: "p1" });
   expect(state.scene.find(e => e.id === "n1")?.backgroundColor).toBe("#b2f2bb");
   expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("installs and keeps whiteboard libraries for the organization", async () => {
+  render(<MemoryRouter><WhiteboardEditor board={board()} /></MemoryRouter>);
+  await waitFor(() => expect((state.library as { excalidrawAPI: unknown }).excalidrawAPI).not.toBeNull());
+  const options = state.library as { excalidrawAPI: unknown; adapter: { load: () => unknown; save: (data: { libraryItems: unknown[] }) => void } };
+  expect(options.excalidrawAPI).not.toBeNull();
+  options.adapter.save({ libraryItems: [{ id: "lib-1" }] });
+  expect(localStorage.getItem("flowlio:whiteboard-library:org-a")).toBe('[{"id":"lib-1"}]');
+  expect(options.adapter.load()).toEqual({ libraryItems: [{ id: "lib-1" }] });
 });
