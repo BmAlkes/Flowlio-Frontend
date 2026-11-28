@@ -8,7 +8,7 @@ import { ImportData } from "@/components/settings/ImportData";
 
 const SettingPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <AuditSettingsLink />
       <SettingsHeader organizationSettings={<><CurrencySettings /><WhatsAppSettings /></>} />
       <ImportData />

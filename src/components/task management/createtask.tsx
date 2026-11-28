@@ -996,5 +996,5 @@ export const CreateTask = ({
   }
 
   // Normal page mode
-  return <PageWrapper className="mt-6 p-6 relative">{content}</PageWrapper>;
+  return <PageWrapper className="relative">{content}</PageWrapper>;
 };

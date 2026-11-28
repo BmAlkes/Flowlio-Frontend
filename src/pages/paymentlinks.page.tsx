@@ -24,7 +24,7 @@ export const PaymentLinksPage = () => {
 
   if (!hasAccess) {
     return (
-      <Box className="px-2">
+      <Box>
         <Center className="min-h-[60vh] flex-col gap-4 p-8">
           <div className="p-4 rounded-full bg-red-100">
             <Lock className="w-12 h-12 text-red-600" />
@@ -50,7 +50,7 @@ export const PaymentLinksPage = () => {
   }
 
   return (
-    <Box className="px-2">
+    <Box>
       <PaymentLinksHeader />
     </Box>
   );

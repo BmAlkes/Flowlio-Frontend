@@ -42,7 +42,7 @@ export const ViewerProjectView = () => {
 
   if (isLoading) {
     return (
-      <PageWrapper className="mt-6 p-6">
+      <PageWrapper>
         {/* Header Skeleton */}
         <Box className="flex items-center justify-between mb-6">
           <Box className="flex items-center gap-4">
@@ -119,7 +119,7 @@ export const ViewerProjectView = () => {
 
   if (error || !projectData?.data) {
     return (
-      <PageWrapper className="mt-6 p-6">
+      <PageWrapper>
         <Box className="bg-red-50 border border-red-200 rounded-lg p-6">
           <p className="text-red-600 text-center">
             {error?.message || t("projects.projectNotFound")}
@@ -174,7 +174,7 @@ export const ViewerProjectView = () => {
   };
 
   return (
-    <PageWrapper className="mt-6 p-6">
+    <PageWrapper>
       {/* Header */}
       <Box className="flex items-center justify-between mb-6">
         <Box className="flex items-center gap-4">

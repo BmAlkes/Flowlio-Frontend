@@ -128,7 +128,7 @@ const ClientDashboardPage = () => {
   const firstName = userData?.user?.name?.split(" ")[0] || "";
 
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       <Stack className="gap-1 p-6">
         <h1 className="text-3xl max-sm:text-xl font-medium text-foreground">
           {firstName ? `Welcome back, ${firstName}` : "Welcome back"}

@@ -47,7 +47,7 @@ export const ViewDetails = () => {
 
   if (!organizationId) {
     return (
-      <PageWrapper className="mt-6 px-4 sm:px-6">
+      <PageWrapper>
         <DetailsPageSkeleton withSidebar withTabs={false} />
       </PageWrapper>
     );
@@ -55,7 +55,7 @@ export const ViewDetails = () => {
 
   if (isLoading) {
     return (
-      <PageWrapper className="mt-6 px-4 sm:px-6">
+      <PageWrapper>
         <DetailsPageSkeleton withSidebar withTabs={false} />
       </PageWrapper>
     );
@@ -63,7 +63,7 @@ export const ViewDetails = () => {
 
   if (error || !companyDetails) {
     return (
-      <PageWrapper className="mt-6 px-4 sm:px-6">
+      <PageWrapper>
         <div className="flex flex-col items-center justify-center min-h-64 gap-4">
           <p className="text-destructive-foreground">Error loading company details</p>
           <Button
@@ -77,7 +77,7 @@ export const ViewDetails = () => {
   }
 
   return (
-    <PageWrapper className="mt-6 px-4 sm:px-6">
+    <PageWrapper>
       <Box
         className="flex items-center gap-2 w-fit cursor-pointer transition-all duration-300 hover:bg-muted rounded-full hover:p-2 mt-4"
         onClick={() => navigate(-1)}

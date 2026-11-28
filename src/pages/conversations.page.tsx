@@ -81,8 +81,8 @@ export default function ConversationsPage() {
   };
 
   return (
-    <div className="flex min-h-[calc(100dvh-6rem)] flex-wrap overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      <nav aria-label={t("conversations.title")} className="flex max-h-[calc(100dvh-6rem)] min-w-0 flex-[1_1_240px] flex-col border-e border-border bg-muted/20 md:max-w-[280px]">
+    <div className="flex min-h-[calc(100dvh-8rem)] flex-wrap overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <nav aria-label={t("conversations.title")} className="flex max-h-[calc(100dvh-8rem)] min-w-0 flex-[1_1_240px] flex-col border-e border-border bg-muted/20 md:max-w-[280px]">
         <div className="flex items-center gap-2 px-4 pb-2 pt-4">
           <h1 className="flex items-center gap-2 text-xl font-bold"><MessagesSquare className="size-5 text-[#1797b9]" aria-hidden="true" />{t("conversations.title")}</h1>
           {opening && <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label={t("conversations.loading")} />}
@@ -138,7 +138,7 @@ export default function ConversationsPage() {
         </div>
       </nav>
 
-      <main className="flex max-h-[calc(100dvh-6rem)] min-w-0 flex-[999_1_480px] flex-col">
+      <main className="flex max-h-[calc(100dvh-8rem)] min-w-0 flex-[999_1_480px] flex-col">
         {!selectedId ? (
           <div className="m-auto flex max-w-sm flex-col items-center gap-2 p-8 text-center">
             <MessagesSquare className="size-10 text-[#1797b9]" aria-hidden="true" />
@@ -176,7 +176,7 @@ export default function ConversationsPage() {
       </main>
 
       {thread && selected.data && (
-        <aside aria-label={t("conversations.thread")} className="max-h-[calc(100dvh-6rem)] min-w-0 flex-[1_1_300px] overflow-y-auto border-s border-border bg-muted/10 md:max-w-[360px]">
+        <aside aria-label={t("conversations.thread")} className="max-h-[calc(100dvh-8rem)] min-w-0 flex-[1_1_300px] overflow-y-auto border-s border-border bg-muted/10 md:max-w-[360px]">
           <ThreadView messageId={thread} conversation={selected.data} onClose={() => setThread(null)} />
         </aside>
       )}

@@ -3,7 +3,7 @@ import { ViewerSupportHeader } from "@/components/viewer section/viewer support/
 
 const ViewerSupportsPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <ViewerSupportHeader />
     </Box>
   );

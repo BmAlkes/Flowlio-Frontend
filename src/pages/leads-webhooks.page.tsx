@@ -9,8 +9,8 @@ const LeadsWebhooksPage = () => {
   const navigate = useNavigate();
 
   return (
-    <Box className="px-2">
-      <PageWrapper className="mt-6">
+    <Box>
+      <PageWrapper>
         <div className="px-4 py-6">
           <button
             onClick={() => navigate("/dashboard/leads")}

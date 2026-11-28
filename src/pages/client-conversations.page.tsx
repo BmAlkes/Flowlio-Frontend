@@ -39,7 +39,7 @@ export default function ClientConversationsPage() {
   const data = sidebar.data;
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-5 p-4 md:p-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-5">
       <nav aria-label={t("conversations.title")} className="flex min-w-0 flex-[1_1_260px] flex-col gap-3 md:max-w-[320px]">
         <h1 className="flex items-center gap-2 text-2xl font-bold"><MessagesSquare className="size-6 text-[#1797b9]" aria-hidden="true" />{t("conversations.title")}</h1>
         <p className="text-sm text-muted-foreground">{t("conversations.portalHint")}</p>

@@ -173,7 +173,7 @@ export function WhiteboardEditor({ board }: { board: Whiteboard }) {
   };
 
   return (
-    <div className="flex h-[calc(100dvh-4.5rem)] min-h-[480px] flex-col">
+    <div className="flex h-[calc(100dvh-8rem)] min-h-[480px] flex-col overflow-hidden rounded-xl border border-border">
       <div className="flex flex-wrap items-center gap-2 border-b border-border bg-background px-3 py-2">
         <Button asChild variant="ghost" size="sm"><Link to="/dashboard/whiteboards" aria-label={t("whiteboards.back")}><ArrowLeft className="size-4" aria-hidden="true" /></Link></Button>
         <Input

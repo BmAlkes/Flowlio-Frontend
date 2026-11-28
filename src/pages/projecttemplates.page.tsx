@@ -3,7 +3,7 @@ import { PageWrapper } from "@/components/common/pagewrapper";
 
 const ProjectTemplatesPage = () => {
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       <ProjectTemplatesManager />
     </PageWrapper>
   );

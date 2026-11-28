@@ -58,7 +58,7 @@ export default function TaskAutomationsPage() {
   const forbidden = (rules.error as { response?: { status?: number } } | null)?.response?.status === 403;
 
   return (
-    <div className="px-2">
+    <div>
       <AutomationNavigation />
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>

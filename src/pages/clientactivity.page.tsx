@@ -11,7 +11,7 @@ const ClientActivityPage = () => {
   const clientId = userData?.user?.clientId;
 
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       <Stack className="gap-1 p-6 mb-6">
         <h1 className="text-2xl font-bold text-foreground">{t("activity.title")}</h1>
         <p className="text-muted-foreground">
