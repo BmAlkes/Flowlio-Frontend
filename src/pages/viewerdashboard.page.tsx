@@ -234,7 +234,7 @@ const ViewerDashboardPage = () => {
 
   return (
     <SkeletonWrapper isLoading={isAnyLoading} skeleton={<DashboardSkeleton />}>
-      <Stack className="pt-5 gap-3 px-2">
+      <Stack className="gap-3">
         <Stats
           isViewer={true}
           stats={stats}

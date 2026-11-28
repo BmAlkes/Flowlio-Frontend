@@ -5,7 +5,7 @@ import { useUser } from "@/providers/user.provider";
 const SuperAdminSettingsPage = () => {
   const { data } = useUser();
   return (
-    <Box className="px-2">
+    <Box>
       <SuperAdminSettingsHeader user={data?.user} />
     </Box>
   );

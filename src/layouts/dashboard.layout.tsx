@@ -93,7 +93,7 @@ export const DashboardLayout = () => {
         <SidebarInset className="bg-transparent overflow-auto">
           <HorizontalNavbar />
           <TrialBanner />
-          <Box className="pb-2">
+          <Box className="px-4 pb-8 pt-5">
             <ErrorBoundary section="this page" resetKey={location.pathname}>
               <Outlet />
             </ErrorBoundary>

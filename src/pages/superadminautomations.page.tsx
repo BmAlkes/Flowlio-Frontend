@@ -36,7 +36,7 @@ const SuperAdminAutomationsPage = () => {
   };
 
   return (
-    <Box className="px-2">
+    <Box>
       <Stack className="gap-1 mb-6">
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
           <Zap className="h-6 w-6" />

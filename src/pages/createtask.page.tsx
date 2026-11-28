@@ -3,7 +3,7 @@ import { Box } from "@/components/ui/box";
 
 const CreateTaskPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <CreateTask />
     </Box>
   );

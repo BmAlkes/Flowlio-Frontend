@@ -160,7 +160,7 @@ export const TaskManagementHeader = () => {
     : t("tasksLayout.nAssignees", { count: selectedUsers.length });
 
   return (
-    <PageWrapper className="mt-6 p-4 tasks-workspace">
+    <PageWrapper className="tasks-workspace">
       <div className="flex flex-col gap-5 py-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-1">

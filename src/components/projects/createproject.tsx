@@ -427,7 +427,7 @@ export const CreateProject = () => {
   });
 
   return (
-    <PageWrapper className="mt-6 p-6">
+    <PageWrapper>
       <Box
         className="flex items-center gap-2 w-20 cursor-pointer transition-all duration-300  hover:bg-muted rounded-full hover:p-2 "
         onClick={() => navigate(-1)}

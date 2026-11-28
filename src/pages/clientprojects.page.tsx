@@ -303,7 +303,7 @@ const ClientProjectsPage = () => {
   ];
 
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       <Stack className="gap-1 p-6 mb-6">
         <h1 className="text-2xl font-medium text-foreground">{t("projects.myProjects")}</h1>
         <p className="text-muted-foreground">

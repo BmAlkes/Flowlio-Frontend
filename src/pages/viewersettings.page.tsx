@@ -4,7 +4,7 @@ import { ViewerSettingsHeader } from "@/components/viewer section/viewer setting
 
 const ViewerSettingsPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <ViewerSettingsHeader />
       <Box className="px-8 max-md:px-3 pb-8">
         <PrivacySettings />

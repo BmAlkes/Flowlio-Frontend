@@ -262,7 +262,7 @@ const ClientProposalsPage = () => {
   ];
 
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       <Stack className="gap-1 p-6 mb-6">
         <Box className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-[#0c89af]/10">

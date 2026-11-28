@@ -3,7 +3,7 @@ import { Box } from "@/components/ui/box";
 
 const ClientManagementPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <ClientManagementHeader />
     </Box>
   );

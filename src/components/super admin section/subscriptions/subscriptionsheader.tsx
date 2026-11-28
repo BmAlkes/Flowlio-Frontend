@@ -866,7 +866,7 @@ export const SubscriptionsHeader = () => {
   // Show loading state
   if (loading && fetchedPlans.length === 0) {
     return (
-      <PageWrapper className="mt-6 px-4 py-8">
+      <PageWrapper>
         <Stack className="gap-1 mb-8">
           <h1 className="text-foreground text-2xl font-medium max-md:text-lg">
             {t("superadmin.subscriptions.title", "Subscription Management")}
@@ -880,7 +880,7 @@ export const SubscriptionsHeader = () => {
   // Show error state
   if (error) {
     return (
-      <PageWrapper className="mt-6 px-4 py-6">
+      <PageWrapper>
         <Stack className="gap-1">
           <h1 className="text-foreground text-2xl font-medium max-md:text-lg">
             {t("superadmin.subscriptions.title", "Subscription Management")}
@@ -894,7 +894,7 @@ export const SubscriptionsHeader = () => {
   }
 
   return (
-    <PageWrapper className="mt-6 px-4 py-6">
+    <PageWrapper>
       <Stack className="gap-1 ">
         <h1 className="text-foreground text-2xl font-medium max-md:text-lg">
           {t("superadmin.subscriptions.title", "Subscription Management")}

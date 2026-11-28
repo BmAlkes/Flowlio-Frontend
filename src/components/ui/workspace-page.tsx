@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export const workspacePage = "workspace-canvas mx-auto w-full max-w-[1600px] space-y-5 px-3 py-6 text-foreground sm:px-6";
+export const workspacePage = "workspace-canvas mx-auto w-full max-w-[1600px] space-y-5 text-foreground";
 export const workspacePanel = "workspace-panel rounded-xl border border-slate-200/80 bg-card shadow-[0_2px_8px_rgba(15,45,75,0.025)] dark:border-border";
 export const workspaceToolbar = `${workspacePanel} flex flex-wrap items-end gap-4 p-4 [&_label]:space-y-2`;
 

@@ -386,7 +386,7 @@ export const CommentsPage = () => {
   const totalPages = tab === "comments" ? commentsTotalPages : interactionsTotalPages;
 
   return (
-    <ComponentWrapper className="p-6 mt-6">
+    <ComponentWrapper className="p-4 sm:p-6">
       {/* Header */}
       <Box className="mb-6">
         <h1 className="text-3xl font-medium capitalize">Comments Feed</h1>

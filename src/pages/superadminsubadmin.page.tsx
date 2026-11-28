@@ -3,7 +3,7 @@ import { Box } from "@/components/ui/box";
 
 const SuperAdminSubAdminPage = () => {
   return (
-    <Box className=" px-w">
+    <Box>
       <SubAdminHeader />
     </Box>
   );

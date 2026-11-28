@@ -272,7 +272,7 @@ const SuperAdminDemoAccountsPage = () => {
   };
 
   return (
-    <Stack className="pt-5 gap-3 px-2">
+    <Stack className="gap-3">
       <Box className="bg-card rounded-xl p-6 shadow-sm border border-border overflow-hidden">
         <div className="mb-6 flex items-center justify-between">
           <div>

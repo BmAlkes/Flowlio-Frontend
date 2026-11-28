@@ -251,7 +251,7 @@ const SuperAdminAIMonitoringPage = () => {
   const isRemoving = removeLimitMutation.isPending;
 
   return (
-    <Stack className="pt-5 gap-4 px-2">
+    <Stack className="gap-4">
       <Box className="bg-card rounded-xl p-6 shadow-sm border border-border">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>

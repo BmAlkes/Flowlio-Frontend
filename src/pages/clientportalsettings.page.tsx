@@ -12,7 +12,7 @@ import { ClientBillingSettings } from "@/components/client management/clientbill
  */
 const ClientPortalSettingsPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <ViewerSettingsHeader />
       <Stack className="px-8 max-md:px-3 pb-8">
         <ClientBillingSettings />

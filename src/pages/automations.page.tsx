@@ -252,7 +252,7 @@ const AutomationsPage = () => {
   const getScheduleHour = (key: AutomationKey) => getEntry(key)?.scheduleHourUtc ?? null;
 
   return (
-    <Box className="px-2">
+    <Box>
       <AutomationNavigation />
       <Stack className="gap-1 mb-6">
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">

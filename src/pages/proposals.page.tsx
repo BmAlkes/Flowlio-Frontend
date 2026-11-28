@@ -298,7 +298,7 @@ const OrgProposalsPage = () => {
 
   if (!hasAccess) {
     return (
-      <Box className="px-2">
+      <Box>
         <Center className="min-h-[60vh] flex-col gap-4 p-8">
           <div className="p-4 rounded-full bg-red-100">
             <Lock className="w-12 h-12 text-red-600" />
@@ -318,7 +318,7 @@ const OrgProposalsPage = () => {
   }
 
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       {/* ── Header ── */}
       <Flex className="items-center justify-between px-6 py-5 flex-wrap gap-3">
         <Box>
