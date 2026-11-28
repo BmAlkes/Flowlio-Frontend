@@ -122,7 +122,7 @@ export const ProjectView = () => {
 
   if (projectLoading) {
     return (
-      <PageWrapper className="mt-6 p-6">
+      <PageWrapper>
         {/* Header Skeleton */}
         <Box className="flex items-center justify-between mb-6">
           <Box className="flex items-center gap-4">
@@ -218,7 +218,7 @@ export const ProjectView = () => {
 
   if (error || !projectData?.data) {
     return (
-      <PageWrapper className="mt-6 p-6">
+      <PageWrapper>
         <Box className="bg-red-50 border border-red-200 rounded-lg p-6">
           <p className="text-red-600 text-center">
             {error?.message || t("projects.projectNotFound")}
@@ -369,7 +369,7 @@ export const ProjectView = () => {
   const projectComments = commentsData?.data || [];
 
   return (
-    <PageWrapper className="mt-4 min-w-0 border-0 bg-transparent p-3 sm:p-5 lg:p-6">
+    <PageWrapper className="min-w-0 border-0 bg-transparent p-0 sm:p-0">
       {/* Header */}
       <Box className="mb-5 flex min-w-0 items-center gap-3">
           <Button

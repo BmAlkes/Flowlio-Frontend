@@ -3,7 +3,7 @@ import { UserManagementHeader } from "@/components/usermanagement/usermanagement
 
 const UserManagementPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <UserManagementHeader />
     </Box>
   );

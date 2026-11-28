@@ -8,7 +8,7 @@ const SupportPage = () => {
     document.title = "Support - Flowlio";
   }, []);
   return (
-    <Box className="px-2">
+    <Box>
       <SupportHeader />
     </Box>
   );

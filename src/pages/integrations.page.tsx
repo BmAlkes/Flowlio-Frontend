@@ -41,7 +41,7 @@ const IntegrationsPage = () => {
   };
 
   return (
-    <Box className="px-2">
+    <Box>
       <Stack className="gap-1 mb-6">
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
           <PlugZap className="h-6 w-6" />

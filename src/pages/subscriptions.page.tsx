@@ -93,7 +93,7 @@ const SubscriptionsPage = () => {
 
   if (loading && (!subscriptionData || !plansData)) {
     return (
-      <ComponentWrapper className="bg-background p-8 mt-5">
+      <ComponentWrapper className="bg-background p-4 sm:p-6">
         <DetailsPageSkeleton withSidebar={false} withTabs={false} />
         <Stack className="mt-10 gap-4">
           <CardSkeleton />
@@ -106,7 +106,7 @@ const SubscriptionsPage = () => {
 
   if (subscriptionError || plansError) {
     return (
-      <ComponentWrapper className="bg-background p-8 mt-5">
+      <ComponentWrapper className="bg-background p-4 sm:p-6">
         <ErrorState
           title="Subscription Load Failed"
           message="We couldn't retrieve your subscription details. This might be a temporary connection issue."
@@ -331,7 +331,7 @@ const SubscriptionsPage = () => {
   };
 
   return (
-    <ComponentWrapper className="bg-background p-8 mt-5">
+    <ComponentWrapper className="bg-background p-4 sm:p-6">
       <Center className="flex-col max-md:pb-10">
         <Stack className="text-center justify-center items-center px-4 max-sm:mt-5">
           <Flex className="text-center text-foreground font-[100] max-w-2xl max-sm:w-full text-4xl max-sm:text-3xl">

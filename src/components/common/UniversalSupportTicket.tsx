@@ -118,7 +118,7 @@ export const UniversalSupportTicket: FC<UniversalSupportTicketProps> = ({
     user?.user.role === "superadmin" || user?.user.role === "subadmin";
 
   return (
-    <PageWrapper className="mt-6 pb-24">
+    <PageWrapper className="pb-24">
       {/* Header Section */}
       <Flex className="justify-between items-end mb-10 border-b border-border pb-8 px-4">
         <Stack className="gap-2">

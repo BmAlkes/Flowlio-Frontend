@@ -3,7 +3,7 @@ import { MyProjectsHeader } from "@/components/viewer section/my projects/myproj
 
 const ViewermyProjectsPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <MyProjectsHeader />
     </Box>
   );

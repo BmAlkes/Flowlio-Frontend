@@ -6,7 +6,7 @@ import { Outlet } from "react-router";
 
 export const AuthenticationLayout = () => {
   return (
-    <PageWrapper className="p-0 border-none flex items-center justify-center">
+    <PageWrapper className="p-0 sm:p-0 min-h-screen border-none flex items-center justify-center">
       <Flex className="size-full px-10 justify-between max-md:px-0">
         <Center className="relative w-1/2 p-2 h-full max-lg:hidden">
           <img

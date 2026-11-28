@@ -3,7 +3,7 @@ import { Box } from "@/components/ui/box";
 
 const SuperAdminSupportTicketPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <SupportTicketsHeader />
     </Box>
   );

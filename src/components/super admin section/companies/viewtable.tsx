@@ -95,7 +95,7 @@ export const ViewTable = ({ users }: ViewTableProps) => {
   }));
 
   return (
-    <PageWrapper className="bg-card border-none w-full min-h-full p-0">
+    <PageWrapper className="bg-card border-none w-full min-h-full p-0 sm:p-0">
       <h1 className="text-foreground text-xl max-sm:text-lg font-medium p-4 pb-0">
         Employees ({users.length})
       </h1>

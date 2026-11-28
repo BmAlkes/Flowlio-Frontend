@@ -113,7 +113,7 @@ export const MyTaskHeader = () => {
   const filteredTasks = convertViewerTasksToTasks(filteredViewerTasks);
 
   return (
-    <PageWrapper className="mt-6 p-4">
+    <PageWrapper>
       <Stack className="gap-4 py-2">
         <Center className="justify-between max-sm:flex-col max-sm:items-start gap-2">
           <Stack className="gap-1">

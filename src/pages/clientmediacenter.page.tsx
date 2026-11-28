@@ -4,7 +4,7 @@ import { ClientMediaCenter } from "../components/client management/clientmediace
 
 const ClientMediaCenterPage: React.FC = () => {
   return (
-    <PageWrapper className="p-6 mx-2 my-6">
+    <PageWrapper>
       <ClientMediaCenter />
     </PageWrapper>
   );

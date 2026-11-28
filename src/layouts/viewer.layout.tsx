@@ -96,7 +96,7 @@ export const ViewerLayout = () => {
         <AppSidebar navItems={navItems} />
         <SidebarInset className="bg-transparent overflow-auto">
           <HorizontalNavbar />
-          <Box className="pb-2">
+          <Box className="px-4 pb-8 pt-5">
             <ErrorBoundary section="this page" resetKey={location.pathname}>
               <Outlet />
             </ErrorBoundary>

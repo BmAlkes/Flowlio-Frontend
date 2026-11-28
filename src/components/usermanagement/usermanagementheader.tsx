@@ -28,7 +28,7 @@ export const UserManagementHeader = () => {
   );
 
   return (
-    <PageWrapper className="mt-6">
+    <PageWrapper>
       {/* Debug Info - Remove this in production */}
       {/* {process.env.NODE_ENV === "development" && (
         <div className="mb-4 p-4 bg-muted rounded-lg text-sm">

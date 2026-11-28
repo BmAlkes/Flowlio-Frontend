@@ -20,7 +20,7 @@ export function OperationsContent({ data, refresh, refreshing=false }: { data:Op
   const [copyError,setCopyError]=useState(false);
   const [source,setSource]=useState("all");
   const events=data.events.filter(event=>source==="all" || event.source===source);
-  return <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 text-foreground">
+  return <main className="mx-auto max-w-6xl space-y-6 text-foreground">
     <WorkspaceHeader icon={Activity} title={t("operations.title")} description={t("operations.window")} actions={<Button variant="outline" onClick={refresh} disabled={refreshing}><RefreshCw aria-hidden="true" className="size-4" />{t("operations.refresh")}</Button>} />
     {data.alerts.length>0 && <div role="status" className="my-5 flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-sm"><AlertTriangle className="size-5 shrink-0 text-amber-600"/><div><p className="font-medium">{t("operations.attention")}</p><p className="mt-1 text-muted-foreground">{t("operations.action")}</p></div></div>}
     <div className="grid gap-4 sm:grid-cols-3">

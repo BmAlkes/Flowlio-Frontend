@@ -222,7 +222,7 @@ const RevenuePage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 space-y-5 p-4 md:p-8 pt-6">
+    <div className="flex-1 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
