@@ -10,7 +10,7 @@ import { GroupIcon, TaskManagementIcon } from "@/components/customeIcons";
 import { MessageCircleQuestion, MessageCircleMore, Inbox, PlugZap } from "lucide-react";
 import type { NavItem } from "@/components/admin/appsidebar";
 import { BadgeDollarSign, TrendingUp } from "lucide-react";
-import { FolderOpen, ListTodo, FileText, Zap, Activity, History, PenTool } from "lucide-react";
+import { FolderOpen, ListTodo, FileText, Zap, Activity, History, PenTool, ChartPie } from "lucide-react";
 
 // Client portal – project / tasks / invoices / media + self-service profile (PUT /user/profile)
 const clientNavItems: NavItem[] = [
@@ -132,6 +132,11 @@ const operatorNavItems: NavItem[] = [
     icon: React.createElement(PenTool),
   },
   {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
+  },
+  {
     url: "/dashboard/time-tracking",
     title: "timeTracking",
     icon: React.createElement(Clock),
@@ -189,6 +194,11 @@ const userNavItems: NavItem[] = [
     title: "whiteboards",
     url: "/dashboard/whiteboards",
     icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
   },
   {
     url: "/dashboard/time-tracking",
@@ -263,6 +273,11 @@ const userOrgOwnerNavItems: NavItem[] = [
     title: "whiteboards",
     url: "/dashboard/whiteboards",
     icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
   },
   {
     url: "/dashboard/time-tracking",
@@ -429,6 +444,11 @@ const subAdminNavItems: NavItem[] = [
     title: "whiteboards",
     url: "/dashboard/whiteboards",
     icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
   },
 
   {
