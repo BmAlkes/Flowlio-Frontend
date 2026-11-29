@@ -4,7 +4,7 @@ import { ProjectTable } from "./projecttable";
 import { Center } from "../ui/center";
 import { Stack } from "../ui/stack";
 import { Button } from "../ui/button";
-import { CirclePlus, Eye } from "lucide-react";
+import { CirclePlus, Eye, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import GranttChart from "../Grantt/granttchart";
@@ -68,6 +68,13 @@ export const ProjectHeader = () => {
             >
               <Eye className="size-5 text-white" />
               {showGranttChart ? "Hide Project Grantt" : "View Project Grantt"}
+            </Button>
+            <Button
+              className="bg-[#1797b9] text-white rounded-full px-6 py-5 flex items-center gap-2 cursor-pointer hover:bg-[#11718c]"
+              onClick={() => navigate("/dashboard/project/plan")}
+            >
+              <Sparkles className="size-5" aria-hidden="true" />
+              {t("projectPlanner.cta")}
             </Button>
             <Button
               variant="outline"

@@ -61,6 +61,7 @@ const TaskAutomationsPage = lazy(() => import("./pages/task-automations.page"));
 const WhiteboardsPage = lazy(() => import("./pages/whiteboards.page"));
 const DashboardsPage = lazy(() => import("./pages/dashboards.page"));
 const DashboardBoardPage = lazy(() => import("./pages/dashboard-board.page"));
+const ProjectPlannerPage = lazy(() => import("./pages/project-planner.page"));
 const WhiteboardPage = lazy(() => import("./pages/whiteboard.page"));
 const AttentionPage = lazy(() => import("./pages/attention.page"));
 const AuditPage = lazy(() => import("./pages/audit.page"));
@@ -457,6 +458,7 @@ const AppRoutes = () => {
           element={<LazyWrapper component={ProjectTemplatesPage} />}
           path="project/templates"
         />
+        <Route path="project/plan" element={<LazyWrapper component={ProjectPlannerPage} />} />
         <Route
           element={<LazyWrapper component={ProjectViewPage} />}
           path="project/view/:id"
