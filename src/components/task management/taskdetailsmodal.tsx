@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { useFetchSubtasks } from "@/hooks/usefetchtasks";
 import { ContextConversation } from "@/features/conversations/ContextConversation";
+import { TaskReviews } from "@/features/proofing/TaskReviews";
 import { useDeleteTask } from "@/hooks/usedeletetask";
 import { useGetCurrentOrgUserMembers } from "@/hooks/usegetallusermembers";
 import { Box } from "../ui/box";
@@ -372,6 +373,10 @@ export const TaskDetailsModal: React.FC<TaskDetailsModalProps> = ({
                     ))}
                   </Box>
                 </Box>
+              )}
+
+              {task.projectId && (
+                <TaskReviews taskId={task.id} projectId={task.projectId} taskTitle={task.title} attachments={task.attachments} />
               )}
 
               {/* Comments */}

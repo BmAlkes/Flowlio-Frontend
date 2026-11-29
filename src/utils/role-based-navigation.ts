@@ -10,7 +10,7 @@ import { GroupIcon, TaskManagementIcon } from "@/components/customeIcons";
 import { MessageCircleQuestion, MessageCircleMore, Inbox, PlugZap } from "lucide-react";
 import type { NavItem } from "@/components/admin/appsidebar";
 import { BadgeDollarSign, TrendingUp } from "lucide-react";
-import { FolderOpen, ListTodo, FileText, Zap, Activity, History, PenTool, ChartPie } from "lucide-react";
+import { FolderOpen, ListTodo, FileText, Zap, Activity, History, PenTool, ChartPie, FileCheck2 } from "lucide-react";
 
 // Client portal – project / tasks / invoices / media + self-service profile (PUT /user/profile)
 const clientNavItems: NavItem[] = [
@@ -46,6 +46,7 @@ const clientNavItems: NavItem[] = [
     url: "/clients/conversations",
     icon: React.createElement(MessageCircleQuestion),
   },
+  { title: "proofs", url: "/clients/approvals", icon: React.createElement(FileCheck2) },
   {
     title: "mediaCenter",
     url: "/clients/media-center",
@@ -137,6 +138,11 @@ const operatorNavItems: NavItem[] = [
     icon: React.createElement(ChartPie),
   },
   {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
+  },
+  {
     url: "/dashboard/time-tracking",
     title: "timeTracking",
     icon: React.createElement(Clock),
@@ -199,6 +205,11 @@ const userNavItems: NavItem[] = [
     title: "customDashboards",
     url: "/dashboard/dashboards",
     icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
   },
   {
     url: "/dashboard/time-tracking",
@@ -278,6 +289,11 @@ const userOrgOwnerNavItems: NavItem[] = [
     title: "customDashboards",
     url: "/dashboard/dashboards",
     icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
   },
   {
     url: "/dashboard/time-tracking",
@@ -449,6 +465,11 @@ const subAdminNavItems: NavItem[] = [
     title: "customDashboards",
     url: "/dashboard/dashboards",
     icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
   },
 
   {
