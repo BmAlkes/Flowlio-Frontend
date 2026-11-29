@@ -62,6 +62,8 @@ const WhiteboardsPage = lazy(() => import("./pages/whiteboards.page"));
 const DashboardsPage = lazy(() => import("./pages/dashboards.page"));
 const DashboardBoardPage = lazy(() => import("./pages/dashboard-board.page"));
 const ProjectPlannerPage = lazy(() => import("./pages/project-planner.page"));
+const ProofsPage = lazy(() => import("./pages/proofs.page"));
+const ClientApprovalsPage = lazy(() => import("./pages/client-approvals.page"));
 const WhiteboardPage = lazy(() => import("./pages/whiteboard.page"));
 const AttentionPage = lazy(() => import("./pages/attention.page"));
 const AuditPage = lazy(() => import("./pages/audit.page"));
@@ -479,6 +481,8 @@ const AppRoutes = () => {
         <Route path="whiteboards/:id" element={<LazyWrapper component={WhiteboardPage} />} />
         <Route path="dashboards" element={<LazyWrapper component={DashboardsPage} />} />
         <Route path="dashboards/:id" element={<LazyWrapper component={DashboardBoardPage} />} />
+        <Route path="proofs" element={<LazyWrapper component={ProofsPage} />} />
+        <Route path="proofs/:id" element={<LazyWrapper component={ProofsPage} />} />
         <Route
           element={<LazyWrapper component={AiAssistPage} />}
           path="ai-assist"
@@ -775,6 +779,8 @@ const AppRoutes = () => {
           element={<LazyWrapper component={ClientActivityPage} />}
         />
         <Route path="conversations" element={<LazyWrapper component={ClientConversationsPage} />} />
+        <Route path="approvals" element={<LazyWrapper component={ClientApprovalsPage} />} />
+        <Route path="approvals/:id" element={<LazyWrapper component={ClientApprovalsPage} />} />
         <Route
           path="media-center"
           element={<LazyWrapper component={ClientMediaCenterPage} />}
