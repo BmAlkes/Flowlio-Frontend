@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -14,6 +14,8 @@ export default function ClientConversationsPage() {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const selectedId = params.get("c");
+  const focusId = params.get("m");
+  const focus = useMemo(() => (focusId ? { messageId: focusId, thread: params.get("t") === "1" } : null), [focusId, params]);
   useConversationSocket();
   const sidebar = useSidebar();
   const selected = useConversation(selectedId);
@@ -63,7 +65,7 @@ export default function ClientConversationsPage() {
               <h2 className="text-lg font-semibold">{selected.data.kind === "client" ? t("conversations.agencyTeam") : selected.data.title}</h2>
               <p className="text-xs text-muted-foreground">{t("conversations.portalHeader")}</p>
             </header>
-            <div className="min-h-0 flex-1"><ConversationView key={selected.data.id} conversation={selected.data} /></div>
+            <div className="min-h-0 flex-1"><ConversationView key={`${selected.data.id}:${focusId ?? ""}`} conversation={selected.data} focus={focus} /></div>
           </>
         )}
       </main>

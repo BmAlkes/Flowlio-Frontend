@@ -53,8 +53,11 @@ function useMentionNames() {
  * One conversation: Team / Client tabs (when it has a client side), the messages by day, older pages on demand,
  * threads (side panel, or inline when compact) and the composer.
  */
-export function ConversationView({ conversation, compact = false, onOpenThread, onOpenTask, initialAudience }: {
-  conversation: Conversation; compact?: boolean; onOpenThread?: (messageId: string) => void; onOpenTask?: (taskId: string) => void; initialAudience?: Audience;
+/** A message to bring into view, e.g. from a notification. `thread` also opens its replies. */
+export type Focus = { messageId: string; thread?: boolean };
+
+export function ConversationView({ conversation, compact = false, onOpenThread, onOpenTask, initialAudience, focus }: {
+  conversation: Conversation; compact?: boolean; onOpenThread?: (messageId: string) => void; onOpenTask?: (taskId: string) => void; initialAudience?: Audience; focus?: Focus | null;
 }) {
   const { t, i18n } = useTranslation();
   const { data: session } = useUser();
@@ -95,6 +98,27 @@ export function ConversationView({ conversation, compact = false, onOpenThread, 
       setLoadingOlder(false);
     }
   };
+  // Bring the focused message into view: load older pages until it shows up (a few at most), then scroll and highlight it.
+  const [highlight, setHighlight] = useState<string | null>(null);
+  const focusAttempts = useRef(0);
+  const focused = useRef<string | null>(null);
+  useEffect(() => { focusAttempts.current = 0; focused.current = null; }, [focus?.messageId, conversation.id]);
+  useEffect(() => {
+    if (!focus || focused.current === focus.messageId || messages.isLoading) return;
+    if (all.some(message => message.id === focus.messageId)) {
+      focused.current = focus.messageId;
+      requestAnimationFrame(() => document.getElementById(`message-${focus.messageId}`)?.scrollIntoView?.({ block: "center" }));
+      setHighlight(focus.messageId);
+      if (focus.thread) openThread(focus.messageId);
+      window.setTimeout(() => setHighlight(null), 4000);
+      return;
+    }
+    if (messages.data?.hasMore && !noMore && !loadingOlder && focusAttempts.current < 5) {
+      focusAttempts.current += 1;
+      void loadOlder();
+    }
+  });
+
   const openThread = (messageId: string) => (compact || !onOpenThread ? setInlineThread(current => (current === messageId ? null : messageId)) : onOpenThread(messageId));
 
   return (
@@ -125,7 +149,7 @@ export function ConversationView({ conversation, compact = false, onOpenThread, 
                       {new Date(message.createdAt).toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" })}<span className="h-px flex-1 bg-border" /></div>
                   )}
                   <MessageItem message={message} currentUserId={session?.user?.id ?? ""} mentionNames={names} clientView={conversation.access.clientOnly}
-                    canManage={conversation.access.manage} onOpenThread={openThread} onOpenTask={onOpenTask}
+                    canManage={conversation.access.manage} onOpenThread={openThread} onOpenTask={onOpenTask} highlighted={highlight === message.id}
                     footer={inlineThread === message.id ? <ThreadView messageId={message.id} conversation={conversation} onClose={() => setInlineThread(null)} inline /> : undefined} />
                 </Fragment>
               ))}

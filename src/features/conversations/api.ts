@@ -13,9 +13,10 @@ export type SidebarRow = { conversationId: string | null; name: string | null; u
   projectId?: string; clientId?: string; taskId?: string; userId?: string; image?: string | null; projectName?: string };
 export type Sidebar = { channels: SidebarRow[]; projects: SidebarRow[]; clients: SidebarRow[]; directs: SidebarRow[]; tasks: SidebarRow[] };
 export type Approval = { status: "pending" | "approved" | "changes"; requestedBy: string; decidedAt?: string; note?: string | null };
+export type MessageAttachment = { name: string; url: string; type: string; size: number };
 export type Message = {
   id: string; conversationId: string; authorId: string | null; authorKind: "member" | "client" | "system"; authorName: string | null; authorImage: string | null;
-  visibility: Audience; body: string; parentId: string | null; mentions: string[]; approval: Approval | null;
+  visibility: Audience; body: string; parentId: string | null; mentions: string[]; approval: Approval | null; attachments?: MessageAttachment[];
   editedAt: string | null; deletedAt: string | null; createdAt: string;
   replies: { count: number; lastAt: string | null }; reactions: { emoji: string; count: number; mine: boolean }[];
   tasks: { id: string; title: string; status: string; endDate: string | null; assigneeName: string | null }[];
@@ -76,7 +77,10 @@ function useRefresh() {
   };
 }
 
-export type PostInput = { body: string; visibility: Audience; parentId?: string | null; mentions?: string[]; taskRefs?: string[]; requestApproval?: boolean };
+/** Same limits as the server: 5 files, 7 MB in total. */
+export const ATTACHMENT_LIMITS = { files: 5, totalBytes: 7 * 1024 * 1024 };
+export const ATTACHMENT_ACCEPT = "image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/csv,application/zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx";
+export type PostInput = { body: string; attachments?: { data: string; name: string }[]; visibility: Audience; parentId?: string | null; mentions?: string[]; taskRefs?: string[]; requestApproval?: boolean };
 export function usePostMessage(conversationId: string | null) {
   const refresh = useRefresh();
   return useMutation({
