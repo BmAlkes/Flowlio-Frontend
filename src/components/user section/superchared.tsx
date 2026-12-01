@@ -41,8 +41,8 @@ const cards = [
     bg: "bg-[#FF61C7]",
   },
   {
-    title: "HR Attendance",
-    desc: "Manage employees & attendance ",
+    title: "Time Tracking",
+    desc: "Log, approve & bill team hours ",
     brand: "dotvizion Management",
     brandLogo: "/home/dotvizionwithtext.svg",
     bg: "bg-[#65d97a]",
