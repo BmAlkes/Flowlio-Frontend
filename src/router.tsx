@@ -483,6 +483,9 @@ const AppRoutes = () => {
           element={<LazyWrapper component={CalenderPage} />}
           path="calender"
         />
+        {/* The correctly spelled address, used by the dashboard's week view and Google Calendar's return. */}
+        <Route element={<LazyWrapper component={CalenderPage} />} path="calendar" />
+
         <Route path="whiteboards" element={<LazyWrapper component={WhiteboardsPage} />} />
         <Route path="whiteboards/:id" element={<LazyWrapper component={WhiteboardPage} />} />
         <Route path="dashboards" element={<LazyWrapper component={DashboardsPage} />} />
