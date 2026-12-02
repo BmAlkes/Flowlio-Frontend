@@ -5,7 +5,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { LuWandSparkles } from "react-icons/lu";
 import { TbInvoice, TbReportSearch } from "react-icons/tb";
 import { LuUsers } from "react-icons/lu";
-import { SquareKanban, UserPen, Clock, Users, BellRing, Gauge, CalendarRange, ClipboardList } from "lucide-react";
+import { SquareKanban, UserPen, Clock, Users, BellRing, Gauge, CalendarRange, ClipboardList, Mail } from "lucide-react";
 import { GroupIcon, TaskManagementIcon } from "@/components/customeIcons";
 import { MessageCircleQuestion, MessageCircleMore, Inbox, PlugZap } from "lucide-react";
 import type { NavItem } from "@/components/admin/appsidebar";
@@ -403,6 +403,11 @@ const userOrgOwnerNavItems: NavItem[] = [
         url: "/dashboard/settings/automations",
         title: "automations",
         icon: React.createElement(Zap),
+      },
+      {
+        url: "/dashboard/settings/client-reports",
+        title: "clientReports",
+        icon: React.createElement(Mail),
       },
       {
         url: "/dashboard/settings/integrations",
