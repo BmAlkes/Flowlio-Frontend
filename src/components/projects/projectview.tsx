@@ -24,6 +24,7 @@ import {
   BarChart3,
   History,
   GitPullRequestArrow,
+  BookOpen,
   ClipboardList,
   Eye,
   EyeIcon,
@@ -831,6 +832,7 @@ export const ProjectView = () => {
 
           {isClient && <Button asChild variant="outline" className="h-auto min-h-12 w-full justify-start whitespace-normal p-4 text-start"><Link to={`/clients/pending?projectId=${encodeURIComponent(project.id)}`}><ClipboardList className="size-5 shrink-0 text-[#1797ba]" />{t("pending.portalTitle")}</Link></Button>}
           {isClient && <Button asChild variant="outline" className="h-auto min-h-12 w-full justify-start whitespace-normal border-[#1797ba]/25 bg-[#1797ba]/5 p-4 text-start"><Link to={`/clients/projects/view/${encodeURIComponent(project.id)}/changes`}><GitPullRequestArrow className="size-5 shrink-0 text-[#1797ba]" />{t("scope.title")}</Link></Button>}
+          <Button asChild variant="outline" className="h-auto min-h-12 w-full justify-start whitespace-normal border-[#1797ba]/25 bg-[#1797ba]/5 p-4 text-start"><Link to={`${isClient ? "/clients/projects/view" : "/dashboard/project/view"}/${encodeURIComponent(project.id)}/docs`}><BookOpen className="size-5 shrink-0 text-[#1797ba]" />{t("projectDocs.title")}</Link></Button>
           {!isClient && <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm">
             <CardHeader className="border-b border-border bg-purple-50/60 px-5 py-4 dark:bg-purple-900/15">
               <CardTitle className="flex items-center gap-3 text-base"><Users className="h-5 w-5 text-purple-600 dark:text-purple-400" />{t("projectView.tools")}</CardTitle>

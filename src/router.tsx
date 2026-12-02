@@ -66,6 +66,7 @@ const ProofsPage = lazy(() => import("./pages/proofs.page"));
 const BriefingsPage = lazy(() => import("./pages/briefings.page"));
 const BriefingPage = lazy(() => import("./pages/briefing.page"));
 const PublicBriefingPage = lazy(() => import("./pages/public-briefing.page"));
+const ProjectDocsPage = lazy(() => import("./pages/project-docs.page"));
 const ClientApprovalsPage = lazy(() => import("./pages/client-approvals.page"));
 const WhiteboardPage = lazy(() => import("./pages/whiteboard.page"));
 const AttentionPage = lazy(() => import("./pages/attention.page"));
@@ -472,6 +473,7 @@ const AppRoutes = () => {
           path="project/view/:id"
         />
         <Route path="project/view/:id/profitability" element={<LazyWrapper component={ProjectProfitabilityPage} />} />
+        <Route path="project/view/:id/docs" element={<LazyWrapper component={ProjectDocsPage} />} />
         <Route path="project/view/:id/pending" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={ClientPendingPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="project/view/:id/changes" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={ScopeChangesPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="client-management/:clientId/contracts" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={RetainersPage} /></AdminManagerOrOrgOwnerRoute>} />
@@ -772,6 +774,7 @@ const AppRoutes = () => {
         />
         <Route path="pending" element={<LazyWrapper component={ClientPendingPage} />} />
         <Route path="projects/view/:id/changes" element={<LazyWrapper component={ScopeChangesPage} />} />
+        <Route path="projects/view/:id/docs" element={<LazyWrapper component={ProjectDocsPage} />} />
         <Route path="contracts" element={<LazyWrapper component={RetainersPage} />} />
         <Route
           path="tasks"
