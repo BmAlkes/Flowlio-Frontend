@@ -52,6 +52,7 @@ export const ProjectHeader = () => {
             <Button
               variant="outline"
               className="bg-black text-white border border-border rounded-full px-6 py-5 items-center gap-2 cursor-pointer hover:bg-muted/50"
+              data-tour="project-templates"
               onClick={() => navigate("/dashboard/project/templates")}
             >
               <Settings2 className="w-4 h-4" />
@@ -71,6 +72,7 @@ export const ProjectHeader = () => {
             </Button>
             <Button
               className="bg-[#1797b9] text-white rounded-full px-6 py-5 flex items-center gap-2 cursor-pointer hover:bg-[#11718c]"
+              data-tour="project-plan"
               onClick={() => navigate("/dashboard/project/plan")}
             >
               <Sparkles className="size-5" aria-hidden="true" />
@@ -79,6 +81,7 @@ export const ProjectHeader = () => {
             <Button
               variant="outline"
               className="bg-black text-white border border-border  rounded-full px-6 py-5 flex items-center gap-2 cursor-pointer"
+              data-tour="project-create"
               onClick={() => navigate("/dashboard/project/create-project")}
             >
               <CirclePlus className="size-5 text-white" />

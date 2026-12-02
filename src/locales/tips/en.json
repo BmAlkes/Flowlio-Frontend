@@ -1,0 +1,201 @@
+{
+  "help": "Help for this screen",
+  "eyebrow": "First time here",
+  "showMe": "Show me",
+  "gotIt": "Got it",
+  "noMore": "Don't show tips again",
+  "turnOn": "Show tips again",
+  "offNote": "Tips are off. The ? button still explains each screen.",
+  "step": "Step {{n}} of {{total}}",
+  "back": "Back",
+  "next": "Next",
+  "finish": "Done",
+  "closeTour": "Close the tour",
+  "screens": {
+    "projects": {
+      "title": "Projects: where all the work lives",
+      "body": "Each project brings together a client's tasks, files, approvals, hours and conversations.",
+      "p1": "Start from scratch, from a template, or let Lio draft the plan",
+      "p2": "See every project's deadlines on the Gantt chart",
+      "p3": "Open a project to see its tasks, Docs and what the client still owes you"
+    },
+    "project-view": {
+      "title": "Everything about a project on one screen",
+      "body": "Progress, tasks, files and what is waiting on the client.",
+      "p1": "Docs holds meeting notes, scope and guides, for the client or the team only",
+      "p2": "Public tasks show up in the client portal",
+      "p3": "Profitability compares hours and costs with the project's value"
+    },
+    "project-docs": {
+      "title": "Docs: the project's pages",
+      "body": "Write meeting notes, scope and brand guides next to the work instead of loose files.",
+      "p1": "Start from a template or a blank page",
+      "p2": "Use @ Task to mention a task with its live status",
+      "p3": "Choose whether a page is for the team only or for the client too"
+    },
+    "tasks": {
+      "title": "Tasks from every project",
+      "body": "See what is to do, in progress and done, and drag cards to change their status.",
+      "p1": "Switch between board and list",
+      "p2": "Filter by project, assignee or custom field",
+      "p3": "Open a task to comment, attach files and log hours"
+    },
+    "leads": {
+      "title": "Leads: people who aren't clients yet",
+      "body": "Follow each contact from the first e-mail to the accepted proposal.",
+      "p1": "Move leads through the pipeline stages",
+      "p2": "Receive leads from forms and ads through webhooks",
+      "p3": "Briefing answers land here too"
+    },
+    "clients": {
+      "title": "Clients",
+      "body": "Each client's details, projects, contracts and portal access.",
+      "p1": "Open a client to see history, notes and contracts",
+      "p2": "Turn on the portal so the client can follow and approve on their own",
+      "p3": "People who aren't clients yet stay in Leads"
+    },
+    "conversations": {
+      "title": "Conversations",
+      "body": "Team and client messages, organised by project, with nothing lost in e-mail.",
+      "p1": "Send files along with your message",
+      "p2": "Notifications open the exact message",
+      "p3": "The client replies from the portal"
+    },
+    "automations": {
+      "title": "Automations do the repetitive work for you",
+      "body": "Ready-made alerts Flowlio sends on its own, such as an overdue task or a project at risk.",
+      "p1": "Turn each automation on or off whenever you like",
+      "p2": "Choose the hour it runs",
+      "p3": "In Project rules, build your own: when something happens, do this"
+    },
+    "briefings": {
+      "title": "Briefings: the client tells you what they need",
+      "body": "Build a form, share the link, and each answer arrives here already as a lead.",
+      "p1": "Start from a template and adjust the questions",
+      "p2": "Nobody needs an account to answer",
+      "p3": "Use Plan with Lio to turn an answer into a project"
+    },
+    "proofs": {
+      "title": "File approvals",
+      "body": "Send work for the client to approve and get comments on the exact spot of the image.",
+      "p1": "Every new version is kept (v1, v2…)",
+      "p2": "The client approves or asks for changes in the portal",
+      "p3": "An automation can complete the task when the client approves"
+    },
+    "time": {
+      "title": "Time tracking",
+      "body": "Log the time on each task with the timer or by hand.",
+      "p1": "Hours feed the project's profitability",
+      "p2": "Billable hours become an invoice in a few clicks"
+    },
+    "invoices": {
+      "title": "Invoices",
+      "body": "Create invoices and see what has been paid and what is overdue.",
+      "p1": "Create the invoice from logged hours",
+      "p2": "Add your own payment link to the invoice"
+    },
+    "proposals": {
+      "title": "Proposals",
+      "body": "Build the proposal, send it to the client and get it signed online.",
+      "p1": "An accepted proposal becomes a project"
+    },
+    "whiteboards": {
+      "title": "Whiteboards",
+      "body": "Sketch flows, maps and ideas together with your team.",
+      "p1": "The shape library is shared with the whole team"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "body": "Task deadlines and events in one place.",
+      "p1": "Connect Google Calendar to keep everything in sync"
+    },
+    "client-reports": {
+      "title": "Weekly client report",
+      "body": "Once a week the client gets an e-mail with what was done, what comes next and what is waiting on them.",
+      "p1": "Turn it on per project and pick the day and hour",
+      "p2": "Use Review before sending to edit the text",
+      "p3": "Weeks with no news are not sent"
+    },
+    "my-tasks": {
+      "title": "Your tasks",
+      "body": "Everything assigned to you, from every project.",
+      "p1": "Change the status as you move forward",
+      "p2": "Log the hours for each task"
+    },
+    "portal-approvals": {
+      "title": "Approvals",
+      "body": "Files the agency sent you to check.",
+      "p1": "Click a spot on the image to comment",
+      "p2": "Approve the version or ask for changes"
+    },
+    "portal-project": {
+      "title": "Your project",
+      "body": "Progress, deadline and what has been delivered.",
+      "p1": "Docs holds the pages the agency shared with you",
+      "p2": "Anything that needs you is highlighted"
+    }
+  },
+  "tour": {
+    "project-create": {
+      "title": "Create a project",
+      "body": "Give it a name, pick the client and the deadline. Then add the tasks."
+    },
+    "project-plan": {
+      "title": "Or let Lio plan it",
+      "body": "Describe the work and Lio suggests phases, tasks and deadlines. You review before anything is created."
+    },
+    "project-templates": {
+      "title": "Project templates",
+      "body": "Save a project you repeat and start the next one in seconds."
+    },
+    "tasks-new": {
+      "title": "New task",
+      "body": "Create a task and pick its project, assignee and due date."
+    },
+    "tasks-view": {
+      "title": "Board or list",
+      "body": "On the board you drag cards between columns; the list shows everything in rows."
+    },
+    "tasks-filters": {
+      "title": "Find things fast",
+      "body": "Search by name and filter by project, assignee or field."
+    },
+    "leads-new": {
+      "title": "New lead",
+      "body": "Add a contact who isn't a client yet."
+    },
+    "leads-view": {
+      "title": "Table or pipeline",
+      "body": "In the pipeline you drag a lead from stage to stage until it closes."
+    },
+    "leads-webhooks": {
+      "title": "Automatic leads",
+      "body": "Connect a form or an ad and leads arrive here on their own."
+    },
+    "automations-nav": {
+      "title": "Three kinds of automation",
+      "body": "Ready-made reminders are alerts already set up. In Task automations and Project rules you decide when and what happens."
+    },
+    "automation-toggle": {
+      "title": "Turn it on or off",
+      "body": "Each ready-made automation has its own switch. When it is off, it sends nothing."
+    },
+    "automation-history": {
+      "title": "Recent runs",
+      "body": "See when the automation ran and how many alerts it sent."
+    }
+  },
+  "portal": {
+    "greeting": "Hi {{name}}! This is where you follow your project",
+    "greetingNoName": "This is where you follow your project",
+    "intro": "Everything the agency does for you, in one place.",
+    "progressTitle": "See the progress",
+    "progressText": "Progress, deadline and what has been delivered.",
+    "approveTitle": "Approve files",
+    "approveText": "Click a spot on the image to comment, then approve the version.",
+    "chatTitle": "Talk to the team",
+    "chatText": "Send messages and files, with nothing lost in e-mail.",
+    "cta": "See my projects",
+    "later": "Not now"
+  }
+}

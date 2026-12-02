@@ -168,7 +168,7 @@ export const TaskManagementHeader = () => {
             <p className="text-sm text-muted-foreground">{t("tasksLayout.description")}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="ld-view-toggle" role="group" aria-label={t("tasksLayout.view")}>
+            <div className="ld-view-toggle" data-tour="tasks-view" role="group" aria-label={t("tasksLayout.view")}>
               <Button variant="ghost" size="sm" aria-pressed={view === "board"} onClick={() => setView("board")}>
                 <KanbanSquare aria-hidden="true" className="size-4" />{t("tasksLayout.board")}
               </Button>
@@ -181,7 +181,7 @@ export const TaskManagementHeader = () => {
                 <SlidersHorizontal aria-hidden="true" className="size-4" />{t("customFields.manage")}
               </Button>
             )}
-            <Button className="ld-primary h-11 px-5" onClick={() => handleAddTask()}>
+            <Button className="ld-primary h-11 px-5" data-tour="tasks-new" onClick={() => handleAddTask()}>
               <CirclePlus aria-hidden="true" className="size-5" />{t("tasksLayout.newTask")}
             </Button>
           </div>
@@ -189,7 +189,7 @@ export const TaskManagementHeader = () => {
 
         <TaskStats tasks={scoped} active={stat} onSelect={setStat} />
 
-        <div className="ld-toolbar">
+        <div className="ld-toolbar" data-tour="tasks-filters">
           <label className="ld-search">
             <span className="sr-only">{t("tasksLayout.searchLabel")}</span>
             <Search aria-hidden="true" className="size-4" />
