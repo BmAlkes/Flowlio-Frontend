@@ -1,5 +1,6 @@
 import { FinancialAmount } from "@/components/common/FinancialAmount";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useDeleteLead, type Lead } from "@/hooks/useLeads";
 import { useLeadFields } from "@/hooks/useLeadFields";
@@ -64,6 +65,17 @@ export const LeadsTable = ({ leads, isLoading, filtered }: { leads: Lead[]; isLo
   const now = new Date();
 
   const open = (lead: Lead) => { setSelectedLead(lead); setSheetOpen(true); };
+  // ?lead=<id> (from a briefing answer, for example) opens that lead once the list has it.
+  const [params, setParams] = useSearchParams();
+  const wanted = params.get("lead");
+  useEffect(() => {
+    const lead = wanted ? leads.find(item => item.id === wanted) : undefined;
+    if (!lead) return;
+    open(lead);
+    const next = new URLSearchParams(params);
+    next.delete("lead");
+    setParams(next, { replace: true });
+  }, [wanted, leads, params, setParams]);
   const toggle = (id: string) => setSelected(previous => {
     const next = new Set(previous);
     if (next.has(id)) next.delete(id); else next.add(id);
