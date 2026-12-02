@@ -12,7 +12,12 @@
   "waitingYou": "Waiting for your decision",
   "openPins_one": "{{count}} open pin",
   "openPins_other": "{{count}} open pins",
-  "status": { "draft": "Draft (team only)", "sent": "Waiting for the client", "changes": "Changes requested", "approved": "Approved" },
+  "status": {
+    "draft": "Draft (team only)",
+    "sent": "Waiting for the client",
+    "changes": "Changes requested",
+    "approved": "Approved"
+  },
   "breadcrumb": "Location",
   "versions": "Versions",
   "current": "current",
@@ -84,5 +89,9 @@
     "FORBIDDEN": "You do not have permission for this.",
     "INVALID_REQUEST": "Check the details and try again.",
     "generic": "Something went wrong. Try again."
+  },
+  "media": {
+    "inReview": "In review",
+    "approved": "Approved v{{version}}"
   }
 }

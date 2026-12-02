@@ -11,6 +11,7 @@ export type Trigger =
   | { type: "status_changed"; to?: TaskStatus }
   | { type: "field_changed"; fieldId: string; to?: FieldValue }
   | { type: "assignee_changed" }
+  | { type: "client_decision"; decision?: "approved" | "changes" }
   | { type: "due_date"; offsetDays: number }
   | { type: "schedule"; every: "day" | "week" | "month"; weekday?: number; monthDay?: number };
 

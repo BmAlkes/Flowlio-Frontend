@@ -18,7 +18,7 @@ export type Review = {
 };
 export type ReviewSummary = {
   id: string; title: string; status: ReviewStatus; projectId: string; projectName: string; taskId: string | null; taskTitle: string | null;
-  version: number; fileUrl: string; mimeType: string; fileName: string; openPins: number; updatedAt: string; canDecide: boolean;
+  version: number; fileUrl: string; fileUrls?: string[]; mimeType: string; fileName: string; openPins: number; updatedAt: string; canDecide: boolean;
 };
 export type FileInput = { data: string; name: string } | { attachmentUrl: string; name: string };
 

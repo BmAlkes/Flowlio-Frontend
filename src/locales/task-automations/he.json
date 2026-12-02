@@ -78,7 +78,8 @@
     "field_changed": "שדה השתנה",
     "assignee_changed": "מישהו שובץ",
     "due_date": "היעד מתקרב",
-    "schedule": "לפי לוח זמנים"
+    "schedule": "לפי לוח זמנים",
+    "client_decision": "הלקוח החליט על אישור"
   },
   "conditions": {
     "status": "סטטוס",
@@ -138,7 +139,10 @@
     "due_after_other": "{{count}} ימים אחרי היעד",
     "every_day": "כל יום",
     "every_week": "כל יום {{day}}",
-    "every_month": "ב-{{day}} בכל חודש"
+    "every_month": "ב-{{day}} בכל חודש",
+    "client_approved": "הלקוח מאשר קובץ",
+    "client_changes": "הלקוח מבקש שינויים בקובץ",
+    "client_any": "הלקוח מחליט על קובץ"
   },
   "if": {
     "status_is": "הסטטוס הוא {{status}}",
@@ -183,6 +187,16 @@
     "assignedStartMessage": "שובצת למשימה \"{{task}}\" ב-{{project}}.",
     "newTaskDue": "לתת לכל משימה חדשה יעד של 7 ימים",
     "weekly": "ליצור דוח שבועי בכל יום שני",
-    "weeklyTitle": "דוח שבועי"
+    "weeklyTitle": "דוח שבועי",
+    "approvedDone": "להשלים את המשימה כשהלקוח מאשר",
+    "approvedDoneMessage": "הלקוח אישר את הקובץ של \"{{task}}\". המשימה הושלמה.",
+    "changesBack": "להחזיר לשינויים כשהלקוח מבקש",
+    "changesBackMessage": "הלקוח ביקש שינויים בקובץ של \"{{task}}\"."
+  },
+  "decision": "החלטה",
+  "decisions": {
+    "approved": "הלקוח אישר",
+    "changes": "הלקוח ביקש שינויים",
+    "any": "כל החלטה"
   }
 }

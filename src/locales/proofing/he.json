@@ -12,7 +12,12 @@
   "waitingYou": "ממתין להחלטה שלכם",
   "openPins_one": "סימון פתוח אחד",
   "openPins_other": "{{count}} סימונים פתוחים",
-  "status": { "draft": "טיוטה (צוות בלבד)", "sent": "ממתין ללקוח", "changes": "התבקשו שינויים", "approved": "אושר" },
+  "status": {
+    "draft": "טיוטה (צוות בלבד)",
+    "sent": "ממתין ללקוח",
+    "changes": "התבקשו שינויים",
+    "approved": "אושר"
+  },
   "breadcrumb": "מיקום",
   "versions": "גרסאות",
   "current": "נוכחית",
@@ -84,5 +89,9 @@
     "FORBIDDEN": "אין לכם הרשאה לכך.",
     "INVALID_REQUEST": "בדקו את הפרטים ונסו שוב.",
     "generic": "משהו השתבש. נסו שוב."
+  },
+  "media": {
+    "inReview": "בבדיקה",
+    "approved": "אושר v{{version}}"
   }
 }

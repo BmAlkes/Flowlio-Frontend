@@ -22,6 +22,7 @@ export function describeTrigger(t: TFunction, trigger: Trigger, lookup: Lookup) 
       return trigger.to !== undefined ? t("taskAutomations.when.field_to", { field, value: String(trigger.to) }) : t("taskAutomations.when.field_changed", { field });
     }
     case "assignee_changed": return t("taskAutomations.when.assignee_changed");
+    case "client_decision": return t(`taskAutomations.when.client_${trigger.decision ?? "any"}`);
     case "due_date":
       return trigger.offsetDays === 0 ? t("taskAutomations.when.due_today")
         : trigger.offsetDays > 0 ? t("taskAutomations.when.due_before", { count: trigger.offsetDays })

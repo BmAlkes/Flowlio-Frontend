@@ -12,7 +12,12 @@
   "waitingYou": "Esperando sua decisão",
   "openPins_one": "{{count}} marcação aberta",
   "openPins_other": "{{count}} marcações abertas",
-  "status": { "draft": "Rascunho (só equipe)", "sent": "Aguardando o cliente", "changes": "Ajustes pedidos", "approved": "Aprovado" },
+  "status": {
+    "draft": "Rascunho (só equipe)",
+    "sent": "Aguardando o cliente",
+    "changes": "Ajustes pedidos",
+    "approved": "Aprovado"
+  },
   "breadcrumb": "Onde está",
   "versions": "Versões",
   "current": "atual",
@@ -84,5 +89,9 @@
     "FORBIDDEN": "Você não tem permissão para isso.",
     "INVALID_REQUEST": "Confira os dados e tente de novo.",
     "generic": "Algo deu errado. Tente de novo."
+  },
+  "media": {
+    "inReview": "Em revisão",
+    "approved": "Aprovado v{{version}}"
   }
 }

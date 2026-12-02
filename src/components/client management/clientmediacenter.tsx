@@ -35,6 +35,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useUser } from "@/providers/user.provider";
 import { DeleteMediaModal } from "./DeleteMediaModal";
+import { MediaReviewBadge, useReviewByFile } from "@/features/proofing/MediaBadge";
 
 interface Project {
   id: string;
@@ -79,6 +80,7 @@ export const ClientMediaCenter: React.FC<ClientMediaCenterProps> = ({
   const mediaItems: MediaCenterItem[] = mediaResponse?.data ?? [];
 
   // Filter and sort media items
+  const reviews = useReviewByFile();
   const filteredMedia = useMemo(() => {
     // Start with all media items (backend already filtered by projectId and searchTerm)
     let result = [...mediaItems];
@@ -432,6 +434,7 @@ export const ClientMediaCenter: React.FC<ClientMediaCenterProps> = ({
 
               {/* Always Visible Filename */}
               <Box className="absolute bottom-0 left-0 right-0 p-4 pt-12 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none z-20 group-hover:opacity-0 transition-opacity duration-300">
+                <MediaReviewBadge review={reviews.get(file.fileUrl)} />
                 <p className="text-white font-bold text-xs leading-tight line-clamp-1 drop-shadow-lg">
                   {file.fileName}
                 </p>
