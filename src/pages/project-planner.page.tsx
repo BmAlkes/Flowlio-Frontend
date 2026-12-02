@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { errorCode, nextMonday, planOnly, useApplyPlan, useDraftPlan, usePlannerSources, type Draft, type Schedule } from "@/features/project-planner/api";
 import { Insights, PlanReview } from "@/features/project-planner/PlanReview";
+import { answersAsText, useBriefingResponse, useUpdateResponse } from "@/features/briefings/api";
 
 const fieldClass = "h-9 w-full rounded-md border border-border bg-background px-2 text-sm";
 const KNOWN_ERRORS = ["BRIEFING_TOO_SHORT", "DEADLINE_BEFORE_START", "INVALID_AI_OUTPUT", "AI_PROVIDER_UNAVAILABLE", "PLAN_LIMIT_REACHED", "PROPOSAL_NOT_FOUND", "FORBIDDEN"];
@@ -29,6 +30,17 @@ export default function ProjectPlannerPage() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [schedule, setSchedule] = useState<Schedule | null>(null);
   const [pending, setPending] = useState(false);
+  // Opened from a briefing answer: its answers become the briefing text, and the project is linked back to it.
+  const briefingId = params.get("briefing");
+  const { data: fromBriefing } = useBriefingResponse(briefingId);
+  const linkBriefing = useUpdateResponse();
+  useEffect(() => {
+    if (!fromBriefing) return;
+    setBriefing(current => current || answersAsText(fromBriefing, t("briefings.responses.files")));
+    setName(current => current || (fromBriefing.formTitle ? `${fromBriefing.formTitle} · ${fromBriefing.name}` : fromBriefing.name));
+    const date = fromBriefing.answers.find(answer => answer.type === "date" && typeof answer.value === "string")?.value as string | undefined;
+    if (date && date >= nextMonday()) setDeadline(current => current || date);
+  }, [fromBriefing, t]);
   const members = sources?.members ?? [];
   const chosen = team ?? members.map(member => member.id);
 
@@ -57,6 +69,7 @@ export default function ProjectPlannerPage() {
         name: name.trim() || draft.name, description: draft.summary, clientId: clientId || null, visibility,
         startDate: draft.startDate, deadline: draft.deadline, phases: planOnly(schedule.phases),
       });
+      if (briefingId) await linkBriefing.mutateAsync({ id: briefingId, projectId: result.projectId }).catch(() => undefined);
       toast.success(t("projectPlanner.created", { count: result.tasks }));
       navigate(`/dashboard/project/view/${result.projectId}`);
     } catch (error) { fail(error); }

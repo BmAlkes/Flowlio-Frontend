@@ -7,6 +7,8 @@ const navigate = vi.fn();
 const draftMutate = vi.fn();
 const applyMutate = vi.fn();
 const scheduleMutate = vi.fn();
+const linkMutate = vi.fn();
+const briefing = vi.hoisted(() => ({ response: undefined as unknown }));
 
 vi.mock("react-router", async original => ({ ...(await original<typeof import("react-router")>()), useNavigate: () => navigate }));
 vi.mock("react-i18next", () => ({
@@ -21,6 +23,12 @@ vi.mock("@/features/project-planner/api", async original => ({
   useSchedulePlan: () => ({ mutate: scheduleMutate, isPending: false }),
 }));
 
+vi.mock("@/features/briefings/api", async original => ({
+  ...(await original<typeof import("@/features/briefings/api")>()),
+  useBriefingResponse: (id: string | null) => ({ data: id ? briefing.response : undefined }),
+  useUpdateResponse: () => ({ mutateAsync: linkMutate }),
+}));
+
 const { default: ProjectPlannerPage } = await import("./project-planner.page");
 
 const draft: Draft = {
@@ -32,7 +40,24 @@ const draft: Draft = {
 };
 
 describe("ProjectPlannerPage", () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => { vi.clearAllMocks(); briefing.response = undefined; linkMutate.mockResolvedValue({}); });
+
+  it("starts from a briefing answer and links the new project back to it", async () => {
+    briefing.response = {
+      id: "r1", name: "Marina", formTitle: "Site institucional", files: [],
+      answers: [{ questionId: "g", label: "Objetivo", type: "single", value: "Gerar contatos" }, { questionId: "d", label: "Prazo", type: "date", value: "2099-03-01" }],
+    };
+    draftMutate.mockResolvedValue(draft);
+    applyMutate.mockResolvedValue({ projectId: "p1", tasks: 1, endDate: "2026-12-03" });
+    render(<MemoryRouter initialEntries={["/dashboard/project/plan?briefing=r1"]}><ProjectPlannerPage /></MemoryRouter>);
+    expect(screen.getByLabelText("projectPlanner.form.briefing")).toHaveValue("Objetivo: Gerar contatos\nPrazo: 2099-03-01");
+    expect(screen.getByDisplayValue("Site institucional · Marina")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("2099-03-01")).toBeInTheDocument();
+    fireEvent.submit(screen.getByLabelText("projectPlanner.form.briefing").closest("form")!);
+    await waitFor(() => expect(draftMutate).toHaveBeenCalled());
+    fireEvent.click(await screen.findByRole("button", { name: "projectPlanner.review.create" }));
+    await waitFor(() => expect(linkMutate).toHaveBeenCalledWith({ id: "r1", projectId: "p1" }));
+  });
 
   it("sends the brief, shows the plan with warnings and creates the project", async () => {
     draftMutate.mockResolvedValue(draft);

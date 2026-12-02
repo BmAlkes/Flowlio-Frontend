@@ -26,7 +26,8 @@ export const useSessionPersistence = () => {
         "/privacy-policy",
         "/terms-of-service",
       ];
-      const isAuthRoute = location.pathname.startsWith("/auth");
+      // Auth pages and public client-facing forms (briefings) are not where a session should resume.
+      const isAuthRoute = location.pathname.startsWith("/auth") || location.pathname.startsWith("/b/");
 
       // Only store protected routes, not public routes
       if (!publicRoutes.includes(location.pathname) && !isAuthRoute) {

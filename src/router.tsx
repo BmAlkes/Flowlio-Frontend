@@ -63,6 +63,9 @@ const DashboardsPage = lazy(() => import("./pages/dashboards.page"));
 const DashboardBoardPage = lazy(() => import("./pages/dashboard-board.page"));
 const ProjectPlannerPage = lazy(() => import("./pages/project-planner.page"));
 const ProofsPage = lazy(() => import("./pages/proofs.page"));
+const BriefingsPage = lazy(() => import("./pages/briefings.page"));
+const BriefingPage = lazy(() => import("./pages/briefing.page"));
+const PublicBriefingPage = lazy(() => import("./pages/public-briefing.page"));
 const ClientApprovalsPage = lazy(() => import("./pages/client-approvals.page"));
 const WhiteboardPage = lazy(() => import("./pages/whiteboard.page"));
 const AttentionPage = lazy(() => import("./pages/attention.page"));
@@ -416,6 +419,9 @@ const AppRoutes = () => {
         element={<LazyWrapper component={CheckoutPage} />}
       />
 
+      {/* Public briefing form - no auth, opened by prospects from the agency's link */}
+      <Route path="/b/:orgSlug/:slug" element={<LazyWrapper component={PublicBriefingPage} />} />
+
       {/* Public payment link page - no auth, client-facing */}
       <Route
         path="/pay/:id"
@@ -483,6 +489,8 @@ const AppRoutes = () => {
         <Route path="dashboards/:id" element={<LazyWrapper component={DashboardBoardPage} />} />
         <Route path="proofs" element={<LazyWrapper component={ProofsPage} />} />
         <Route path="proofs/:id" element={<LazyWrapper component={ProofsPage} />} />
+        <Route path="briefings" element={<LazyWrapper component={BriefingsPage} />} />
+        <Route path="briefings/:id" element={<LazyWrapper component={BriefingPage} />} />
         <Route
           element={<LazyWrapper component={AiAssistPage} />}
           path="ai-assist"

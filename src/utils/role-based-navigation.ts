@@ -276,6 +276,11 @@ const userOrgOwnerNavItems: NavItem[] = [
     icon: React.createElement(Users),
   },
   {
+    url: "/dashboard/briefings",
+    title: "briefings",
+    icon: React.createElement(ClipboardList),
+  },
+  {
     url: "/dashboard/calender",
     title: "calendar",
     icon: React.createElement(IoCalendarOutline),
@@ -452,6 +457,11 @@ const subAdminNavItems: NavItem[] = [
     icon: React.createElement(Users),
   },
   {
+    url: "/dashboard/briefings",
+    title: "briefings",
+    icon: React.createElement(ClipboardList),
+  },
+  {
     url: "/dashboard/calender",
     title: "calendar",
     icon: React.createElement(IoCalendarOutline),
@@ -546,6 +556,11 @@ const superAdminNavItems: NavItem[] = [
     url: "/dashboard/leads",
     title: "leads",
     icon: React.createElement(Users),
+  },
+  {
+    url: "/dashboard/briefings",
+    title: "briefings",
+    icon: React.createElement(ClipboardList),
   },
   {
     url: "/dashboard/calender",

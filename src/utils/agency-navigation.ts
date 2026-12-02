@@ -7,7 +7,7 @@ export function groupAgencyNavigation(items: NavItem[]): NavItem[] {
   const used = new Set<string>();
   const groups = [
     ["agencyHome", ["dashboard", "attention"]],
-    ["agencyClients", ["clientManagement", "leads", "proposals"]],
+    ["agencyClients", ["clientManagement", "leads", "briefings", "proposals"]],
     ["agencyWork", ["projects", "tasksManagement", "calendar", "whiteboards", "timeTracking", "mediaCenter", "conversations", "aiAssistance"]],
     ["agencyFinance", ["invoices", "revenue", "reports", "paymentLinks"]],
     ["agencyTeam", ["teamCapacity", "userManagement"]],
