@@ -1,10 +1,32 @@
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, CircleDashed, ListTodo, MessageSquare, Pencil, SmilePlus, Trash2, Wrench, Zap } from "lucide-react";
+import { CheckCircle2, CircleDashed, FileText, ListTodo, MessageSquare, Pencil, SmilePlus, Trash2, Wrench, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { REACTIONS, useMessageActions, type Message } from "./api";
+import { REACTIONS, useMessageActions, type Message, type MessageAttachment } from "./api";
+
+const sizeLabel = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+
+/** Images show as thumbnails; other files as a card with name and size. Both open the file in a new tab. */
+export function Attachments({ files }: { files: MessageAttachment[] }) {
+  const { t } = useTranslation();
+  if (!files.length) return null;
+  return (
+    <ul className="mt-2 flex flex-wrap gap-2" aria-label={t("conversations.attachedFiles")}>
+      {files.map(file => (
+        <li key={file.url}>
+          <a href={file.url} target="_blank" rel="noreferrer" className="block rounded-xl border border-border bg-background hover:border-[#1797b9]/50 focus-visible:outline-2 focus-visible:outline-[#1797b9]">
+            {file.type.startsWith("image/")
+              ? <img src={file.url} alt={file.name} loading="lazy" className="max-h-48 max-w-64 rounded-xl object-cover" />
+              : <span className="flex max-w-64 items-center gap-2 px-3 py-2"><FileText className="size-5 shrink-0 text-[#1797b9]" aria-hidden="true" />
+                  <span className="min-w-0"><span className="block truncate text-sm font-medium">{file.name}</span><span className="block text-xs text-muted-foreground">{sizeLabel(file.size)}</span></span></span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const COLORS = ["#db2777", "#7c3aed", "#0891b2", "#ea580c", "#16a34a", "#2563eb"];
 export const colorFor = (seed: string) => COLORS[[...seed].reduce((sum, char) => sum + char.charCodeAt(0), 0) % COLORS.length];
@@ -65,9 +87,9 @@ function ApprovalCard({ message, canDecide }: { message: Message; canDecide: boo
   );
 }
 
-export function MessageItem({ message, currentUserId, mentionNames, clientView, canManage, onOpenThread, onOpenTask, inThread = false, footer }: {
+export function MessageItem({ message, currentUserId, mentionNames, clientView, canManage, onOpenThread, onOpenTask, inThread = false, footer, highlighted = false }: {
   message: Message; currentUserId: string; mentionNames: string[]; clientView: boolean; canManage: boolean;
-  onOpenThread?: (id: string) => void; onOpenTask?: (taskId: string) => void; inThread?: boolean; footer?: ReactNode;
+  onOpenThread?: (id: string) => void; onOpenTask?: (taskId: string) => void; inThread?: boolean; footer?: ReactNode; highlighted?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const { edit, remove, react } = useMessageActions();
@@ -89,7 +111,7 @@ export function MessageItem({ message, currentUserId, mentionNames, clientView, 
   }
   const name = message.authorName ?? t("conversations.someone");
   return (
-    <article className="group relative flex gap-3 rounded-lg px-2 py-1.5 hover:bg-muted/40">
+    <article id={`message-${message.id}`} className={cn("group relative flex gap-3 rounded-lg px-2 py-1.5 transition-colors duration-700 hover:bg-muted/40", highlighted && "bg-[#1797b9]/15 ring-1 ring-[#1797b9]/40")}>
       <Avatar name={name} image={message.authorImage} seed={message.authorId ?? name} client={message.authorKind === "client"} />
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
@@ -105,8 +127,9 @@ export function MessageItem({ message, currentUserId, mentionNames, clientView, 
             <div className="flex gap-2"><Button size="sm" type="submit" disabled={edit.isPending}>{t("conversations.save")}</Button><Button size="sm" type="button" variant="ghost" onClick={() => setEditing(false)}>{t("conversations.cancel")}</Button></div>
           </form>
         ) : (
-          <p className="mt-0.5 whitespace-pre-wrap break-words text-sm leading-relaxed"><Body text={message.body} names={mentionNames} /></p>
+          message.body ? <p className="mt-0.5 whitespace-pre-wrap break-words text-sm leading-relaxed"><Body text={message.body} names={mentionNames} /></p> : null
         )}
+        <Attachments files={message.attachments ?? []} />
         {message.tasks.map(task => (
           <button key={task.id} type="button" onClick={() => onOpenTask?.(task.id)}
             className="mt-2 flex max-w-md items-center gap-3 rounded-xl border border-border bg-background px-3 py-2 text-start hover:border-[#1797b9]/50">

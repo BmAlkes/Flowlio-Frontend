@@ -78,7 +78,8 @@
     "field_changed": "Campo mudou",
     "assignee_changed": "Alguém foi atribuído",
     "due_date": "Prazo chegando",
-    "schedule": "Em um horário fixo"
+    "schedule": "Em um horário fixo",
+    "client_decision": "Cliente decidiu a aprovação"
   },
   "conditions": {
     "status": "Status",
@@ -138,7 +139,10 @@
     "due_after_other": "o prazo passar {{count}} dias",
     "every_day": "todo dia",
     "every_week": "toda {{day}}",
-    "every_month": "todo dia {{day}} do mês"
+    "every_month": "todo dia {{day}} do mês",
+    "client_approved": "o cliente aprovar um arquivo",
+    "client_changes": "o cliente pedir ajustes num arquivo",
+    "client_any": "o cliente decidir sobre um arquivo"
   },
   "if": {
     "status_is": "o status for {{status}}",
@@ -183,6 +187,16 @@
     "assignedStartMessage": "Você recebeu a tarefa \"{{task}}\" em {{project}}.",
     "newTaskDue": "Dar 7 dias de prazo a toda tarefa nova",
     "weekly": "Criar o relatório semanal toda segunda",
-    "weeklyTitle": "Relatório semanal"
+    "weeklyTitle": "Relatório semanal",
+    "approvedDone": "Concluir a tarefa quando o cliente aprovar",
+    "approvedDoneMessage": "O cliente aprovou o arquivo de \"{{task}}\". Tarefa concluída.",
+    "changesBack": "Voltar para ajustes quando o cliente pedir",
+    "changesBackMessage": "O cliente pediu ajustes no arquivo de \"{{task}}\"."
+  },
+  "decision": "Decisão",
+  "decisions": {
+    "approved": "Cliente aprovou",
+    "changes": "Cliente pediu ajustes",
+    "any": "Qualquer decisão"
   }
 }

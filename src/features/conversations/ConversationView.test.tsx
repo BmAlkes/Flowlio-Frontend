@@ -94,3 +94,33 @@ it("channels have no client side", async () => {
   await screen.findByText(/Combinado com/);
   expect(screen.queryByRole("tab", { name: /Com o cliente/ })).toBeNull();
 });
+
+it("sends files with a message and shows them: images as thumbnails, other files as cards", async () => {
+  byAudience.internal = [message({ body: "", attachments: [
+    { name: "home.png", url: "https://res.cloudinary.com/demo/messages/home.png", type: "image/png", size: 2048 },
+    { name: "proposta.pdf", url: "https://res.cloudinary.com/demo/messages/proposta.pdf", type: "application/pdf", size: 3 * 1024 * 1024 },
+  ] })];
+  renderView(conversation());
+  const user = userEvent.setup();
+  expect(await screen.findByRole("img", { name: "home.png" })).toHaveAttribute("src", "https://res.cloudinary.com/demo/messages/home.png");
+  expect(screen.getByText("3.0 MB")).toBeInTheDocument();
+
+  const file = new File(["%PDF-1.4"], "escopo.pdf", { type: "application/pdf" });
+  await user.upload(screen.getByTestId("composer-files"), file);
+  expect(screen.getByText("escopo.pdf")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Enviar" }));
+  await waitFor(() => expect(api.post).toHaveBeenCalledWith("/conversations/c1/messages", expect.objectContaining({
+    body: "", attachments: [{ name: "escopo.pdf", data: expect.stringMatching(/^data:application\/pdf;base64,/) }],
+  })));
+  await waitFor(() => expect(screen.queryByText("escopo.pdf")).toBeNull());
+});
+
+it("a notification brings its message into view and opens the thread", async () => {
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
+    <ConversationView conversation={conversation()} compact focus={{ messageId: "m1", thread: true }} />
+  </MemoryRouter></QueryClientProvider>);
+  expect(await screen.findByText("Feito")).toBeInTheDocument();
+  await waitFor(() => expect(document.getElementById("message-m1")?.className).toContain("ring-1"));
+});

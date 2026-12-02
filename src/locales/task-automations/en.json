@@ -78,7 +78,8 @@
     "field_changed": "Field changed",
     "assignee_changed": "Someone assigned",
     "due_date": "Due date approaching",
-    "schedule": "On a schedule"
+    "schedule": "On a schedule",
+    "client_decision": "Client decided on an approval"
   },
   "conditions": {
     "status": "Status",
@@ -138,7 +139,10 @@
     "due_after_other": "{{count}} days after the due date",
     "every_day": "every day",
     "every_week": "every {{day}}",
-    "every_month": "on day {{day}} of every month"
+    "every_month": "on day {{day}} of every month",
+    "client_approved": "the client approves a file",
+    "client_changes": "the client asks for changes on a file",
+    "client_any": "the client decides on a file"
   },
   "if": {
     "status_is": "the status is {{status}}",
@@ -183,6 +187,16 @@
     "assignedStartMessage": "You were assigned \"{{task}}\" in {{project}}.",
     "newTaskDue": "Give every new task a 7-day due date",
     "weekly": "Create the weekly report every Monday",
-    "weeklyTitle": "Weekly report"
+    "weeklyTitle": "Weekly report",
+    "approvedDone": "Complete the task when the client approves",
+    "approvedDoneMessage": "The client approved the file for \"{{task}}\". Task completed.",
+    "changesBack": "Move back to changes when the client asks",
+    "changesBackMessage": "The client asked for changes on the file for \"{{task}}\"."
+  },
+  "decision": "Decision",
+  "decisions": {
+    "approved": "Client approved",
+    "changes": "Client asked for changes",
+    "any": "Any decision"
   }
 }

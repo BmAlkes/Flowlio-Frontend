@@ -19,6 +19,7 @@ import {
 } from "@/hooks/useNotifications";
 import { IoChatboxEllipsesOutline } from "react-icons/io5";
 import { Link, useNavigate } from "react-router";
+import { conversationLink } from "@/features/conversations/links";
 import {
   Bell, InboxIcon, Ticket, Users, AlertCircle, MessageCircleMore, AlertTriangle,
   ClipboardX, ShieldAlert, BarChart3, Receipt, Link2, Webhook, UserX, UserMinus, Gauge, AtSign,
@@ -159,6 +160,11 @@ export const NotificationsDropdown: React.FC<{ className?: string }> = ({
 
     const ticketId = notification.data?.ticketId;
     const userRole = user?.user.role;
+    const conversation = conversationLink(notification.data, userRole);
+    if (conversation && userRole !== "viewer") {
+      navigate(conversation);
+      return;
+    }
     if (userRole === "client" && typeof notification.data?.clientRequestId === "string") {
       navigate(`/clients/pending?requestId=${encodeURIComponent(notification.data.clientRequestId)}`);
       return;

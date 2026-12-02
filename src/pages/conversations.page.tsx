@@ -44,6 +44,10 @@ export default function ConversationsPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const selectedId = params.get("c");
+  // ?m=<message>&a=<internal|client>&t=1 come from notifications: open that tab, scroll to the message, open its thread.
+  const focusId = params.get("m");
+  const focus = useMemo(() => (focusId ? { messageId: focusId, thread: params.get("t") === "1" } : null), [focusId, params]);
+  const focusAudience = params.get("a") === "client" ? "client" as const : params.get("a") === "internal" ? "internal" as const : undefined;
   const { data: session } = useUser();
   useConversationSocket();
   const sidebar = useSidebar();
@@ -168,7 +172,7 @@ export default function ConversationsPage() {
               )}
             </header>
             <div className="min-h-0 flex-1">
-              <ConversationView key={selected.data.id} conversation={selected.data} onOpenThread={setThread}
+              <ConversationView key={`${selected.data.id}:${focusId ?? ""}`} conversation={selected.data} onOpenThread={setThread} focus={focus} initialAudience={focusAudience}
                 onOpenTask={taskId => navigate(`/dashboard/task-management?task=${taskId}`)} />
             </div>
           </>

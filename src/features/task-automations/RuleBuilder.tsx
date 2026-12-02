@@ -43,9 +43,9 @@ function FieldValueInput({ field, value, onChange, members, anyLabel }: {
 
 function TriggerEditor({ trigger, onChange, lookup }: { trigger: Trigger; onChange: (trigger: Trigger) => void; lookup: Lookup }) {
   const { t } = useTranslation();
-  const types: Trigger["type"][] = ["task_created", "status_changed", "field_changed", "assignee_changed", "due_date", "schedule"];
+  const types: Trigger["type"][] = ["task_created", "status_changed", "field_changed", "assignee_changed", "client_decision", "due_date", "schedule"];
   const start = (type: Trigger["type"]): Trigger =>
-    type === "field_changed" ? { type, fieldId: lookup.fields[0]?.id ?? "" } : type === "due_date" ? { type, offsetDays: 1 } : type === "schedule" ? { type, every: "week", weekday: 1 } : { type } as Trigger;
+    type === "field_changed" ? { type, fieldId: lookup.fields[0]?.id ?? "" } : type === "due_date" ? { type, offsetDays: 1 } : type === "schedule" ? { type, every: "week", weekday: 1 } : type === "client_decision" ? { type, decision: "approved" } : { type } as Trigger;
   const field = trigger.type === "field_changed" ? lookup.fields.find(f => f.id === trigger.fieldId) : undefined;
   return (
     <div className="flex flex-wrap gap-2">
@@ -73,6 +73,15 @@ function TriggerEditor({ trigger, onChange, lookup }: { trigger: Trigger; onChan
             <FieldValueInput field={field} value={trigger.to} members={lookup.members} anyLabel={t("taskAutomations.anyValue")} onChange={to => onChange({ ...trigger, to })} />
           </Labeled>
         </>
+      )}
+      {trigger.type === "client_decision" && (
+        <Labeled label={t("taskAutomations.decision")}>
+          <select className={select} value={trigger.decision ?? ""} onChange={e => onChange({ type: "client_decision", decision: (e.target.value || undefined) as "approved" | "changes" | undefined })}>
+            <option value="approved">{t("taskAutomations.decisions.approved")}</option>
+            <option value="changes">{t("taskAutomations.decisions.changes")}</option>
+            <option value="">{t("taskAutomations.decisions.any")}</option>
+          </select>
+        </Labeled>
       )}
       {trigger.type === "due_date" && (
         <>

@@ -102,12 +102,12 @@ it("turns selected sticky notes into tasks of the board's project and paints the
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 
-it("installs and keeps whiteboard libraries for the organization", async () => {
+it("installs libraries through a library adapter", async () => {
   render(<MemoryRouter><WhiteboardEditor board={board()} /></MemoryRouter>);
   await waitFor(() => expect((state.library as { excalidrawAPI: unknown }).excalidrawAPI).not.toBeNull());
   const options = state.library as { excalidrawAPI: unknown; adapter: { load: () => unknown; save: (data: { libraryItems: unknown[] }) => void } };
   expect(options.excalidrawAPI).not.toBeNull();
-  options.adapter.save({ libraryItems: [{ id: "lib-1" }] });
-  expect(localStorage.getItem("flowlio:whiteboard-library:org-a")).toBe('[{"id":"lib-1"}]');
-  expect(options.adapter.load()).toEqual({ libraryItems: [{ id: "lib-1" }] });
+  // The adapter itself (server storage, merge on conflict) is covered in library.test.ts.
+  expect(typeof options.adapter.load).toBe("function");
+  expect(typeof options.adapter.save).toBe("function");
 });
