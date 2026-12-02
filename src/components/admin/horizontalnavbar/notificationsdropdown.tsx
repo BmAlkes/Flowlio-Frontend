@@ -165,6 +165,10 @@ export const NotificationsDropdown: React.FC<{ className?: string }> = ({
       navigate(conversation);
       return;
     }
+    if (typeof notification.data?.clientReportRunId === "string" && userRole !== "client" && userRole !== "viewer") {
+      navigate(`/dashboard/settings/client-reports?run=${encodeURIComponent(notification.data.clientReportRunId)}`);
+      return;
+    }
     if (typeof notification.data?.briefingId === "string" && userRole !== "client" && userRole !== "viewer") {
       const responseId = typeof notification.data.responseId === "string" ? `&r=${encodeURIComponent(notification.data.responseId)}` : "";
       navigate(`/dashboard/briefings/${encodeURIComponent(notification.data.briefingId)}?tab=responses${responseId}`);

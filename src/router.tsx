@@ -67,6 +67,7 @@ const BriefingsPage = lazy(() => import("./pages/briefings.page"));
 const BriefingPage = lazy(() => import("./pages/briefing.page"));
 const PublicBriefingPage = lazy(() => import("./pages/public-briefing.page"));
 const ProjectDocsPage = lazy(() => import("./pages/project-docs.page"));
+const ClientReportsPage = lazy(() => import("./pages/client-reports.page"));
 const ClientApprovalsPage = lazy(() => import("./pages/client-approvals.page"));
 const WhiteboardPage = lazy(() => import("./pages/whiteboard.page"));
 const AttentionPage = lazy(() => import("./pages/attention.page"));
@@ -513,6 +514,7 @@ const AppRoutes = () => {
           path="settings/automations"
         />
         <Route path="settings/workflows" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={WorkflowsPage} /></AdminManagerOrOrgOwnerRoute>} />
+        <Route path="settings/client-reports" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={ClientReportsPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="settings/task-automations" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={TaskAutomationsPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="settings/operations" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={OperationsPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route
