@@ -1,0 +1,201 @@
+{
+  "help": "Ajuda desta tela",
+  "eyebrow": "Primeira vez aqui",
+  "showMe": "Me mostre",
+  "gotIt": "Entendi",
+  "noMore": "Não mostrar mais dicas",
+  "turnOn": "Voltar a mostrar dicas",
+  "offNote": "As dicas estão desligadas. O botão ? continua mostrando a explicação de cada tela.",
+  "step": "Passo {{n}} de {{total}}",
+  "back": "Voltar",
+  "next": "Próximo",
+  "finish": "Concluir",
+  "closeTour": "Fechar o tour",
+  "screens": {
+    "projects": {
+      "title": "Projetos: o centro de todo o trabalho",
+      "body": "Cada projeto junta as tarefas, arquivos, aprovações, horas e conversas de um cliente.",
+      "p1": "Crie do zero, a partir de um modelo, ou deixe o Lio montar o plano",
+      "p2": "Veja os prazos de todos os projetos no Gantt",
+      "p3": "Abra um projeto para ver tarefas, Docs e o que espera o cliente"
+    },
+    "project-view": {
+      "title": "Tudo de um projeto numa tela",
+      "body": "Progresso, tarefas, arquivos e o que está esperando o cliente.",
+      "p1": "Em Docs ficam atas, escopo e guias, com o cliente ou só para a equipe",
+      "p2": "Tarefas públicas aparecem no portal do cliente",
+      "p3": "Rentabilidade compara horas e custos com o valor do projeto"
+    },
+    "project-docs": {
+      "title": "Docs: as páginas do projeto",
+      "body": "Escreva atas, escopo e guias da marca junto do trabalho, em vez de arquivos soltos.",
+      "p1": "Comece por um modelo ou por uma página em branco",
+      "p2": "Use @ Tarefa para citar uma tarefa com o status sempre atualizado",
+      "p3": "Escolha se a página é só da equipe ou também do cliente"
+    },
+    "tasks": {
+      "title": "Tarefas de todos os projetos",
+      "body": "Veja o que está a fazer, em andamento e pronto, e arraste os cartões para mudar o status.",
+      "p1": "Alterne entre quadro e lista",
+      "p2": "Filtre por projeto, responsável ou campo personalizado",
+      "p3": "Abra uma tarefa para comentar, anexar arquivos e registrar horas"
+    },
+    "leads": {
+      "title": "Leads: quem ainda não é cliente",
+      "body": "Acompanhe cada contato desde o primeiro e-mail até a proposta aceita.",
+      "p1": "Mova os leads pelas etapas do funil",
+      "p2": "Receba leads de formulários e anúncios por webhook",
+      "p3": "Respostas de briefings também entram aqui"
+    },
+    "clients": {
+      "title": "Clientes",
+      "body": "Os dados de cada cliente, os projetos, os contratos e o acesso ao portal.",
+      "p1": "Abra um cliente para ver histórico, notas e contratos",
+      "p2": "Libere o portal para o cliente acompanhar e aprovar sozinho",
+      "p3": "Quem ainda não é cliente fica em Leads"
+    },
+    "conversations": {
+      "title": "Conversas",
+      "body": "Mensagens da equipe e com o cliente, organizadas por projeto, sem e-mail perdido.",
+      "p1": "Mande arquivos junto da mensagem",
+      "p2": "As notificações abrem direto na mensagem certa",
+      "p3": "O cliente responde pelo portal"
+    },
+    "automations": {
+      "title": "Automações fazem o trabalho repetitivo por você",
+      "body": "Avisos prontos que o Flowlio manda sozinho, como tarefa atrasada ou projeto em risco.",
+      "p1": "Ligue ou desligue cada automação quando quiser",
+      "p2": "Escolha o horário em que ela roda",
+      "p3": "Em Regras de projetos, monte as suas: quando algo acontece, faça isto"
+    },
+    "briefings": {
+      "title": "Briefings: o cliente conta o que precisa",
+      "body": "Monte um formulário, mande o link, e cada resposta chega aqui já como lead.",
+      "p1": "Comece por um modelo e ajuste as perguntas",
+      "p2": "Ninguém precisa de conta para responder",
+      "p3": "Use Planejar com Lio para transformar a resposta em projeto"
+    },
+    "proofs": {
+      "title": "Aprovações de arquivos",
+      "body": "Mande peças para o cliente aprovar e receba comentários no ponto exato da imagem.",
+      "p1": "Cada nova versão fica guardada (v1, v2…)",
+      "p2": "O cliente aprova ou pede ajustes pelo portal",
+      "p3": "Uma automação pode concluir a tarefa quando o cliente aprova"
+    },
+    "time": {
+      "title": "Registro de horas",
+      "body": "Marque o tempo de cada tarefa com o cronômetro ou à mão.",
+      "p1": "As horas entram na rentabilidade do projeto",
+      "p2": "Horas faturáveis viram fatura com poucos cliques"
+    },
+    "invoices": {
+      "title": "Faturas",
+      "body": "Crie faturas e acompanhe o que já foi pago e o que está vencido.",
+      "p1": "Gere a fatura a partir das horas registradas",
+      "p2": "Coloque o seu próprio link de pagamento na fatura"
+    },
+    "proposals": {
+      "title": "Propostas",
+      "body": "Monte a proposta, mande para o cliente e receba a assinatura online.",
+      "p1": "Uma proposta aceita vira projeto"
+    },
+    "whiteboards": {
+      "title": "Quadros brancos",
+      "body": "Desenhe fluxos, mapas e ideias junto com a equipe.",
+      "p1": "A biblioteca de formas é compartilhada com toda a equipe"
+    },
+    "calendar": {
+      "title": "Calendário",
+      "body": "Prazos de tarefas e eventos num só lugar.",
+      "p1": "Conecte o Google Agenda para manter tudo sincronizado"
+    },
+    "client-reports": {
+      "title": "Relatório semanal ao cliente",
+      "body": "Uma vez por semana o cliente recebe por e-mail o que foi feito, o que vem a seguir e o que espera por ele.",
+      "p1": "Ligue por projeto e escolha o dia e a hora",
+      "p2": "Use Revisar antes de enviar para editar o texto",
+      "p3": "Semanas sem novidade não são enviadas"
+    },
+    "my-tasks": {
+      "title": "Suas tarefas",
+      "body": "Tudo o que está com você, de todos os projetos.",
+      "p1": "Mude o status quando avançar",
+      "p2": "Registre as horas de cada tarefa"
+    },
+    "portal-approvals": {
+      "title": "Aprovações",
+      "body": "Arquivos que a agência mandou para você conferir.",
+      "p1": "Clique no ponto da imagem para comentar",
+      "p2": "Aprove a versão ou peça ajustes"
+    },
+    "portal-project": {
+      "title": "Seu projeto",
+      "body": "Progresso, prazo e o que já foi entregue.",
+      "p1": "Em Docs ficam as páginas que a agência compartilhou com você",
+      "p2": "O que precisa de você aparece em destaque"
+    }
+  },
+  "tour": {
+    "project-create": {
+      "title": "Crie um projeto",
+      "body": "Dê um nome, escolha o cliente e o prazo. Depois é só adicionar as tarefas."
+    },
+    "project-plan": {
+      "title": "Ou deixe o Lio planejar",
+      "body": "Descreva o trabalho e o Lio sugere fases, tarefas e prazos. Você revisa antes de criar."
+    },
+    "project-templates": {
+      "title": "Modelos de projeto",
+      "body": "Salve um projeto que se repete e comece o próximo em segundos."
+    },
+    "tasks-new": {
+      "title": "Nova tarefa",
+      "body": "Crie uma tarefa e escolha o projeto, o responsável e o prazo."
+    },
+    "tasks-view": {
+      "title": "Quadro ou lista",
+      "body": "No quadro você arrasta os cartões entre as colunas; na lista vê tudo em linhas."
+    },
+    "tasks-filters": {
+      "title": "Encontre rápido",
+      "body": "Busque pelo nome e filtre por projeto, responsável ou campo."
+    },
+    "leads-new": {
+      "title": "Novo lead",
+      "body": "Cadastre um contato que ainda não é cliente."
+    },
+    "leads-view": {
+      "title": "Tabela ou funil",
+      "body": "No funil você arrasta o lead de etapa em etapa até fechar."
+    },
+    "leads-webhooks": {
+      "title": "Leads automáticos",
+      "body": "Ligue um formulário ou anúncio e os leads chegam aqui sozinhos."
+    },
+    "automations-nav": {
+      "title": "Três tipos de automação",
+      "body": "Lembretes prontos são avisos já configurados. Em Automações de tarefas e Regras de projetos você define quando e o que acontece."
+    },
+    "automation-toggle": {
+      "title": "Ligue ou desligue",
+      "body": "Cada automação pronta tem o seu botão. Desligada, ela não manda nada."
+    },
+    "automation-history": {
+      "title": "Execuções recentes",
+      "body": "Veja quando a automação rodou e quantos avisos ela mandou."
+    }
+  },
+  "portal": {
+    "greeting": "Olá, {{name}}! Aqui você acompanha o seu projeto",
+    "greetingNoName": "Aqui você acompanha o seu projeto",
+    "intro": "Tudo o que a agência faz para você, num só lugar.",
+    "progressTitle": "Ver o andamento",
+    "progressText": "Progresso, prazo e o que já foi entregue.",
+    "approveTitle": "Aprovar arquivos",
+    "approveText": "Clique no ponto da imagem para comentar e aprove a versão.",
+    "chatTitle": "Conversar com a equipe",
+    "chatText": "Mande mensagens e arquivos, sem e-mail perdido.",
+    "cta": "Ver meus projetos",
+    "later": "Agora não"
+  }
+}

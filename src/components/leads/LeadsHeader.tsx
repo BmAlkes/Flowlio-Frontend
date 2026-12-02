@@ -64,7 +64,7 @@ export const LeadsHeader = () => {
     <main className={`${workspacePage} leads-workspace`}>
       <WorkspaceHeader icon={ContactRound} title={t("leadsLayout.title")} description={t("leadsLayout.description")}
         actions={<>
-          <Button variant="outline" onClick={() => navigate("/dashboard/leads/webhooks")}><Webhook size={16} />Webhooks</Button>
+          <Button variant="outline" data-tour="leads-webhooks" onClick={() => navigate("/dashboard/leads/webhooks")}><Webhook size={16} />Webhooks</Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild><Button variant="outline">{t("leadsLayout.more")}<ChevronDown size={16} /></Button></DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -73,13 +73,13 @@ export const LeadsHeader = () => {
               <DropdownMenuItem disabled={exportLeads.isPending} onClick={runExport}><Download size={15} />{t(`leadsLayout.${exportLeads.isPending ? "exporting" : "export"}`)}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button className="ld-primary" onClick={() => setShowCreate(true)}><CirclePlus size={18} />{t("leadsLayout.newLead")}</Button>
+          <Button className="ld-primary" data-tour="leads-new" onClick={() => setShowCreate(true)}><CirclePlus size={18} />{t("leadsLayout.newLead")}</Button>
         </>} />
 
       <LeadStats leads={all} active={filters.stat} onSelect={stat => set("stat", filters.stat === stat ? null : stat)} />
 
       <div className="ld-toolbar">
-        <div className="ld-view-toggle" role="group" aria-label={t("leadsLayout.view")}>
+        <div className="ld-view-toggle" data-tour="leads-view" role="group" aria-label={t("leadsLayout.view")}>
           <Button variant="ghost" size="sm" aria-pressed={view === "table"} onClick={() => setView("table")}><List size={16} />{t("leadsLayout.table")}</Button>
           <Button variant="ghost" size="sm" aria-pressed={view === "pipeline"} onClick={() => setView("pipeline")}><LayoutGrid size={16} />{t("leadsLayout.pipeline")}</Button>
         </div>
