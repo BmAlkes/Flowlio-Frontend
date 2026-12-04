@@ -106,6 +106,7 @@ const UserLayout = lazy(() =>
   })),
 );
 const HomePage = lazy(() => import("./pages/home.page"));
+const AgencyLandingPage = lazy(() => import("./pages/agency-landing.page"));
 const WhatIsFlowlioPage = lazy(() => import("./pages/whatisflowlio.page"));
 const ShowcasePage = lazy(() => import("./pages/showcase.page"));
 const BlogPage = lazy(() => import("./pages/blog.page"));
@@ -363,6 +364,9 @@ const AppRoutes = () => {
         path="/pricing"
         element={<LazyWrapper component={PricingPage} />}
       />
+      {/* Prospecting landing; links may carry ?lang= and ?nicho= */}
+      <Route path="/agencias" element={<LazyWrapper component={AgencyLandingPage} />} />
+      <Route path="/agencies" element={<LazyWrapper component={AgencyLandingPage} />} />
       <Route
         path="/workflow"
         element={<LazyWrapper component={WorkFlowPage} />}

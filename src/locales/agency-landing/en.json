@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "title": "Flowlio for agencies: leads, projects and clients in one place",
+    "description": "Project management and CRM for agencies. Sales pipeline, tasks, approvals, hours and a portal where clients follow everything."
+  },
+  "nav": { "label": "Main", "features": "Features", "how": "How it works", "pricing": "Pricing", "faq": "Questions", "login": "Log in", "start": "Start free", "language": "Language" },
+  "hero": {
+    "badge": "Project management and CRM for agencies",
+    "title": "Leads, projects, tasks and clients in",
+    "highlight": "one workflow.",
+    "subtitle": "Flowlio brings your agency's sales pipeline, projects, hours and approvals together. And your client follows everything in the portal, without having to ask.",
+    "start": "Start free",
+    "demo": "See how it works",
+    "checks": ["No credit card", "In English, Portuguese, Spanish and Hebrew", "Tips on every screen"],
+    "niches": {
+      "marketing": { "badge": "For marketing agencies", "title": "Campaigns, approvals and clients in", "highlight": "one workflow." },
+      "design": { "badge": "For design studios", "title": "Briefs, versions and client approval in", "highlight": "one workflow." },
+      "dev": { "badge": "For software studios", "title": "Scope, sprints, hours and clients in", "highlight": "one workflow." },
+      "consultoria": { "badge": "For consultancies", "title": "Proposals, deliverables and billable hours in", "highlight": "one workflow." },
+      "freelancer": { "badge": "For freelancers", "title": "Your clients, projects and invoices in", "highlight": "one place." }
+    }
+  },
+  "mock": {
+    "menu": ["Dashboard", "Leads", "Clients", "Projects", "Tasks", "Conversations", "Approvals", "Hours", "Invoices", "Automations"],
+    "greeting": "Good morning, Ana",
+    "thisWeek": "This week",
+    "statLeads": "Leads in pipeline",
+    "statProjects": "Active projects",
+    "statHours": "Hours this week",
+    "statWaiting": "Waiting on client",
+    "funnel": "Sales pipeline",
+    "stages": ["New", "Contacted", "Proposal", "Won"],
+    "projects": "Projects",
+    "projectNames": ["Grain Bakery website", "Vitta social", "Oca branding", "Rota app"],
+    "waitingClient": "waiting on client",
+    "onTrack": "on track",
+    "automation": "Automation",
+    "automationWhen": "Task is overdue",
+    "automationThen": "Notify the owner",
+    "lio": "Lio",
+    "lioSays": "3 tasks are due today. Want me to tell the team?",
+    "hoursOf": "Hours · Bakery website",
+    "approved": "Client approved v4",
+    "approvedOf": "Summer post · Grain Bakery",
+    "newLead": "New lead from the “New website” brief · 5 min ago",
+    "plannerPrompt": "Company website with blog, 6 pages, delivered in 5 weeks",
+    "plannerPhases": ["Discovery and brief", "Wireframes and layout", "Development", "Content and review", "Launch"],
+    "plannerWeeks": "wk",
+    "plannerCreate": "Create project",
+    "proofFile": "feed-post.png",
+    "proofComments": ["Can the sun be a little smaller?", "Make the logo bigger down here"],
+    "proofAsk": "Request changes",
+    "proofApprove": "Approve",
+    "reportFrom": "From: Sun Agency via Flowlio",
+    "reportTitle": "Grain Bakery website · your week",
+    "reportBody": "We finished the menu page and v4 of the summer post. Next week the new photos go in. We only need your approval on the copy.",
+    "reportChips": ["68% done", "due on the 12th", "1 item waits on you"]
+  },
+  "audience": { "label": "Built for", "items": ["Marketing agencies", "Design studios", "Software studios", "Consultancies", "Freelancers", "Production companies", "Event agencies"] },
+  "features": {
+    "pill": "Features",
+    "title": "Everything your agency needs, from first contact to invoice",
+    "subtitle": "One place to sell, deliver and keep the client informed.",
+    "items": {
+      "portal": { "t": "Client portal with approvals", "d": "Clients see progress, comment on the exact spot of the artwork and approve the version. No screenshots, no “which one was final?”." },
+      "lio": { "t": "Lio, the assistant", "d": "Drafts the project plan from the brief, answers questions about your data and helps the team on WhatsApp, even by voice." },
+      "leads": { "t": "Leads and CRM", "d": "A visual pipeline, with leads arriving from forms and ads on their own." },
+      "briefings": { "t": "Briefs", "d": "A public form: every answer becomes a lead." },
+      "projects": { "t": "Projects and Docs", "d": "Templates, Gantt and pages for scope and meeting notes." },
+      "tasks": { "t": "Tasks", "d": "Board or list, with owner, due date and your own fields." },
+      "reports": { "t": "Weekly report", "d": "Every week the client gets a summary by e-mail." },
+      "time": { "t": "Hours and invoices", "d": "Timer, profitability and invoices from logged hours." },
+      "proposals": { "t": "Proposals", "d": "Proposals signed online that turn into projects." },
+      "automations": { "t": "Automations", "d": "Alerts for overdue work, risk and stalled leads, without you remembering." },
+      "calendar": { "t": "Google Calendar", "d": "Deadlines and events in sync with your calendar." },
+      "conversations": { "t": "Conversations", "d": "Team and client, per project, with files." },
+      "whiteboards": { "t": "Whiteboards", "d": "Flows and ideas with the team's shape library." },
+      "languages": { "t": "4 languages", "d": "English, Portuguese, Spanish and Hebrew, for your clients too." }
+    }
+  },
+  "steps": {
+    "pill": "How it works",
+    "title": "From lead to happy client in 4 steps",
+    "items": [
+      { "t": "Capture the lead", "d": "A brief, your website form, an ad or manual entry." },
+      { "t": "Lio plans it", "d": "Phases, tasks and deadlines suggested from the brief." },
+      { "t": "The team delivers", "d": "Tasks, hours and approvals in the same project." },
+      { "t": "The client follows along", "d": "Portal, approvals and a weekly summary by e-mail." }
+    ]
+  },
+  "story": {
+    "pill": "Inside",
+    "title": "Watch a project move through Flowlio",
+    "chapters": [
+      { "k": "Monday", "t": "The brief becomes a lead", "d": "The client fills in your form and shows up in the pipeline, answers saved." },
+      { "k": "Tuesday", "t": "Lio drafts the plan", "d": "Phases, tasks and deadlines in seconds. You adjust and create the project." },
+      { "k": "Thursday", "t": "The client approves on the exact spot", "d": "They click the artwork and comment. When they approve, the task closes itself." },
+      { "k": "Friday, 5 pm", "t": "The summary goes out on its own", "d": "The client gets what was done, what's next and what depends on them. You write nothing." }
+    ]
+  },
+  "lio": {
+    "pill": "Lio on WhatsApp",
+    "title": "Ask Lio without opening the app",
+    "subtitle": "Your team sends a message or a voice note and Lio answers with your agency's data. It also creates tasks, events and client notes.",
+    "chat": [
+      { "me": true, "text": "Lio, what's due today?" },
+      { "me": false, "text": "Two things: the menu copy (Ana) and Friday's stories (you). Want me to remind Ana?" },
+      { "me": true, "text": "yes, and add a review task for tomorrow" },
+      { "me": false, "text": "Done. I reminded Ana and created “Review menu copy” for tomorrow at 10 am." }
+    ]
+  },
+  "why": {
+    "pill": "Why Flowlio",
+    "title": "A simpler, more profitable way to serve clients",
+    "items": [
+      { "t": "Fewer tools", "d": "Trello, spreadsheets, forms and WhatsApp groups become one place." },
+      { "t": "Informed clients", "d": "They see progress in the portal and get a summary every week." },
+      { "t": "Profit in sight", "d": "Hours against project value: you know what's worth it." }
+    ]
+  },
+  "pricing": {
+    "pill": "Pricing",
+    "title": "Simple plans for agencies of every size",
+    "subtitle": "Start free, no credit card.",
+    "loading": "Loading plans",
+    "error": "Plans couldn't be loaded.",
+    "retry": "Try again",
+    "free": "Free",
+    "per": { "month": "/month", "year": "/year", "day": "/day" },
+    "trial": "{{count}} days free",
+    "start": "Start free",
+    "choose": "Choose plan",
+    "all": "See full plan details"
+  },
+  "faq": {
+    "title": "Before you ask",
+    "items": [
+      { "q": "Will my team learn it quickly?", "a": "Every screen explains itself on the first visit, with a short tour of the buttons that matter. The first steps stay in a corner until everyone is done." },
+      { "q": "Does my client need to install anything?", "a": "No. They open the portal in the browser, on a computer or a phone." },
+      { "q": "Do I need a card to try it?", "a": "No. Create your account, try it with a real client and pick a plan later." },
+      { "q": "What about projects already in progress?", "a": "Start with your next project and bring the others over gradually. Leads from forms and ads can flow in automatically from day one." },
+      { "q": "What about privacy?", "a": "You can export your organization's data or ask for it to be deleted whenever you want, right from the settings." }
+    ]
+  },
+  "final": {
+    "title": "More clarity, less chaos in your agency.",
+    "subtitle": "Create your account, add a project that's running right now and invite the client to the portal.",
+    "start": "Start free",
+    "whatsapp": "Chat on WhatsApp",
+    "formTitle": "Prefer a demo?",
+    "formText": "We'll show you Flowlio with your agency's projects.",
+    "name": "Your name",
+    "agency": "Agency",
+    "team": "Team size",
+    "teamOptions": ["Just me", "2 to 5 people", "6 to 15 people", "More than 15"],
+    "submit": "Ask for a demo on WhatsApp",
+    "note": "Opens WhatsApp with the message ready. Nothing is sent until you confirm.",
+    "message": "Hi! I'm {{name}}{{agency}} and I'd like a Flowlio demo. Team: {{team}}.",
+    "agencyJoin": " from {{agency}},"
+  },
+  "footer": { "tagline": "Project management and CRM for agencies and service businesses.", "product": "Product", "company": "Company", "legal": "Legal", "blog": "Blog", "pricing": "Pricing", "terms": "Terms", "privacy": "Privacy", "rights": "All rights reserved." }
+}

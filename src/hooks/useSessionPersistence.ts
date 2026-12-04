@@ -25,6 +25,8 @@ export const useSessionPersistence = () => {
         "/insights",
         "/privacy-policy",
         "/terms-of-service",
+        "/agencias",
+        "/agencies",
       ];
       // Auth pages and public client-facing forms (briefings) are not where a session should resume.
       const isAuthRoute = location.pathname.startsWith("/auth") || location.pathname.startsWith("/b/");
@@ -60,6 +62,8 @@ export const useSessionRestoration = () => {
         "/insights",
         "/privacy-policy",
         "/terms-of-service",
+        "/agencias",
+        "/agencies",
       ];
 
       // Don't redirect if user is on a public route - let them stay there
