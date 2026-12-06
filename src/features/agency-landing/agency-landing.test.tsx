@@ -26,7 +26,7 @@ const shape = (value: unknown, prefix = ""): string[] =>
 const plan = (id: string, price: number, extra: Partial<IPlan> = {}) => ({ id, name: id, description: `${id} plan`, price, currency: "BRL", features: { customFeatures: [`${id} feature`] }, isActive: true, createdAt: "", updatedAt: "", ...extra });
 
 beforeAll(async () => { await i18n.changeLanguage("pt"); });
-beforeEach(() => { vi.spyOn(window, "scrollTo").mockImplementation(() => undefined); state.plans = [plan("Starter", 49, { sortOrder: 1, trialDays: 14 }), plan("Pro", 99.9, { sortOrder: 2 }), plan("Hidden", 10, { isActive: false })]; });
+beforeEach(() => { vi.spyOn(window, "scrollTo").mockImplementation(() => undefined); state.plans = [plan("Starter", 49, { sortOrder: 1, trialDays: 14 }), plan("Free", 0, { sortOrder: 2 }), plan("Pro", 99.9, { sortOrder: 0 }), plan("Hidden", 10, { isActive: false })]; });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 function page(path = "/agencias") {
@@ -64,13 +64,17 @@ it("shows the real active plans in order, with price, trial and features", () =>
   page();
   const pricing = screen.getByRole("heading", { name: pt.pricing.title }).closest("section")!;
   const plans = within(pricing).getAllByRole("article");
-  expect(plans.map(article => within(article).getByRole("heading").textContent)).toEqual(["Starter", "Pro"]);
+  // Cheapest first, whatever the order in the database; the free plan is never the highlighted one.
+  expect(plans.map(article => within(article).getByRole("heading").textContent)).toEqual(["Free", "Starter", "Pro"]);
+  expect(plans[0]).not.toHaveClass("featured");
+  expect(plans[1]).toHaveClass("featured");
+  expect(plans[0]).not.toHaveTextContent("dias grátis");
   expect(formatPrice(state.plans[0] as IPlan, "pt")).toMatch(/^R\$\s49$/);
-  expect(plans[0]).toHaveTextContent(/R\$\s*49\/mês/);
-  expect(plans[1]).toHaveTextContent(/R\$\s*99,90\/mês/);
-  expect(plans[0]).toHaveTextContent("14 dias grátis");
-  expect(plans[1]).toHaveTextContent("7 dias grátis");
-  expect(plans[0]).toHaveTextContent("Starter feature");
+  expect(plans[1]).toHaveTextContent(/R\$\s*49\/mês/);
+  expect(plans[2]).toHaveTextContent(/R\$\s*99,90\/mês/);
+  expect(plans[1]).toHaveTextContent("14 dias grátis");
+  expect(plans[2]).toHaveTextContent("7 dias grátis");
+  expect(plans[1]).toHaveTextContent("Starter feature");
 });
 
 it("only accepts a real phone number for WhatsApp and builds an encoded link", () => {

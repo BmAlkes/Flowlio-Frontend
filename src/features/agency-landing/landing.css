@@ -166,12 +166,14 @@
 
 /* Pricing */
 .al-pricing { background: #f7fbfc; }
-.al-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1080px; margin-inline: auto; align-items: stretch; }
-.al-plan { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.al-plans { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 18px; max-width: 1200px; margin-inline: auto; align-items: stretch; }
+@media (max-width: 1100px) { .al-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .al-plans { grid-template-columns: 1fr; } }
+.al-plan { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .al-plan.featured { border: 2px solid var(--teal); box-shadow: 0 24px 50px rgba(23,151,185,.18); }
 .al-plan h3 { font-size: 21px; }
 .al-plan-desc { font-size: 15px; color: var(--muted); }
-.al-price { font-size: 40px; font-weight: 800; letter-spacing: -.03em; }
+.al-price { font-size: 38px; font-weight: 800; letter-spacing: -.03em; }
 .al-price small { font-size: 16px; font-weight: 500; color: var(--muted); margin-inline-start: 4px; }
 .al-trial { font-size: 14px; font-weight: 600; color: var(--teal-d); }
 .al-plan ul { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 15px; flex: 1; }

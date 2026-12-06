@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
 import { Loader2 } from "lucide-react";
 import { useFetchPublicPlans } from "@/hooks/usefetchplans";
@@ -27,7 +28,9 @@ export function Pricing() {
   const navigate = useNavigate();
   const { setSelectedPlan } = usePlanSelectionStore();
   const { data, isLoading, isError, refetch } = useFetchPublicPlans();
-  const plans = [...(data?.data ?? [])].filter(plan => plan.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)).slice(0, 4);
+  const plans = [...(data?.data ?? [])].filter(plan => plan.isActive !== false).sort((a, b) => Number(a.price) - Number(b.price) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0)).slice(0, 4);
+  // Cheapest first; the highlight goes to the plan just above the middle, never to the free one.
+  const featuredIndex = plans.length >= 3 ? Math.floor(plans.length / 2) : -1;
 
   const choose = (plan: IPlan) => {
     const index = (data?.data ?? []).indexOf(plan);
@@ -46,12 +49,12 @@ export function Pricing() {
         ? <p className="al-status" role="status"><Loader2 className="al-spin" size={20} aria-hidden="true" />{k("pricing.loading")}</p>
         : isError || !plans.length
           ? <div className="al-status" role="alert"><p>{k("pricing.error")}</p><button type="button" className="al-btn o sm" onClick={() => void refetch()}>{k("pricing.retry")}</button></div>
-          : <div className="al-plans">
+          : <div className="al-plans" style={{ "--cols": plans.length } as CSSProperties}>
             {plans.map((plan, i) => {
               const free = Number(plan.price) === 0;
               const features = plan.features?.customFeatures ?? [];
               const trial = plan.trialDays ?? 7;
-              const featured = plans.length >= 3 && i === 1;
+              const featured = i === featuredIndex;
               return <article key={plan.id} className={`al-plan ${featured ? "featured" : ""}`} data-reveal="" aria-labelledby={`al-plan-${plan.id}`}>
                 <h3 id={`al-plan-${plan.id}`}>{plan.customPlanName || plan.name}</h3>
                 {plan.description && <p className="al-plan-desc">{plan.description}</p>}
