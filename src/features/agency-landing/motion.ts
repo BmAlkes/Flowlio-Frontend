@@ -20,7 +20,6 @@ export function useLandingMotion(root: RefObject<HTMLElement | null>, key: strin
         gsap.from("[data-in]", { y: 30, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" });
         gsap.from(".al-laptop", { rotateX: 24, y: 70, opacity: 0, duration: 1.3, ease: "power3.out", delay: 0.1 });
         gsap.from(".al-float", { scale: 0.75, opacity: 0, duration: 0.7, stagger: 0.12, delay: 0.7, ease: "back.out(1.7)" });
-        gsap.from(".al-stats > div, .al-stages > div, .al-bars i, .al-progress", { opacity: 0, y: 10, duration: 0.5, stagger: 0.04, delay: 0.8 });
 
         // Leaving the hero: the laptop leans back and the cards drift at their own speeds.
         if (wide) {
