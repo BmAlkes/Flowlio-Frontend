@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScreenFrame, useCopy, type ShotName } from "./Mocks";
 
-const SCREENS: ShotName[] = ["leads", "tasks", "proof", "report"];
+const SCREENS: ShotName[] = ["leads", "plan", "tasks", "proof", "report"];
 
 /**
  * A project's week, chapter by chapter. On wide screens with motion allowed the section pins and

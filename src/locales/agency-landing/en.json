@@ -168,6 +168,11 @@
       },
       {
         "k": "Tuesday",
+        "t": "Lio drafts the plan",
+        "d": "The brief becomes phases, tasks, hours and owners, plus what to ask the client and the risks. You review and create the project."
+      },
+      {
+        "k": "Wednesday",
         "t": "The team runs the project",
         "d": "Tasks with an owner and a due date, on a board or a list. Everyone knows what's due today."
       },
@@ -304,6 +309,7 @@
     "leads": "Flowlio's lead pipeline with the value of each stage",
     "tasks": "Flowlio's task board with to-do and in-progress tasks",
     "proof": "Flowlio's approval screen with comments pinned on the artwork",
-    "report": "The weekly summary e-mail the client receives"
+    "report": "The weekly summary e-mail the client receives",
+    "plan": "Flowlio's planner: Lio turns the brief into phases, tasks and hours"
   }
 }

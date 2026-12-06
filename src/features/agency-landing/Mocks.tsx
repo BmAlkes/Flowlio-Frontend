@@ -23,6 +23,7 @@ export function useCopy() {
 const SHOTS = {
   dashboard: { width: 1600, height: 1000 },
   leads: { width: 1240, height: 711 },
+  plan: { width: 1240, height: 711 },
   tasks: { width: 1240, height: 711 },
   proof: { width: 1240, height: 711 },
   report: { width: 760, height: 1036 },

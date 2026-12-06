@@ -168,6 +168,11 @@
       },
       {
         "k": "Martes",
+        "t": "Lio arma el plan",
+        "d": "Del briefing salen fases, tareas, horas y responsables, con lo que hay que preguntar al cliente y los riesgos. Revisas y creas el proyecto."
+      },
+      {
+        "k": "Miércoles",
         "t": "El equipo lleva el proyecto",
         "d": "Tareas con responsable y plazo, en tablero o en lista. Todos saben qué vence hoy."
       },
@@ -304,6 +309,7 @@
     "leads": "Embudo de leads de Flowlio con el valor de cada etapa",
     "tasks": "Tablero de tareas de Flowlio con tareas pendientes y en curso",
     "proof": "Pantalla de aprobación de Flowlio con comentarios marcados en la pieza",
-    "report": "El e-mail de resumen semanal que recibe el cliente"
+    "report": "El e-mail de resumen semanal que recibe el cliente",
+    "plan": "Planificador de Flowlio: Lio convierte el briefing en fases, tareas y horas"
   }
 }
