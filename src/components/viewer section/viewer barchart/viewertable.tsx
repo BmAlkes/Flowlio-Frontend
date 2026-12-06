@@ -213,7 +213,7 @@ export const ViewerTable = () => {
 
   if (tasksLoading) {
     return (
-      <PageWrapper className="h-full">
+      <PageWrapper className="h-full min-h-0 p-1 sm:p-1">
         <Center className="h-64">
           <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
         </Center>
@@ -222,7 +222,7 @@ export const ViewerTable = () => {
   }
 
   return (
-    <PageWrapper className="min-h-full h-[calc(100vh-100px)] overflow-y-auto">
+    <PageWrapper className="min-h-full h-[calc(100vh-100px)] overflow-y-auto p-1 sm:p-1">
       <Stack className="gap-0 w-full p-4">
         <Center className="justify-between">
           <Flex className="gap-1">

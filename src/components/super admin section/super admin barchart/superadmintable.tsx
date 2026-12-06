@@ -158,7 +158,7 @@ export const SuperAdminTable = () => {
 
   if (isLoading) {
     return (
-      <PageWrapper>
+      <PageWrapper className="p-1 sm:p-1 min-h-0">
         <Center className="justify-between p-4">
           <Stack className="gap-1">
             <h1 className="text-foreground text-2xl max-sm:text-xl font-medium">
@@ -175,7 +175,7 @@ export const SuperAdminTable = () => {
 
   if (error) {
     return (
-      <PageWrapper>
+      <PageWrapper className="p-1 sm:p-1 min-h-0">
         <Center className="justify-between p-4">
           <Stack className="gap-1">
             <h1 className="text-foreground text-2xl max-sm:text-xl font-medium">
@@ -191,7 +191,7 @@ export const SuperAdminTable = () => {
   }
 
   return (
-    <PageWrapper>
+    <PageWrapper className="p-1 sm:p-1 min-h-0">
       <Center className="justify-between p-4">
         <Stack className="gap-1">
           <h1 className="text-foreground text-2xl max-sm:text-xl font-medium">

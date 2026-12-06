@@ -138,7 +138,9 @@
     "subscriptions": "Subscriptions",
     "financial": "Financial",
     "workspace": "Workspace",
-    "generalSettings": "General"
+    "generalSettings": "General",
+    "whiteboards": "Whiteboards",
+    "conversations": "Conversations"
   },
   "superadmin": {
     "companies": {

@@ -19,6 +19,7 @@ import { GroupIcon, TaskManagementIcon } from "@/components/customeIcons";
 import { IoSettingsOutline } from "react-icons/io5";
 import { useUser } from "@/providers/user.provider";
 import { OnboardingProvider } from "@/components/onboarding/OnboardingProvider";
+import { ScreenTip, TipsProvider } from "@/features/tips/TipsProvider";
 
 export const navItems: NavItem[] = [
   {
@@ -95,12 +96,15 @@ export const ViewerLayout = () => {
       >
         <AppSidebar navItems={navItems} />
         <SidebarInset className="bg-transparent overflow-auto">
+          <TipsProvider>
           <HorizontalNavbar />
-          <Box className="pb-2">
+          <Box className="px-4 pb-8 pt-5">
             <ErrorBoundary section="this page" resetKey={location.pathname}>
+              <ScreenTip />
               <Outlet />
             </ErrorBoundary>
           </Box>
+          </TipsProvider>
         </SidebarInset>
       </SidebarProvider>
       <OnboardingProvider />

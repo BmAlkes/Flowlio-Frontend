@@ -15,6 +15,7 @@ import { CompactLanguageSwitcher } from "../../common/CompactLanguageSwitcher";
 
 import { ModeToggle } from "@/components/mode-toggle";
 import { GlobalAgent } from "@/components/ai assist/GlobalAgent";
+import { HelpButton } from "@/features/tips/TipsProvider";
 
 // Flexbox on purpose, not CSS grid: the set of items rendered here changes
 // per route (project selector only on some pages, quick actions only on
@@ -70,6 +71,7 @@ export const HorizontalNavbar = () => {
         )}
 
         <ModeToggle />
+        <HelpButton />
         <NotificationsDropdown />
         {/* <FaqDropdown className="max-md:hidden" /> */}
       </Flex>

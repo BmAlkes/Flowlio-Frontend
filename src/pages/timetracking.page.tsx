@@ -487,7 +487,7 @@ const TimeTrackingContent = () => {
   }, [appliedProject, appliedTask, appliedStatus]);
 
   return (
-    <Stack className="pt-6 gap-6 px-2">
+    <Stack className="gap-6">
       {/* Page Header */}
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">

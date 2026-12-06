@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 // import { SubscriptionGuard } from "@/components/common/subscriptionguard";
 import { OnboardingProvider } from "@/components/onboarding/OnboardingProvider";
+import { ScreenTip, TipsProvider } from "@/features/tips/TipsProvider";
+import { TrialBanner, TrialEndedGate } from "@/components/subscription/TrialStatus";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 import { GlobalCommandPalette } from "@/components/common/GlobalCommandPalette";
 
@@ -90,15 +92,20 @@ export const DashboardLayout = () => {
       >
         <AppSidebar navItems={navItems} />
         <SidebarInset className="bg-transparent overflow-auto">
+          <TipsProvider>
           <HorizontalNavbar />
-          <Box className="pb-2">
+          <TrialBanner />
+          <Box className="px-4 pb-8 pt-5">
             <ErrorBoundary section="this page" resetKey={location.pathname}>
+              <ScreenTip />
               <Outlet />
             </ErrorBoundary>
           </Box>
+          </TipsProvider>
         </SidebarInset>
       </SidebarProvider>
       <OnboardingProvider />
+      <TrialEndedGate />
       <GlobalCommandPalette />
     </Box>
     // </SubscriptionGuard>

@@ -1,4 +1,5 @@
 import { useUser } from "@/providers/user.provider";
+import { TaskFieldsPanel } from "@/features/custom-fields/TaskFields";
 import { AgentContextButton } from "@/components/ai assist/AgentContextButton";
 import { canCreateResources, canUpdateResources, canDeleteResources } from "@/utils/resourcePermissions";
 import React, { useState, useMemo } from "react";
@@ -22,7 +23,8 @@ import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { useFetchSubtasks } from "@/hooks/usefetchtasks";
-import { CommentThread } from "@/components/common/CommentThread";
+import { ContextConversation } from "@/features/conversations/ContextConversation";
+import { TaskReviews } from "@/features/proofing/TaskReviews";
 import { useDeleteTask } from "@/hooks/usedeletetask";
 import { useGetCurrentOrgUserMembers } from "@/hooks/usegetallusermembers";
 import { Box } from "../ui/box";
@@ -65,6 +67,7 @@ interface TaskDetailsModalProps {
     parentTitle?: string;
     startAfter?: string | null;
     finishBefore?: string | null;
+    customFields?: Record<string, unknown>;
   };
   allTasks: TaskForMap[];
   onOpenTask: (taskId: string) => void;
@@ -372,16 +375,14 @@ export const TaskDetailsModal: React.FC<TaskDetailsModalProps> = ({
                 </Box>
               )}
 
+              {task.projectId && (
+                <TaskReviews taskId={task.id} projectId={task.projectId} taskTitle={task.title} attachments={task.attachments} />
+              )}
+
               {/* Comments */}
               {task.projectId && (
-                <Box className="bg-muted/50 rounded-xl p-4">
-                  <CommentThread
-                    projectId={task.projectId}
-                    taskId={task.id}
-                    canComment
-                    maxHeight="15rem"
-                    showHeader
-                  />
+                <Box className="overflow-hidden rounded-xl border border-border bg-card">
+                  <ContextConversation context={{ taskId: task.id }} className="flex h-[26rem] flex-col" />
                 </Box>
               )}
 
@@ -487,6 +488,8 @@ export const TaskDetailsModal: React.FC<TaskDetailsModalProps> = ({
                   </span>
                 </Flex>
               </Box>
+
+              <TaskFieldsPanel taskId={task.id} projectId={task.projectId} initialValues={task.customFields} />
 
               {/* Due Date */}
               <Box className="bg-card rounded-xl p-4 border border-border">

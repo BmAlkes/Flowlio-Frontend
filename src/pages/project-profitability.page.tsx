@@ -37,7 +37,7 @@ export default function ProjectProfitabilityPage() {
     queryFn: async () => (await axios.get<{ data: ProfitabilityReport }>(`/projects/${encodeURIComponent(id)}/profitability`, { params: period })).data.data,
   });
   if (!allowed) return <p className="p-6">{t("profitability.forbidden")}</p>;
-  return <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 text-foreground">
+  return <main className="mx-auto max-w-6xl space-y-6 text-foreground">
     <Link className="inline-flex items-center gap-2 text-sm text-[#11718c] hover:underline dark:text-[#55bdd9]" to={`/dashboard/project/view/${id}`}><ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />{t("profitability.back")}</Link>
     <WorkspaceHeader icon={ChartNoAxesCombined} title={t("profitability.title")} description={query.data?.projectName} />
     <form className={workspaceToolbar} onSubmit={event => { event.preventDefault(); setPeriod({ from, to }); }}>

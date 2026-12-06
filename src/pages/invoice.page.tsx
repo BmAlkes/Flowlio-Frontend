@@ -12,7 +12,7 @@ import { useDataScope } from "@/hooks/useDataScope";
 const InvoicePage = () => {
   const scope = useDataScope();
   return (
-    <Box className="px-2">
+    <Box>
       <ReadyToBill />
       <InvoiceHeader key={scope} />
     </Box>

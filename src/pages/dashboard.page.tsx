@@ -95,7 +95,7 @@ const DashboardPage = () => {
   const showSide = manager || hasAIAssist;
 
   return (
-    <div className="home-dashboard mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-2 py-6 sm:px-4">
+    <div className="home-dashboard mx-auto flex w-full max-w-[1600px] flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4 px-1">
         <div>
           <p className="mb-1.5 text-[13px] font-medium text-muted-foreground first-letter:uppercase">{new Date().toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" })}</p>

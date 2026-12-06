@@ -57,6 +57,19 @@ const SettingsPage = lazy(() => import("./pages/settings.page"));
 const OperationsPage = lazy(() => import("./pages/operations.page"));
 const ProjectProfitabilityPage = lazy(() => import("./pages/project-profitability.page"));
 const WorkflowsPage = lazy(() => import("./pages/workflows.page"));
+const TaskAutomationsPage = lazy(() => import("./pages/task-automations.page"));
+const WhiteboardsPage = lazy(() => import("./pages/whiteboards.page"));
+const DashboardsPage = lazy(() => import("./pages/dashboards.page"));
+const DashboardBoardPage = lazy(() => import("./pages/dashboard-board.page"));
+const ProjectPlannerPage = lazy(() => import("./pages/project-planner.page"));
+const ProofsPage = lazy(() => import("./pages/proofs.page"));
+const BriefingsPage = lazy(() => import("./pages/briefings.page"));
+const BriefingPage = lazy(() => import("./pages/briefing.page"));
+const PublicBriefingPage = lazy(() => import("./pages/public-briefing.page"));
+const ProjectDocsPage = lazy(() => import("./pages/project-docs.page"));
+const ClientReportsPage = lazy(() => import("./pages/client-reports.page"));
+const ClientApprovalsPage = lazy(() => import("./pages/client-approvals.page"));
+const WhiteboardPage = lazy(() => import("./pages/whiteboard.page"));
 const AttentionPage = lazy(() => import("./pages/attention.page"));
 const AuditPage = lazy(() => import("./pages/audit.page"));
 const ClientPendingPage = lazy(() => import("./pages/client-pending.page"));
@@ -93,6 +106,7 @@ const UserLayout = lazy(() =>
   })),
 );
 const HomePage = lazy(() => import("./pages/home.page"));
+const AgencyLandingPage = lazy(() => import("./pages/agency-landing.page"));
 const WhatIsFlowlioPage = lazy(() => import("./pages/whatisflowlio.page"));
 const ShowcasePage = lazy(() => import("./pages/showcase.page"));
 const BlogPage = lazy(() => import("./pages/blog.page"));
@@ -246,6 +260,8 @@ const ClientTasksPage = lazy(() => import("./pages/clienttasks.page"));
 const ClientInvoicesPage = lazy(() => import("./pages/clientinvoices.page"));
 const ClientProposalsPage = lazy(() => import("./pages/clientproposals.page"));
 const ClientActivityPage = lazy(() => import("./pages/clientactivity.page"));
+const ConversationsPage = lazy(() => import("./pages/conversations.page"));
+const ClientConversationsPage = lazy(() => import("./pages/client-conversations.page"));
 const OrgProposalsPage = lazy(() => import("./pages/proposals.page"));
 const CommentsPage = lazy(() =>
   import("./pages/comments.page").then((module) => ({
@@ -348,6 +364,9 @@ const AppRoutes = () => {
         path="/pricing"
         element={<LazyWrapper component={PricingPage} />}
       />
+      {/* Prospecting landing; links may carry ?lang= and ?nicho= */}
+      <Route path="/agencias" element={<LazyWrapper component={AgencyLandingPage} />} />
+      <Route path="/agencies" element={<LazyWrapper component={AgencyLandingPage} />} />
       <Route
         path="/workflow"
         element={<LazyWrapper component={WorkFlowPage} />}
@@ -406,6 +425,9 @@ const AppRoutes = () => {
         element={<LazyWrapper component={CheckoutPage} />}
       />
 
+      {/* Public briefing form - no auth, opened by prospects from the agency's link */}
+      <Route path="/b/:orgSlug/:slug" element={<LazyWrapper component={PublicBriefingPage} />} />
+
       {/* Public payment link page - no auth, client-facing */}
       <Route
         path="/pay/:id"
@@ -450,11 +472,13 @@ const AppRoutes = () => {
           element={<LazyWrapper component={ProjectTemplatesPage} />}
           path="project/templates"
         />
+        <Route path="project/plan" element={<LazyWrapper component={ProjectPlannerPage} />} />
         <Route
           element={<LazyWrapper component={ProjectViewPage} />}
           path="project/view/:id"
         />
         <Route path="project/view/:id/profitability" element={<LazyWrapper component={ProjectProfitabilityPage} />} />
+        <Route path="project/view/:id/docs" element={<LazyWrapper component={ProjectDocsPage} />} />
         <Route path="project/view/:id/pending" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={ClientPendingPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="project/view/:id/changes" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={ScopeChangesPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="client-management/:clientId/contracts" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={RetainersPage} /></AdminManagerOrOrgOwnerRoute>} />
@@ -466,6 +490,17 @@ const AppRoutes = () => {
           element={<LazyWrapper component={CalenderPage} />}
           path="calender"
         />
+        {/* The correctly spelled address, used by the dashboard's week view and Google Calendar's return. */}
+        <Route element={<LazyWrapper component={CalenderPage} />} path="calendar" />
+
+        <Route path="whiteboards" element={<LazyWrapper component={WhiteboardsPage} />} />
+        <Route path="whiteboards/:id" element={<LazyWrapper component={WhiteboardPage} />} />
+        <Route path="dashboards" element={<LazyWrapper component={DashboardsPage} />} />
+        <Route path="dashboards/:id" element={<LazyWrapper component={DashboardBoardPage} />} />
+        <Route path="proofs" element={<LazyWrapper component={ProofsPage} />} />
+        <Route path="proofs/:id" element={<LazyWrapper component={ProofsPage} />} />
+        <Route path="briefings" element={<LazyWrapper component={BriefingsPage} />} />
+        <Route path="briefings/:id" element={<LazyWrapper component={BriefingPage} />} />
         <Route
           element={<LazyWrapper component={AiAssistPage} />}
           path="ai-assist"
@@ -483,6 +518,8 @@ const AppRoutes = () => {
           path="settings/automations"
         />
         <Route path="settings/workflows" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={WorkflowsPage} /></AdminManagerOrOrgOwnerRoute>} />
+        <Route path="settings/client-reports" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={ClientReportsPage} /></AdminManagerOrOrgOwnerRoute>} />
+        <Route path="settings/task-automations" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={TaskAutomationsPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route path="settings/operations" element={<AdminManagerOrOrgOwnerRoute><LazyWrapper component={OperationsPage} /></AdminManagerOrOrgOwnerRoute>} />
         <Route
           element={
@@ -625,6 +662,7 @@ const AppRoutes = () => {
           element={<LazyWrapper component={CommentsPage} />}
           path="comments"
         />
+        <Route path="conversations" element={<LazyWrapper component={ConversationsPage} />} />
         <Route element={<LazyWrapper component={InboxPage} />} path="inbox" />
         <Route index element={<LazyWrapper component={DashboardPage} />} />
         <Route path="*" element={<LazyWrapper component={NotFound} />} />
@@ -742,6 +780,7 @@ const AppRoutes = () => {
         />
         <Route path="pending" element={<LazyWrapper component={ClientPendingPage} />} />
         <Route path="projects/view/:id/changes" element={<LazyWrapper component={ScopeChangesPage} />} />
+        <Route path="projects/view/:id/docs" element={<LazyWrapper component={ProjectDocsPage} />} />
         <Route path="contracts" element={<LazyWrapper component={RetainersPage} />} />
         <Route
           path="tasks"
@@ -759,6 +798,9 @@ const AppRoutes = () => {
           path="activity"
           element={<LazyWrapper component={ClientActivityPage} />}
         />
+        <Route path="conversations" element={<LazyWrapper component={ClientConversationsPage} />} />
+        <Route path="approvals" element={<LazyWrapper component={ClientApprovalsPage} />} />
+        <Route path="approvals/:id" element={<LazyWrapper component={ClientApprovalsPage} />} />
         <Route
           path="media-center"
           element={<LazyWrapper component={ClientMediaCenterPage} />}

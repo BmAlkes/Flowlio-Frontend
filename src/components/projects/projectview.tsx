@@ -24,6 +24,7 @@ import {
   BarChart3,
   History,
   GitPullRequestArrow,
+  BookOpen,
   ClipboardList,
   Eye,
   EyeIcon,
@@ -32,6 +33,7 @@ import {
   Upload,
   Copy,
   Loader2,
+  PenTool,
 } from "lucide-react";
 import { useSaveProjectAsTemplate } from "@/hooks/useProjectTemplates";
 import { Badge } from "../ui/badge";
@@ -48,7 +50,7 @@ import { Flex } from "../ui/flex";
 import { Input } from "../ui/input";
 import { Stack } from "../ui/stack";
 import { useFetchProjectComments } from "@/hooks/usefetchprojectcomments";
-import { CommentThread } from "@/components/common/CommentThread";
+import { ContextConversation } from "@/features/conversations/ContextConversation";
 import { Skeleton } from "../ui/skeleton";
 import {
   Select,
@@ -121,7 +123,7 @@ export const ProjectView = () => {
 
   if (projectLoading) {
     return (
-      <PageWrapper className="mt-6 p-6">
+      <PageWrapper>
         {/* Header Skeleton */}
         <Box className="flex items-center justify-between mb-6">
           <Box className="flex items-center gap-4">
@@ -217,7 +219,7 @@ export const ProjectView = () => {
 
   if (error || !projectData?.data) {
     return (
-      <PageWrapper className="mt-6 p-6">
+      <PageWrapper>
         <Box className="bg-red-50 border border-red-200 rounded-lg p-6">
           <p className="text-red-600 text-center">
             {error?.message || t("projects.projectNotFound")}
@@ -368,7 +370,7 @@ export const ProjectView = () => {
   const projectComments = commentsData?.data || [];
 
   return (
-    <PageWrapper className="mt-4 min-w-0 border-0 bg-transparent p-3 sm:p-5 lg:p-6">
+    <PageWrapper className="min-w-0 border-0 bg-transparent p-0 sm:p-0">
       {/* Header */}
       <Box className="mb-5 flex min-w-0 items-center gap-3">
           <Button
@@ -830,6 +832,7 @@ export const ProjectView = () => {
 
           {isClient && <Button asChild variant="outline" className="h-auto min-h-12 w-full justify-start whitespace-normal p-4 text-start"><Link to={`/clients/pending?projectId=${encodeURIComponent(project.id)}`}><ClipboardList className="size-5 shrink-0 text-[#1797ba]" />{t("pending.portalTitle")}</Link></Button>}
           {isClient && <Button asChild variant="outline" className="h-auto min-h-12 w-full justify-start whitespace-normal border-[#1797ba]/25 bg-[#1797ba]/5 p-4 text-start"><Link to={`/clients/projects/view/${encodeURIComponent(project.id)}/changes`}><GitPullRequestArrow className="size-5 shrink-0 text-[#1797ba]" />{t("scope.title")}</Link></Button>}
+          <Button asChild variant="outline" className="h-auto min-h-12 w-full justify-start whitespace-normal border-[#1797ba]/25 bg-[#1797ba]/5 p-4 text-start"><Link to={`${isClient ? "/clients/projects/view" : "/dashboard/project/view"}/${encodeURIComponent(project.id)}/docs`}><BookOpen className="size-5 shrink-0 text-[#1797ba]" />{t("projectDocs.title")}</Link></Button>
           {!isClient && <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm">
             <CardHeader className="border-b border-border bg-purple-50/60 px-5 py-4 dark:bg-purple-900/15">
               <CardTitle className="flex items-center gap-3 text-base"><Users className="h-5 w-5 text-purple-600 dark:text-purple-400" />{t("projectView.tools")}</CardTitle>
@@ -839,6 +842,7 @@ export const ProjectView = () => {
               {showProjectFinancials && <Button asChild variant="ghost" className="h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start"><Link to={`/dashboard/project/view/${project.id}/profitability`}><BarChart3 className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />{t("profitability.title")}</Link></Button>}
               {showAudit && <Button asChild variant="ghost" className="h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start"><Link to={`/dashboard/settings/audit?projectId=${encodeURIComponent(project.id)}`}><History className="h-4 w-4 shrink-0 text-[#1797ba]" />{t("audit.title")}</Link></Button>}
               {(showAudit || isClient) && <Button asChild variant="ghost" className="h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start"><Link to={`${isClient ? "/clients/projects/view" : "/dashboard/project/view"}/${encodeURIComponent(project.id)}/changes`}><GitPullRequestArrow className="h-4 w-4 shrink-0 text-[#1797ba]" />{t("scope.title")}</Link></Button>}
+              <Button asChild variant="ghost" className="h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start"><Link to={`/dashboard/whiteboards?projectId=${encodeURIComponent(project.id)}`}><PenTool className="h-4 w-4 shrink-0 text-[#1797ba]" />{t("whiteboards.title")}</Link></Button>
               <Button variant="ghost" className="h-auto min-h-10 w-full justify-start whitespace-normal py-2 text-start" onClick={() => { setTemplateNameInput(project.projectName || ""); setIsSaveTemplateModalOpen(true); }}><Copy className="h-4 w-4 shrink-0 text-purple-600 dark:text-purple-400" />{t("projectView.template")}</Button>
             </CardContent>
           </Card>}
@@ -924,20 +928,13 @@ export const ProjectView = () => {
       {/* Comments Modal */}
       <GeneralModal
         {...{ open: open && selectedImage === null, onOpenChange }}
-        contentProps={{ className: "overflow-hidden max-sm:p-3 max-w-lg" }}
+        contentProps={{ className: "overflow-hidden max-sm:p-3 max-w-2xl" }}
       >
         <Box>
           <Box className="mb-4 text-lg font-semibold">
-            Project Comments — {project.projectName}
+            {t("conversations.title")} — {project.projectName}
           </Box>
-          {id && (
-            <CommentThread
-              projectId={id}
-              canComment
-              maxHeight="20rem"
-              showHeader={false}
-            />
-          )}
+          {id && <ContextConversation context={{ projectId: id }} className="flex h-[30rem] flex-col" />}
         </Box>
       </GeneralModal>
       {/* File Version History Modal */}

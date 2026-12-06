@@ -132,7 +132,7 @@ const SuperAdminDashboardPage = () => {
     <SkeletonWrapper
       isLoading={isAnyLoading}
       skeleton={
-        <Stack className="pt-5 gap-3 px-2">
+        <Stack className="gap-3">
           <CardSkeleton count={4} />
           <Flex className="max-[950px]:flex-col items-start gap-3">
             <ChartSkeleton height={280} className="flex-1" />
@@ -141,7 +141,7 @@ const SuperAdminDashboardPage = () => {
         </Stack>
       }
     >
-      <Stack className="pt-5 gap-3 px-2">
+      <Stack className="gap-3">
         <Stats
           stats={stats}
           classNameDescription="text-[13px] leading-4"

@@ -100,7 +100,7 @@ function AutomationCard({
             <CardTitle className="text-lg">{automation.title}</CardTitle>
             <Badge variant="secondary">{automation.schedule}</Badge>
           </Flex>
-          <Flex className="items-center gap-2 shrink-0">
+          <Flex className="items-center gap-2 shrink-0" data-tour="automation-toggle">
             <span className="text-xs text-muted-foreground/90">{enabled ? "On" : "Off"}</span>
             <Switch checked={enabled} onCheckedChange={onToggle} disabled={isTogglePending} />
           </Flex>
@@ -194,6 +194,8 @@ function AutomationCard({
         )}
 
         <button
+          type="button"
+          data-tour="automation-history"
           onClick={() => setHistoryOpen((v) => !v)}
           className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground/90 hover:text-foreground transition-colors"
         >
@@ -252,7 +254,7 @@ const AutomationsPage = () => {
   const getScheduleHour = (key: AutomationKey) => getEntry(key)?.scheduleHourUtc ?? null;
 
   return (
-    <Box className="px-2">
+    <Box>
       <AutomationNavigation />
       <Stack className="gap-1 mb-6">
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">

@@ -1,6 +1,7 @@
 import { Box } from "@/components/ui/box";
 import { Stack } from "@/components/ui/stack";
 import { ViewerSettingsHeader } from "@/components/viewer section/viewer settings/viewersettingsheader";
+import { PrivacySettings } from "@/components/settings/PrivacySettings";
 import { ClientBillingSettings } from "@/components/client management/clientbillingsettings";
 
 /**
@@ -11,10 +12,11 @@ import { ClientBillingSettings } from "@/components/client management/clientbill
  */
 const ClientPortalSettingsPage = () => {
   return (
-    <Box className="px-2">
+    <Box>
       <ViewerSettingsHeader />
       <Stack className="px-8 max-md:px-3 pb-8">
         <ClientBillingSettings />
+        <PrivacySettings />
       </Stack>
     </Box>
   );

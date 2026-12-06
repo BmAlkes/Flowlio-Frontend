@@ -5,12 +5,12 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { LuWandSparkles } from "react-icons/lu";
 import { TbInvoice, TbReportSearch } from "react-icons/tb";
 import { LuUsers } from "react-icons/lu";
-import { SquareKanban, UserPen, Clock, Users, BellRing, Gauge, CalendarRange, ClipboardList } from "lucide-react";
+import { SquareKanban, UserPen, Clock, Users, BellRing, Gauge, CalendarRange, ClipboardList, Mail } from "lucide-react";
 import { GroupIcon, TaskManagementIcon } from "@/components/customeIcons";
 import { MessageCircleQuestion, MessageCircleMore, Inbox, PlugZap } from "lucide-react";
 import type { NavItem } from "@/components/admin/appsidebar";
 import { BadgeDollarSign, TrendingUp } from "lucide-react";
-import { FolderOpen, ListTodo, FileText, Zap, Activity, History } from "lucide-react";
+import { FolderOpen, ListTodo, FileText, Zap, Activity, History, PenTool, ChartPie, FileCheck2 } from "lucide-react";
 
 // Client portal – project / tasks / invoices / media + self-service profile (PUT /user/profile)
 const clientNavItems: NavItem[] = [
@@ -42,10 +42,11 @@ const clientNavItems: NavItem[] = [
     icon: React.createElement(FileText),
   },
   {
-    title: "messages",
-    url: "/clients/activity",
+    title: "conversations",
+    url: "/clients/conversations",
     icon: React.createElement(MessageCircleQuestion),
   },
+  { title: "proofs", url: "/clients/approvals", icon: React.createElement(FileCheck2) },
   {
     title: "mediaCenter",
     url: "/clients/media-center",
@@ -127,13 +128,28 @@ const operatorNavItems: NavItem[] = [
     icon: React.createElement(TaskManagementIcon),
   },
   {
+    title: "whiteboards",
+    url: "/dashboard/whiteboards",
+    icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
+  },
+  {
     url: "/dashboard/time-tracking",
     title: "timeTracking",
     icon: React.createElement(Clock),
   },
   {
-    url: "/dashboard/comments",
-    title: "comments",
+    url: "/dashboard/conversations",
+    title: "conversations",
     icon: React.createElement(MessageCircleMore),
   },
   {
@@ -181,6 +197,21 @@ const userNavItems: NavItem[] = [
     icon: React.createElement(IoCalendarOutline),
   },
   {
+    title: "whiteboards",
+    url: "/dashboard/whiteboards",
+    icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
+  },
+  {
     url: "/dashboard/time-tracking",
     title: "timeTracking",
     icon: React.createElement(Clock),
@@ -191,8 +222,8 @@ const userNavItems: NavItem[] = [
     icon: React.createElement(LuWandSparkles),
   },
   {
-    url: "/dashboard/comments",
-    title: "comments",
+    url: "/dashboard/conversations",
+    title: "conversations",
     icon: React.createElement(MessageCircleMore),
   },
   {
@@ -245,9 +276,29 @@ const userOrgOwnerNavItems: NavItem[] = [
     icon: React.createElement(Users),
   },
   {
+    url: "/dashboard/briefings",
+    title: "briefings",
+    icon: React.createElement(ClipboardList),
+  },
+  {
     url: "/dashboard/calender",
     title: "calendar",
     icon: React.createElement(IoCalendarOutline),
+  },
+  {
+    title: "whiteboards",
+    url: "/dashboard/whiteboards",
+    icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
   },
   {
     url: "/dashboard/time-tracking",
@@ -312,8 +363,8 @@ const userOrgOwnerNavItems: NavItem[] = [
         icon: React.createElement(TbReportSearch),
       },
       {
-        url: "/dashboard/comments",
-        title: "comments",
+        url: "/dashboard/conversations",
+        title: "conversations",
         icon: React.createElement(MessageCircleMore),
       },
       {
@@ -352,6 +403,11 @@ const userOrgOwnerNavItems: NavItem[] = [
         url: "/dashboard/settings/automations",
         title: "automations",
         icon: React.createElement(Zap),
+      },
+      {
+        url: "/dashboard/settings/client-reports",
+        title: "clientReports",
+        icon: React.createElement(Mail),
       },
       {
         url: "/dashboard/settings/integrations",
@@ -406,9 +462,29 @@ const subAdminNavItems: NavItem[] = [
     icon: React.createElement(Users),
   },
   {
+    url: "/dashboard/briefings",
+    title: "briefings",
+    icon: React.createElement(ClipboardList),
+  },
+  {
     url: "/dashboard/calender",
     title: "calendar",
     icon: React.createElement(IoCalendarOutline),
+  },
+  {
+    title: "whiteboards",
+    url: "/dashboard/whiteboards",
+    icon: React.createElement(PenTool),
+  },
+  {
+    title: "customDashboards",
+    url: "/dashboard/dashboards",
+    icon: React.createElement(ChartPie),
+  },
+  {
+    title: "proofs",
+    url: "/dashboard/proofs",
+    icon: React.createElement(FileCheck2),
   },
 
   {
@@ -485,6 +561,11 @@ const superAdminNavItems: NavItem[] = [
     url: "/dashboard/leads",
     title: "leads",
     icon: React.createElement(Users),
+  },
+  {
+    url: "/dashboard/briefings",
+    title: "briefings",
+    icon: React.createElement(ClipboardList),
   },
   {
     url: "/dashboard/calender",
