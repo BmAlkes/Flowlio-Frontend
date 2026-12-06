@@ -46,6 +46,9 @@ it("tells the whole story and keeps tracking tags on the way to signup", () => {
   const starts = screen.getAllByRole("link", { name: /Começar grátis/ });
   expect(starts[0]).toHaveAttribute("href", "/auth/signup?utm_source=whatsapp&utm_campaign=dez");
   expect(document.title).toBe(pt.meta.title);
+  // Real screens of the product, in the visitor's language.
+  expect(screen.getByRole("img", { name: pt.shots.dashboard })).toHaveAttribute("src", "/landing/pt/dashboard.webp");
+  expect(screen.getByRole("img", { name: pt.shots.proof })).toHaveAttribute("src", "/landing/pt/proof.webp");
 });
 
 it("tailors the headline to the prospect's niche and ignores unknown ones", () => {

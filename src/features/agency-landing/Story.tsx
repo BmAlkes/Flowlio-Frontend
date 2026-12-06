@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FunnelMock, PlannerMock, ProofMock, ReportMock, useCopy } from "./Mocks";
+import { ScreenFrame, useCopy, type ShotName } from "./Mocks";
 
-const VISUALS = [FunnelMock, PlannerMock, ProofMock, ReportMock];
+const SCREENS: ShotName[] = ["leads", "plan", "tasks", "proof", "report"];
 
 /**
  * A project's week, chapter by chapter. On wide screens with motion allowed the section pins and
@@ -58,14 +58,14 @@ export function Story() {
       </div>
       {pinned
         ? <div className="al-story-stage">
-          {VISUALS.slice(0, count).map((Visual, i) => <div key={i} className={`al-story-visual ${i === active ? "on" : ""}`} aria-hidden={i !== active}><Visual /></div>)}
+          {SCREENS.slice(0, count).map((screen, i) => <div key={screen} className={`al-story-visual ${i === active ? "on" : ""}`} aria-hidden={i !== active}><ScreenFrame name={screen} /></div>)}
         </div>
         : <ol className="al-story-stack">
           {chapters.map((chapter, i) => {
-            const Visual = VISUALS[i];
+            const screen = SCREENS[i];
             return <li key={chapter.t} data-reveal="">
               <small>{chapter.k}</small><h3>{chapter.t}</h3><p>{chapter.d}</p>
-              {Visual && <Visual />}
+              {screen && <ScreenFrame name={screen} />}
             </li>;
           })}
         </ol>}
