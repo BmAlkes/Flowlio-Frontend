@@ -65,7 +65,7 @@ export const ShowcaseSchema = ({ features, useCases }: ShowcaseSchemaProps) => {
       "@type": "ListItem",
       position: i + 1,
       name: f.title,
-      url: `https://flowlioapp.com/showcase#${f.id}`,
+      url: `https://flowlioapp.com/how-it-works#${f.id}`,
     })),
   };
 
@@ -74,7 +74,7 @@ export const ShowcaseSchema = ({ features, useCases }: ShowcaseSchemaProps) => {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://flowlioapp.com" },
-      { "@type": "ListItem", position: 2, name: "Showcase", item: "https://flowlioapp.com/showcase" },
+      { "@type": "ListItem", position: 2, name: "How it works", item: "https://flowlioapp.com/how-it-works" },
     ],
   };
 

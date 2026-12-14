@@ -4,7 +4,7 @@ import Logo from "/logo/5000x5000-3.svg";
 import { OPEN_COOKIE_PREFERENCES_EVENT } from "@/components/common/CookieConsentBanner";
 
 const PRODUCT_LINKS = [
-  { label: "Showcase",  to: "/showcase" },
+  { label: "How it works", to: "/how-it-works" },
   { label: "Pricing",   to: "/pricing" },
   { label: "Workflow",  to: "/workflow" },
   { label: "Insights",  to: "/insights" },

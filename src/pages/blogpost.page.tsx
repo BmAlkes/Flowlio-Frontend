@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router";
 import { format } from "date-fns";
-import { Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { Navbar } from "@/components/user section/navbar/navbar";
 import { Footer } from "@/components/footer/footer";
-import { BlogCard, ReadingLength } from "@/components/blog/BlogCard";
+import { AuthorMark, BlogCard } from "@/components/blog/BlogCard";
+import { BlogCta } from "@/components/blog/BlogCta";
 import { BlogFaqSection } from "@/components/blog/BlogFaqSection";
 import { BlogShareButtons } from "@/components/blog/BlogShareButtons";
 import { BlogPostSchema } from "@/components/blog/BlogSchema";
@@ -56,6 +57,7 @@ export const BlogPostPage = () => {
   const pageDescription = post.metaDescription || post.excerpt || "";
   const ogImage = post.ogImage || post.coverImage;
   const dateLabel = post.publishedAt ? format(new Date(post.publishedAt), "MMMM d, yyyy") : "";
+  const author = getAuthorName(post.authorName);
 
   return (
     <>
@@ -79,28 +81,35 @@ export const BlogPostPage = () => {
 
       <Navbar />
 
-      <main className="blog-page blog-container blog-post">
-        <nav className="blog-crumbs" aria-label="Breadcrumb">
-          <Link to="/blog">Blog</Link>
-          {post.category && (
-            <>
-              <span aria-hidden="true">/</span>
-              <Link to={`/blog/category/${post.category}`}>{post.category}</Link>
-            </>
-          )}
-        </nav>
-
-        <header className="blog-post-header">
-          <h1>{post.title}</h1>
-          {post.excerpt && <p className="blog-post-lede">{post.excerpt}</p>}
-          <p className="blog-post-meta">
-            <span>{getAuthorName(post.authorName)}</span>
-            {dateLabel && <time dateTime={post.publishedAt ?? undefined}>{dateLabel}</time>}
-            <ReadingLength minutes={post.readingTimeMin} />
-          </p>
+      <main className="blog-page blog-post">
+        <header className="blog-post-hero">
+          <div className="blog-w blog-post-head">
+            <nav className="blog-crumbs" aria-label="Breadcrumb">
+              <Link to="/blog"><ArrowLeft size={15} /> Blog</Link>
+              {post.category && (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <Link to={`/blog/category/${post.category}`}>{post.category}</Link>
+                </>
+              )}
+            </nav>
+            <h1>{post.title}</h1>
+            {post.excerpt && <p className="blog-post-lede">{post.excerpt}</p>}
+            <div className="blog-byline center">
+              <AuthorMark name={author} />
+              <span>
+                <strong>{author}</strong>
+                {[dateLabel, post.readingTimeMin ? `${post.readingTimeMin} min read` : ""].filter(Boolean).join(" · ")}
+              </span>
+            </div>
+          </div>
         </header>
 
-        {post.coverImage && <img className="blog-post-cover" src={post.coverImage} alt="" />}
+        {post.coverImage && (
+          <div className="blog-w">
+            <img className="blog-post-cover" src={post.coverImage} alt="" />
+          </div>
+        )}
 
         <article className="blog-post-body">
           <div
@@ -115,16 +124,19 @@ export const BlogPostPage = () => {
           <BlogFaqSection faq={post.faq || []} />
         </article>
 
-        {data?.related && data.related.length > 0 && (
-          <section className="blog-related" aria-labelledby="related-heading">
-            <h2 id="related-heading">Keep reading</h2>
-            <div className="blog-list">
-              {data.related.slice(0, 3).map((related) => (
-                <BlogCard key={related.id} post={related} />
-              ))}
-            </div>
-          </section>
-        )}
+        <div className="blog-w">
+          {data?.related && data.related.length > 0 && (
+            <section className="blog-related" aria-labelledby="related-heading">
+              <h2 id="related-heading" className="blog-section-title">Keep reading</h2>
+              <div className="blog-grid">
+                {data.related.slice(0, 3).map((related) => (
+                  <BlogCard key={related.id} post={related} />
+                ))}
+              </div>
+            </section>
+          )}
+          <BlogCta />
+        </div>
       </main>
 
       <Footer />
