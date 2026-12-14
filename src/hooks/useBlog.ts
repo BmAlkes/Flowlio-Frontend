@@ -34,7 +34,10 @@ export interface BlogPost {
   faq?: BlogFaqItem[];
 }
 
-export const getAuthorName = (authorName?: string): string => authorName || "Flowlio Team";
+// Posts written from the platform's admin account carry its account name, not a person's.
+const SYSTEM_AUTHORS = /^(super\s*admins?|admin|sub\s*admins?)$/i;
+export const getAuthorName = (authorName?: string): string =>
+  authorName && !SYSTEM_AUTHORS.test(authorName.trim()) ? authorName : "Flowlio Team";
 
 export interface BlogCategoryCount {
   category: string;

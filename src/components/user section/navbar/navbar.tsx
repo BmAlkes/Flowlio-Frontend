@@ -46,12 +46,12 @@ export const Navbar: FC<NavbarProps> = ({
   const isWorkflowPage = isWorkflow || location.pathname === "/workflow";
   const isInsightsPage = isInsights || location.pathname === "/insights";
   const isPricingPage  = isPricing  || location.pathname === "/pricing";
-  const isShowcasePage = location.pathname === "/showcase";
+  const isHowItWorksPage = location.pathname === "/how-it-works";
   const isBlogPage     = location.pathname.startsWith("/blog");
   const activeLang     = langPages.find((l) => l.path === location.pathname);
 
   useEffect(() => {
-    if (isShowcasePage || isPricingPage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isHowItWorksPage || isPricingPage || isBlogPage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (navbarRef.current && typeof gsap !== "undefined") {
       try {
         gsap.fromTo(
@@ -81,7 +81,7 @@ export const Navbar: FC<NavbarProps> = ({
         console.warn("Navbar animation error:", error);
       }
     }
-  }, [isShowcasePage, isPricingPage]);
+  }, [isHowItWorksPage, isPricingPage, isBlogPage]);
 
   /* ── Shared lang dropdown trigger label ── */
   const langTriggerLabel = activeLang ? activeLang.code : null;
@@ -99,8 +99,8 @@ export const Navbar: FC<NavbarProps> = ({
         <Box className="w-full h-full bg-[url(/workflow/workflow-bg.svg)] bg-cover bg-center absolute top-0 left-0 -z-20 opacity-50" />
       )}
 
-      {!isShowcasePage && !isPricingPage && <Box className="absolute -z-10 top-0 -left-12 w-100 h-100 bg-[#2B2BA0]/30 blur-3xl opacity-20" />}
-      {!isShowcasePage && !isPricingPage && <Box className="absolute max-sm:hidden -z-10 top-30 right-8 w-60 h-90 bg-[#2B2BA0]/40 blur-3xl opacity-20" />}
+      {!isHowItWorksPage && !isPricingPage && !isBlogPage && <Box className="absolute -z-10 top-0 -left-12 w-100 h-100 bg-[#2B2BA0]/30 blur-3xl opacity-20" />}
+      {!isHowItWorksPage && !isPricingPage && !isBlogPage && <Box className="absolute max-sm:hidden -z-10 top-30 right-8 w-60 h-90 bg-[#2B2BA0]/40 blur-3xl opacity-20" />}
 
       <header className="flex h-20 w-full shrink-0 items-center px-5 md:px-32 md:py-12">
         <Flex className="justify-between w-full">
@@ -138,16 +138,16 @@ export const Navbar: FC<NavbarProps> = ({
             </Link>
 
             <Link
-              to="/showcase"
+              to="/how-it-works"
               className={cn(
                 "group inline-flex h-9 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-[16px] font-medium transition-colors hover:bg-muted hover:text-[#F98618] focus:bg-muted focus:outline-none disabled:pointer-events-none max-lg:hidden",
                 isHomePage     && "text-muted-foreground",
                 isWorkflowPage && "text-white",
                 isInsightsPage && "text-white",
-                isShowcasePage && "text-[#11738d]"
+                isHowItWorksPage && "text-[#11738d]"
               )}
             >
-              Showcase
+              How it works
             </Link>
 
             <Link
@@ -187,8 +187,8 @@ export const Navbar: FC<NavbarProps> = ({
                   <Link to="/insights" className={cn("flex w-full items-center py-2 text-lg font-semibold", isInsightsPage && "text-[#F98618]")}>
                     Insights
                   </Link>
-                  <Link to="/showcase" className={cn("flex w-full items-center py-2 text-lg font-semibold", isShowcasePage && "text-[#11738d]")}>
-                    Showcase
+                  <Link to="/how-it-works" className={cn("flex w-full items-center py-2 text-lg font-semibold", isHowItWorksPage && "text-[#11738d]")}>
+                    How it works
                   </Link>
                   <Link to="/blog" className={cn("flex w-full items-center py-2 text-lg font-semibold", isBlogPage && "text-[#F98618]")}>
                     Blog

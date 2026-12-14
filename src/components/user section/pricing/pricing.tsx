@@ -111,7 +111,7 @@ export const Pricing: FC<PricingProps> = ({ setSelectedPlan }) => {
 
       <section className="pricing-questions" aria-labelledby="pricing-questions-title">
         <div className="pricing-container pricing-questions-layout">
-          <div><p className="pricing-eyebrow">Before you choose</p><h2 id="pricing-questions-title">A few things<br />to know.</h2><p>Need a closer look at the product?</p><Link to="/showcase" className="pricing-text-link">See Flowlio in action <ArrowRight size={16} aria-hidden="true" /></Link></div>
+          <div><p className="pricing-eyebrow">Before you choose</p><h2 id="pricing-questions-title">A few things<br />to know.</h2><p>Need a closer look at the product?</p><Link to="/how-it-works" className="pricing-text-link">See Flowlio in action <ArrowRight size={16} aria-hidden="true" /></Link></div>
           <div className="pricing-faq-list">{questions.map(question => <details key={question.title}><summary>{question.title}<ChevronDown size={18} aria-hidden="true" /></summary><p>{question.answer}</p></details>)}</div>
         </div>
       </section>

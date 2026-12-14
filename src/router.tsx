@@ -1,7 +1,7 @@
 import { lazy, useEffect, useRef } from "react";
 import { hasConsent } from "@/utils/cookieConsent";
 import { CookieConsentBanner } from "@/components/common/CookieConsentBanner";
-import { Route, Routes, useLocation } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import { ThemeProvider } from "./components/theme-provider";
 import { useTheme } from "next-themes";
 import { LazyWrapper } from "./components/common/LazyWrapper";
@@ -108,7 +108,7 @@ const UserLayout = lazy(() =>
 const HomePage = lazy(() => import("./pages/home.page"));
 const AgencyLandingPage = lazy(() => import("./pages/agency-landing.page"));
 const WhatIsFlowlioPage = lazy(() => import("./pages/whatisflowlio.page"));
-const ShowcasePage = lazy(() => import("./pages/showcase.page"));
+const HowItWorksPage = lazy(() => import("./pages/howitworks.page"));
 const BlogPage = lazy(() => import("./pages/blog.page"));
 const BlogPostPage = lazy(() => import("./pages/blogpost.page"));
 const WhatIsFlowlioENPage = lazy(() => import("./pages/whatisflowlio-en.page"));
@@ -332,9 +332,11 @@ const AppRoutes = () => {
       {/* Public routes fixed the workflow route*/}
       <Route path="/" element={<LazyWrapper component={HomePage} />} />
       <Route
-        path="/showcase"
-        element={<LazyWrapper component={ShowcasePage} />}
+        path="/how-it-works"
+        element={<LazyWrapper component={HowItWorksPage} />}
       />
+      {/* The page used to be called Showcase; old links keep working. */}
+      <Route path="/showcase" element={<Navigate to="/how-it-works" replace />} />
       <Route path="/blog" element={<LazyWrapper component={BlogPage} />} />
       <Route
         path="/blog/category/:category"
