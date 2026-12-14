@@ -1,0 +1,134 @@
+{
+  "/": {
+    "title": "Flowlio | CRM and Project Management Software for Agencies",
+    "description": "Flowlio brings your CRM, projects, tasks, time tracking, client approvals and invoices into one place. Built for agencies and freelancers. Start free, no credit card.",
+    "keywords": "CRM and project management, project management software for agencies, CRM for agencies, agency management software, client portal, time tracking and invoicing, freelancer CRM",
+    "h1": "CRM and project management for agencies",
+    "intro": "Flowlio is one workspace for the whole client job: win the lead, plan the project, run the work, get the client's approval and send the invoice.",
+    "sections": [
+      { "h2": "A CRM built for agencies", "text": "Capture leads from your website forms, move deals through a visual sales pipeline and keep every contact, proposal and note with the client." },
+      { "h2": "Project management that follows the sale", "text": "Turn a signed deal into a project with phases, tasks, owners and deadlines. Use Kanban or list views, templates and recurring tasks." },
+      { "h2": "Time tracking, proposals and invoices", "text": "Log billable hours, send proposals with e-signature and turn approved time into invoices." },
+      { "h2": "A client portal with approvals", "text": "Clients follow progress, review deliverables, leave comments and approve work in their own portal." },
+      { "h2": "Lio, the AI assistant", "text": "Lio drafts project plans, answers questions about your work and creates tasks and events for you, also on WhatsApp." }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Flowlio",
+        "url": "https://flowlioapp.com/",
+        "logo": "https://flowlioapp.com/logo/logo.png"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Flowlio",
+        "url": "https://flowlioapp.com/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Flowlio",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "CRM and project management",
+        "operatingSystem": "Web",
+        "url": "https://flowlioapp.com/",
+        "description": "CRM and project management software for agencies and freelancers: sales pipeline, projects, tasks, time tracking, client portal, approvals and invoices.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free plan, no credit card" }
+      }
+    ]
+  },
+  "/how-it-works": {
+    "title": "How Flowlio Works: From First Lead to Approved Delivery",
+    "description": "See how agencies run a client job in Flowlio: win the lead, plan the project with Lio, run the work, get the client's approval and keep them informed.",
+    "keywords": "how Flowlio works, agency workflow, CRM and project management, client approvals, project planning with AI, product videos",
+    "h1": "From first lead to approved delivery",
+    "intro": "How an agency runs a client job in Flowlio, in five steps, with screenshots and product videos.",
+    "sections": [
+      { "h2": "1. Win the client", "text": "Leads arrive from your website forms or are added by hand, and move through your pipeline until the contract is signed." },
+      { "h2": "2. Plan the project with Lio", "text": "Lio drafts phases, tasks and hours from the brief, and Flowlio sets the dates from the team's capacity." },
+      { "h2": "3. Run the work", "text": "Tasks, owners and deadlines on a board the whole team shares, with time tracked on each task." },
+      { "h2": "4. Get the client's approval", "text": "Clients review deliverables in their portal, comment on them and approve them." },
+      { "h2": "5. Keep the client informed", "text": "A weekly summary tells the client what was done and what comes next." }
+    ]
+  },
+  "/pricing": {
+    "title": "Pricing | Flowlio CRM and Project Management",
+    "description": "Flowlio plans for freelancers, small agencies and growing teams. Start free with no credit card, and upgrade when your team grows.",
+    "keywords": "Flowlio pricing, agency software pricing, CRM pricing, project management software price, free CRM for freelancers",
+    "h1": "Flowlio pricing",
+    "intro": "Plans for freelancers, small agencies and growing teams. Start free, no credit card required.",
+    "sections": []
+  },
+  "/blog": {
+    "title": "Flowlio Blog: Agency Management, CRM and Project Management",
+    "description": "Practical guides on project management, CRM, client relationships, invoicing and automation for agencies, from the team building Flowlio.",
+    "keywords": "agency management blog, CRM for agencies, project management tips, client management, agency operations",
+    "h1": "Ideas for running a better agency",
+    "intro": "Practical guides on project management, CRM, client relationships, invoicing and automation.",
+    "sections": []
+  },
+  "/agencies": {
+    "title": "Flowlio for Agencies: CRM and Project Management in One Place",
+    "description": "Project management and CRM for agencies. Sales pipeline, tasks, approvals, hours and a portal where clients follow everything.",
+    "keywords": "CRM for agencies, project management for agencies, marketing agency software, design agency software, agency client portal",
+    "lang": "en",
+    "alternates": { "pt-BR": "/agencias", "en": "/agencies", "x-default": "/agencies" },
+    "h1": "Leads, projects, tasks and clients in one workflow",
+    "intro": "Flowlio brings your agency's sales pipeline, projects, hours and approvals together. Your client follows everything in the portal, without having to ask.",
+    "sections": [
+      { "h2": "For marketing, design and development agencies", "text": "A sales pipeline, projects with tasks and deadlines, time tracking, approvals and a client portal in English, Portuguese, Spanish and Hebrew." }
+    ]
+  },
+  "/agencias": {
+    "title": "Flowlio para Agências: CRM e Gestão de Projetos num Só Lugar",
+    "description": "Gestão de projetos e CRM para agências. Funil de vendas, tarefas, aprovações, horas e um portal onde o cliente acompanha tudo.",
+    "keywords": "CRM para agências, gestão de projetos para agências, software para agência de marketing, sistema para agência, portal do cliente",
+    "lang": "pt-BR",
+    "ogLocale": "pt_BR",
+    "alternates": { "pt-BR": "/agencias", "en": "/agencies", "x-default": "/agencies" },
+    "h1": "Leads, projetos, tarefas e clientes num só fluxo de trabalho",
+    "intro": "O Flowlio junta o funil de vendas, os projetos, as horas e as aprovações da sua agência. E o cliente acompanha tudo pelo portal, sem precisar perguntar.",
+    "sections": [
+      { "h2": "Para agências de marketing, design e desenvolvimento", "text": "Funil de vendas, projetos com tarefas e prazos, controle de horas, aprovações e portal do cliente, em português, inglês, espanhol e hebraico." }
+    ]
+  },
+  "/workflow": {
+    "title": "From Lead to Invoice: the Flowlio Workflow",
+    "description": "See how Flowlio connects every step of your business: capture leads, convert clients, plan projects, track time and get paid in one workflow.",
+    "keywords": "lead to invoice workflow, client management workflow, CRM workflow, project management software, time tracking, invoicing software",
+    "h1": "From lead to invoice in one platform",
+    "intro": "Capture leads, convert clients, plan projects, track time and get paid, all in one workflow.",
+    "sections": []
+  },
+  "/insights": {
+    "title": "Business Analytics and Insights for Agencies | Flowlio",
+    "description": "Monitor project progress, team performance, invoice totals and billable hours in one real-time dashboard. Flowlio turns your business data into clear reports.",
+    "keywords": "agency reporting tool, project tracking software, team performance reports, time tracking analytics, invoice reporting",
+    "h1": "Business analytics and insights",
+    "intro": "Project progress, team performance, revenue and time in one real-time dashboard.",
+    "sections": []
+  },
+  "/support": {
+    "title": "Support | Flowlio",
+    "description": "Get help with Flowlio: contact the support team, report a problem or ask a question about your account.",
+    "h1": "Flowlio support",
+    "intro": "Contact the Flowlio team for help with your account.",
+    "sections": []
+  },
+  "/privacy-policy": {
+    "title": "Privacy Policy | Flowlio",
+    "description": "How Flowlio collects, uses and protects your personal data.",
+    "h1": "Privacy policy",
+    "intro": "How Flowlio collects, uses and protects your personal data.",
+    "sections": []
+  },
+  "/terms-of-service": {
+    "title": "Terms of Service | Flowlio",
+    "description": "The terms that apply when you use Flowlio.",
+    "h1": "Terms of service",
+    "intro": "The terms that apply when you use Flowlio.",
+    "sections": []
+  }
+}

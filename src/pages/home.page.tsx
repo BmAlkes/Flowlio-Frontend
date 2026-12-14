@@ -10,15 +10,16 @@ import { SubscribeTo } from "@/components/user section/subscribeto";
 import { Superchared } from "@/components/user section/superchared";
 import { TeamMember2 } from "@/components/user section/teammember2";
 import { useEffect } from "react";
+import { PageSeo } from "@/components/seo/PageSeo";
 
 const HomePage = () => {
   useEffect(() => {
     scrollTo(0, 0);
-    document.title = "Flowlio";
   }, []);
 
   return (
     <>
+      <PageSeo path="/" />
       <Navbar />
       <Box className="relative w-full h-full">
         <Hero />

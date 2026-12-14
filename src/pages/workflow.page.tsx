@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { Footer } from "@/components/footer/footer";
 import { Navbar } from "@/components/user section/navbar/navbar";
 import { SubscribeTo } from "@/components/user section/subscribeto";
@@ -11,7 +11,7 @@ import { useEffect } from "react";
 const WORKFLOW_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "How Flowlio Works — Business Workflow from Lead to Invoice",
+  "name": "From Lead to Invoice: the Flowlio Workflow",
   "description": "See how Flowlio connects every step of your business — capture leads, convert clients, plan projects, track time and get paid — all in one platform.",
   "url": "https://flowlioapp.com/workflow",
   "publisher": {
@@ -39,30 +39,9 @@ export const WorkFlowPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>How Flowlio Works — From Lead to Invoice in One Platform</title>
-        <meta name="description" content="See how Flowlio connects every step of your business — capture leads, convert clients, plan projects, track time and get paid — all in one seamless workflow." />
-        <meta name="keywords" content="workflow management, lead to invoice, client management workflow, project management software, CRM workflow, time tracking, invoicing software" />
-        <link rel="canonical" href="https://flowlioapp.com/workflow" />
-
-        {/* Open Graph */}
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="How Flowlio Works — From Lead to Invoice in One Platform" />
-        <meta property="og:description" content="Capture leads, convert clients, plan projects, track time and get paid — all in one seamless workflow with Flowlio." />
-        <meta property="og:url" content="https://flowlioapp.com/workflow" />
-        <meta property="og:image" content="https://flowlioapp.com/og-image.png" />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="How Flowlio Works — From Lead to Invoice" />
-        <meta name="twitter:description" content="Capture leads, convert clients, plan projects, track time and get paid — all in one seamless workflow." />
-        <meta name="twitter:image" content="https://flowlioapp.com/og-image.png" />
-
-        {/* JSON-LD structured data */}
-        <script type="application/ld+json">
-          {JSON.stringify(WORKFLOW_SCHEMA)}
-        </script>
-      </Helmet>
+      <PageSeo path="/workflow">
+        <script type="application/ld+json">{JSON.stringify(WORKFLOW_SCHEMA)}</script>
+      </PageSeo>
 
       <Navbar />
       <WorkflowHero />
