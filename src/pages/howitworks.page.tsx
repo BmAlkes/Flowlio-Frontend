@@ -6,7 +6,7 @@ import { Navbar } from "@/components/user section/navbar/navbar";
 import { Footer } from "@/components/footer/footer";
 import { VideoModal } from "@/components/showcase/VideoModal";
 import { ShowcaseSchema } from "@/components/showcase/ShowcaseSchema";
-import { features } from "@/data/features";
+import { CATEGORIES, features, type FeatureCategory } from "@/data/features";
 import { useCases } from "@/data/useCases";
 import "./howitworks.css";
 
@@ -68,7 +68,10 @@ const STEPS = [
   },
 ];
 
-const tour: Video[] = [overview, ...availableFeatures];
+// Every feature is listed. Recorded ones play; the rest say they are coming, and turn into videos
+// as soon as their YouTube id replaces the placeholder in src/data/features.ts.
+const library = [...features].sort((a, b) => Number(hasVideo(b.videoId)) - Number(hasVideo(a.videoId)));
+const libraryCategories = CATEGORIES.filter((category) => category === "All" || features.some((feature) => feature.category === category));
 
 // Sections fade in as they reach the screen. Without JavaScript or with reduced motion, everything is simply visible.
 function useReveal(root: React.RefObject<HTMLElement | null>) {
@@ -104,6 +107,9 @@ export default function HowItWorksPage() {
   const root = useRef<HTMLDivElement>(null);
   const [video, setVideo] = useState<Video | null>(null);
   const closeVideo = useCallback(() => setVideo(null), []);
+  const [category, setCategory] = useState<FeatureCategory>("All");
+  const shown = category === "All" ? library : library.filter((feature) => feature.category === category);
+  const recordedCount = shown.filter((feature) => hasVideo(feature.videoId)).length;
   useReveal(root);
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -198,20 +204,55 @@ export default function HowItWorksPage() {
             <div className="hiw-tour-head" data-reveal="">
               <span className="hiw-pill dark"><Play size={13} fill="currentColor" /> Product videos</span>
               <h2 id="tour-title">See it in motion.</h2>
-              <p>Short screen recordings of the real product. Start with the overview, or jump to one part of the job.</p>
+              <p>Short screen recordings of the real product. Start with the overview, or pick the part of Flowlio you want to see.</p>
             </div>
+            <button className="hiw-video main" onClick={() => setVideo(overview)} data-reveal="">
+              <span className="hiw-video-media">
+                <Thumb videoId={overview.videoId} title={overview.title} />
+                <span className="hiw-video-play"><Play size={22} fill="currentColor" /></span>
+              </span>
+              <span className="hiw-video-text">
+                <strong>{overview.title}</strong>
+                <small>Full overview</small>
+              </span>
+            </button>
+
+            <div className="hiw-library-bar" data-reveal="">
+              <div className="hiw-filters" role="group" aria-label="Filter videos by area">
+                {libraryCategories.map((item) => (
+                  <button key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item === "All" ? "All features" : item}</button>
+                ))}
+              </div>
+              <p className="hiw-library-count" aria-live="polite">
+                {shown.length} features · {recordedCount} ready to watch
+              </p>
+            </div>
+
             <div className="hiw-tour-grid">
-              {tour.map((item, index) => (
-                <button key={item.videoId} className={`hiw-video${index === 0 ? " main" : ""}`} onClick={() => setVideo(item)} data-reveal="">
+              {shown.map((feature) => hasVideo(feature.videoId) ? (
+                <button key={feature.id} className="hiw-video" onClick={() => setVideo(feature)} aria-label={`Watch ${feature.title}`}>
                   <span className="hiw-video-media">
-                    <Thumb videoId={item.videoId} title={item.title} />
-                    <span className="hiw-video-play"><Play size={index === 0 ? 22 : 16} fill="currentColor" /></span>
+                    <Thumb videoId={feature.videoId} title={feature.title} />
+                    <span className="hiw-video-play"><Play size={16} fill="currentColor" /></span>
                   </span>
                   <span className="hiw-video-text">
-                    <strong>{item.title}</strong>
-                    <small>{item.duration ?? "Full overview"}</small>
+                    <span className="hiw-video-cat">{feature.category}</span>
+                    <strong>{feature.title}</strong>
+                    <small>{feature.duration}</small>
                   </span>
                 </button>
+              ) : (
+                <article key={feature.id} className="hiw-video soon">
+                  <span className="hiw-video-media">
+                    <span className="hiw-soon-poster" aria-hidden="true"><img src="/logo/logo.png" alt="" /><span>{feature.category}</span></span>
+                    <span className="hiw-soon-tag">Video coming soon</span>
+                  </span>
+                  <span className="hiw-video-text">
+                    <span className="hiw-video-cat">{feature.category}</span>
+                    <strong>{feature.title}</strong>
+                    <small className="hiw-soon-desc">{feature.description}</small>
+                  </span>
+                </article>
               ))}
             </div>
           </div>

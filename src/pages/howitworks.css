@@ -106,6 +106,22 @@
 .hiw-video-text strong { font-size: 17px; font-weight: 700; }
 .hiw-video.main .hiw-video-text strong { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.02em; line-height: 1.15; }
 .hiw-video-text small { font-size: 14px; color: #8fb0ba; font-variant-numeric: tabular-nums; }
+.hiw-video.main { margin-bottom: 56px; }
+.hiw-video-cat { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6fd0e8; }
+
+/* Feature library: filters, and cards for videos still being recorded */
+.hiw-library-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.hiw-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.hiw-filters button { padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #cfe7ee; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); transition: background .2s, color .2s, border-color .2s; }
+.hiw-filters button:hover { background: rgba(255,255,255,.12); }
+.hiw-filters button[aria-pressed="true"] { background: #fff; color: var(--teal-dd); border-color: #fff; }
+.hiw-filters button:focus-visible, .hiw-video:focus-visible { outline: 2px solid #6fd0e8; outline-offset: 3px; }
+.hiw-library-count { font-size: 14px; color: #8fb0ba; }
+.hiw-soon-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #cfe7ee; font-size: 15px; font-weight: 700; background: radial-gradient(320px 180px at 80% 0%, rgba(23,151,185,.35), rgba(23,151,185,0) 70%), linear-gradient(160deg, #12323d, #0b2530); }
+.hiw-soon-poster img { width: 34px; height: 34px; opacity: .85; }
+.hiw-soon-tag { position: absolute; inset-inline-start: 14px; bottom: 14px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #0b2530; background: #bfe9f5; }
+.hiw-video.soon .hiw-video-media { box-shadow: none; border-style: dashed; border-color: rgba(255,255,255,.16); }
+.hiw-video-text .hiw-soon-desc { font-variant-numeric: normal; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Teams */
 .hiw-teams { padding-block: 112px 48px; }
