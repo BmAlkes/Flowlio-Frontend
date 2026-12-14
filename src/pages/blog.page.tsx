@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { useParams, useSearchParams } from "react-router";
-import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link, useParams, useSearchParams } from "react-router";
+import { Loader2 } from "lucide-react";
 import { Navbar } from "@/components/user section/navbar/navbar";
 import { Footer } from "@/components/footer/footer";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { BlogSidebar } from "@/components/blog/BlogSidebar";
 import { BlogListSchema } from "@/components/blog/BlogSchema";
 import { useBlogPosts } from "@/hooks/useBlog";
+import "./blog.css";
 
 const SITE_URL = "https://flowlioapp.com";
 
@@ -24,7 +24,7 @@ export const BlogPage = () => {
 
   const posts = data?.data ?? [];
   const featuredPost = !category && page === 1 ? posts.find((p) => p.featured) : undefined;
-  const gridPosts = featuredPost ? posts.filter((p) => p.id !== featuredPost.id) : posts;
+  const listPosts = featuredPost ? posts.filter((p) => p.id !== featuredPost.id) : posts;
 
   const canonicalUrl = category ? `${SITE_URL}/blog/category/${category}` : `${SITE_URL}/blog`;
   const title = category
@@ -43,7 +43,7 @@ export const BlogPage = () => {
   };
 
   return (
-    <>
+    <div className="blog-page">
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
@@ -59,100 +59,58 @@ export const BlogPage = () => {
 
       <Navbar />
 
-      <main className="bg-background min-h-screen">
-        {/* Hero */}
-        <section className="bg-gradient-to-b from-indigo-50 to-background dark:from-indigo-950/20 dark:to-background py-16 px-4">
-          <div className="max-w-5xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-black text-foreground tracking-tight">
-              Flowlio Blog
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Practical guides on project management, client relationships and automation —
-              for agencies and teams that use Flowlio to grow.
-            </p>
-          </div>
-        </section>
+      <main className="blog-container blog-index">
+        <header className="blog-header">
+          <h1>{category ? category : "Guides for running a service agency"}</h1>
+          <p>
+            How to handle clients, projects and billing as your agency grows.
+            Written by the team that builds Flowlio.
+          </p>
+        </header>
 
-        {/* Category pills */}
         {data?.categories && data.categories.length > 0 && (
-          <div className="max-w-6xl mx-auto px-4 mt-8 flex flex-wrap gap-2 justify-center">
-            <a
-              href="/blog"
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                !category ? "bg-indigo-600 text-white" : "bg-muted text-muted-foreground hover:bg-muted/70"
-              }`}
-            >
-              All
-            </a>
+          <nav className="blog-topics" aria-label="Blog topics">
+            <Link to="/blog" aria-current={!category ? "page" : undefined}>All articles</Link>
             {data.categories.map(({ category: c, count }) => (
-              <a
-                key={c}
-                href={`/blog/category/${c}`}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold capitalize transition-colors ${
-                  category === c ? "bg-indigo-600 text-white" : "bg-muted text-muted-foreground hover:bg-muted/70"
-                }`}
-              >
-                {c} <span className="opacity-70">({count})</span>
-              </a>
+              <Link key={c} to={`/blog/category/${c}`} aria-current={category === c ? "page" : undefined}>
+                {c} <span>{count}</span>
+              </Link>
             ))}
-          </div>
+          </nav>
         )}
 
-        <div className="max-w-6xl mx-auto px-4 py-12 grid lg:grid-cols-[1fr_280px] gap-12">
-          <div>
-            {isLoading ? (
-              <div className="flex justify-center py-24">
-                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-              </div>
-            ) : posts.length === 0 ? (
-              <div className="text-center py-24">
-                <p className="text-muted-foreground">No posts published yet — check back soon.</p>
-              </div>
-            ) : (
-              <>
-                {featuredPost && (
-                  <div className="mb-10">
-                    <BlogCard post={featuredPost} featured />
-                  </div>
-                )}
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {gridPosts.map((post) => (
-                    <BlogCard key={post.id} post={post} />
-                  ))}
-                </div>
-
-                {data && data.totalPages > 1 && (
-                  <div className="flex items-center justify-center gap-3 mt-12">
-                    <button
-                      onClick={() => handlePageChange(page - 1)}
-                      disabled={page <= 1}
-                      className="h-9 w-9 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:pointer-events-none"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <span className="text-sm text-muted-foreground font-medium">
-                      Page {page} of {data.totalPages}
-                    </span>
-                    <button
-                      onClick={() => handlePageChange(page + 1)}
-                      disabled={page >= data.totalPages}
-                      className="h-9 w-9 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:pointer-events-none"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
+        {isLoading ? (
+          <div className="blog-state" role="status">
+            <Loader2 className="h-7 w-7 animate-spin" aria-label="Loading articles" />
           </div>
+        ) : posts.length === 0 ? (
+          <div className="blog-state">
+            <p>No articles here yet.</p>
+            <Link to="/blog">See all articles</Link>
+          </div>
+        ) : (
+          <>
+            {featuredPost && <BlogCard post={featuredPost} featured />}
 
-          <BlogSidebar categories={data?.categories} mostViewed={data?.mostViewed} activeCategory={category} />
-        </div>
+            <div className="blog-list">
+              {listPosts.map((post) => (
+                <BlogCard key={post.id} post={post} />
+              ))}
+            </div>
+
+            {data && data.totalPages > 1 && (
+              <nav className="blog-pages" aria-label="Pages">
+                <button onClick={() => handlePageChange(page - 1)} disabled={page <= 1}>Newer articles</button>
+                <span>Page {page} of {data.totalPages}</span>
+                <button onClick={() => handlePageChange(page + 1)} disabled={page >= data.totalPages}>Older articles</button>
+              </nav>
+            )}
+          </>
+        )}
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 };
 
