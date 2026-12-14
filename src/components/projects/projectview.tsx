@@ -70,6 +70,7 @@ import { useFetchOrganizationUsers } from "@/hooks/usefetchorganizationusers";
 import { useUser } from "@/providers/user.provider";
 import { useTranslation } from "react-i18next";
 import { canViewInternalProjectFinancials } from "@/utils/projectFinancialAccess";
+import { openExternal } from "@/utils/sanitize";
 
 export const ProjectView = () => {
   const { t } = useTranslation();
@@ -339,7 +340,7 @@ export const ProjectView = () => {
   };
 
   const handleOpenInNewTab = (url: string) => {
-    window.open(url, "_blank");
+    openExternal(url);
   };
 
   // Comment handling functions

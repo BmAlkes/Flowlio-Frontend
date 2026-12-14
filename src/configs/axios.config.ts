@@ -1,5 +1,6 @@
 import { reportUiError, resetTelemetryScope } from "@/lib/telemetry";
 import ax, { AxiosError, CanceledError } from "axios";
+import { clearPrivateLocalData } from "@/utils/sessionPersistence.util";
 
 export const environment = process.env.NODE_ENV as "production" | "development";
 export type ErrorWithMessage = AxiosError<WithMessage>;
@@ -134,8 +135,7 @@ axios.interceptors.response.use(
       error.response?.data?.code === "SUBADMIN_DEACTIVATED"
     ) {
       // Force logout if sub admin is deactivated
-      localStorage.removeItem("auth-token");
-      localStorage.removeItem("user-session");
+      clearPrivateLocalData();
 
       // Redirect to login with specific message
       window.location.href = "/auth/signin?message=deactivated";

@@ -41,6 +41,7 @@ import { FileVersionHistoryModal } from "../common/fileversionhistorymodal";
 import { useUploadFileVersion } from "@/hooks/useuploadfileversion";
 import { toast } from "sonner";
 import { Attachment } from "@/types";
+import { openExternal } from "@/utils/sanitize";
 
 type TaskForMap = {
   id: string;
@@ -348,7 +349,7 @@ export const TaskDetailsModal: React.FC<TaskDetailsModalProps> = ({
                               className="w-8 h-8 p-0"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                window.open(attachment.url, "_blank");
+                                openExternal(attachment.url);
                               }}
                             >
                               <Eye className="w-4 h-4" />

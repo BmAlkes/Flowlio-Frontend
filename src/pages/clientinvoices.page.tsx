@@ -16,6 +16,7 @@ import { useUser } from "@/providers/user.provider";
 import { PageWrapper } from "@/components/common/pagewrapper";
 import { Stack } from "@/components/ui/stack";
 import { useTranslation } from "react-i18next";
+import { openExternal } from "@/utils/sanitize";
 
 const ClientInvoicesPage = () => {
   const { t, i18n } = useTranslation();
@@ -102,7 +103,7 @@ const ClientInvoicesPage = () => {
           {row.original.status?.toLowerCase() !== "paid" && row.original.paymentUrl && (
             <Button
               size="sm"
-              onClick={() => window.open(row.original.paymentUrl!, "_blank", "noopener,noreferrer")}
+              onClick={() => openExternal(row.original.paymentUrl)}
               className="bg-[#00A400] hover:bg-green-700 text-white"
             >
               <CreditCard className="h-4 w-4 me-1" />

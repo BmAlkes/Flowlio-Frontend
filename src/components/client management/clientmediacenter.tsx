@@ -36,6 +36,7 @@ import { useTranslation } from "react-i18next";
 import { useUser } from "@/providers/user.provider";
 import { DeleteMediaModal } from "./DeleteMediaModal";
 import { MediaReviewBadge, useReviewByFile } from "@/features/proofing/MediaBadge";
+import { openExternal } from "@/utils/sanitize";
 
 interface Project {
   id: string;
@@ -229,18 +230,18 @@ export const ClientMediaCenter: React.FC<ClientMediaCenterProps> = ({
         window.URL.revokeObjectURL(blobUrl);
         toast.success("Download started", { id: toastId });
       } else {
-        window.open(downloadUrl, "_blank");
+        openExternal(downloadUrl);
         toast.success("Opening in new tab...", { id: toastId });
       }
     } catch (error) {
       console.error("Download failed:", error);
-      window.open(file.fileUrl, "_blank");
+      openExternal(file.fileUrl);
       toast.success("Opening in new tab...", { id: toastId });
     }
   };
 
   const handleView = (file: MediaCenterItem): void => {
-    window.open(file.fileUrl, "_blank");
+    openExternal(file.fileUrl);
   };
 
   const handleDeleteClick = (file: MediaCenterItem) => {

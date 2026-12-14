@@ -156,3 +156,21 @@ export const shouldRedirectAfterLogin = (): boolean => {
 
   return !!(redirectFrom || lastVisited);
 };
+
+const PRIVATE_KEYS = ["auth-token", "user-session", "organizationId"];
+const PRIVATE_PREFIXES = ["ai_chats_"];
+
+/**
+ * Remove data that belongs to the signed-in person (auth leftovers and Lio chat history)
+ * so the next person on the same device cannot read it. Call on logout.
+ */
+export const clearPrivateLocalData = (): void => {
+  try {
+    PRIVATE_KEYS.forEach((key) => localStorage.removeItem(key));
+    Object.keys(localStorage)
+      .filter((key) => PRIVATE_PREFIXES.some((prefix) => key.startsWith(prefix)))
+      .forEach((key) => localStorage.removeItem(key));
+  } catch (error) {
+    console.error("Error clearing private local data:", error);
+  }
+};

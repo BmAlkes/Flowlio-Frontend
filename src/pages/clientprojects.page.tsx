@@ -33,6 +33,7 @@ import { useFetchProjectComments } from "@/hooks/usefetchprojectcomments";
 import { useCreateProjectComment } from "@/hooks/usecreateprojectcomment";
 import { useDeleteProjectComment } from "@/hooks/usedeleteprojectcomment";
 import { useTranslation } from "react-i18next";
+import { openExternal } from "@/utils/sanitize";
 
 const ClientProjectsPage = () => {
   const { t } = useTranslation();
@@ -285,7 +286,7 @@ const ClientProjectsPage = () => {
                     variant="outline"
                     className="bg-[#23B95D] hover:bg-[#23B95D]/80 rounded-md border-none cursor-pointer w-10 h-9 p-0"
                     onClick={() =>
-                      window.open(row.original.contractfile, "_blank")
+                      openExternal(row.original.contractfile)
                     }
                   >
                     <Download className="text-white size-5" />

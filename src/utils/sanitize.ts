@@ -23,3 +23,20 @@ export const sanitizeHTML = (html: string): string => {
     FORBID_ATTR: ["onerror", "onclick", "onload"],
   });
 };
+
+const OPENABLE_PROTOCOLS = ["http:", "https:", "blob:"];
+
+/**
+ * Opens a stored file or link in a new tab. Refuses javascript:/data: URLs and
+ * cuts the opener link, so the opened page cannot navigate this tab.
+ */
+export const openExternal = (url?: string | null): void => {
+  if (!url) return;
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (!OPENABLE_PROTOCOLS.includes(parsed.protocol)) return;
+    window.open(parsed.href, "_blank", "noopener,noreferrer");
+  } catch {
+    // Not a URL: nothing to open.
+  }
+};
