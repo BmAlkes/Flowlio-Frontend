@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { Footer } from "@/components/footer/footer";
 import { Box } from "@/components/ui/box";
 import { InsightsMetrics } from "@/components/user section/insights/insightsmetrics";
@@ -39,30 +39,9 @@ export const InsightsPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Business Analytics & Insights — Track Projects, Time & Revenue | Flowlio</title>
-        <meta name="description" content="Monitor project progress, team performance, invoice totals and billable hours — all in one real-time dashboard. Flowlio turns your business data into clear, actionable reports." />
-        <meta name="keywords" content="business analytics, project tracking software, team performance reports, time tracking analytics, invoice reporting, CRM insights, agency reporting tool" />
-        <link rel="canonical" href="https://flowlioapp.com/insights" />
-
-        {/* Open Graph */}
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Business Analytics & Insights | Flowlio" />
-        <meta property="og:description" content="See project progress, team performance, revenue and time in one real-time dashboard. Turn your business data into decisions." />
-        <meta property="og:url" content="https://flowlioapp.com/insights" />
-        <meta property="og:image" content="https://flowlioapp.com/og-image.png" />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Business Analytics & Insights | Flowlio" />
-        <meta name="twitter:description" content="See project progress, team performance, revenue and time in one real-time dashboard." />
-        <meta name="twitter:image" content="https://flowlioapp.com/og-image.png" />
-
-        {/* JSON-LD */}
-        <script type="application/ld+json">
-          {JSON.stringify(INSIGHTS_SCHEMA)}
-        </script>
-      </Helmet>
+      <PageSeo path="/insights">
+        <script type="application/ld+json">{JSON.stringify(INSIGHTS_SCHEMA)}</script>
+      </PageSeo>
 
       <Navbar />
       <Box className="relative w-full h-full mb-110 max-md:mb-240">

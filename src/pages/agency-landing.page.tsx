@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { useTranslation } from "react-i18next";
 import "@/features/agency-landing/i18n";
 import "@/features/agency-landing/landing.css";
@@ -27,6 +28,13 @@ export default function AgencyLandingPage() {
     if (lang && (LANGUAGES as readonly string[]).includes(lang) && lang !== language) void i18n.changeLanguage(lang);
   }, [lang, language, i18n]);
 
+  // /agencias is the Portuguese address. Without ?lang it opens in Portuguese, unless the visitor
+  // already chose a language other than the English default. Only on arrival, so the switcher still works.
+  const portuguese = useLocation().pathname.startsWith("/agencias");
+  useEffect(() => {
+    if (portuguese && !lang && language === "en") void i18n.changeLanguage("pt");
+  }, []);
+
   const niche = params.get("nicho");
   const validNiche = niche && (NICHES as readonly string[]).includes(niche) ? niche : null;
 
@@ -37,18 +45,12 @@ export default function AgencyLandingPage() {
     return `/auth/signup${query ? `?${query}` : ""}`;
   }, [params]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.title = t("agencyLanding.meta.title");
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previous = meta?.content;
-    if (meta) meta.content = t("agencyLanding.meta.description");
-    return () => { if (meta && previous !== undefined) meta.content = previous; };
-  }, [t, language]);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   useLandingMotion(root, language);
 
   return <div ref={root} className="al-root">
+    <PageSeo path={portuguese ? "/agencias" : "/agencies"} title={t("agencyLanding.meta.title")} description={t("agencyLanding.meta.description")} />
     <Nav signup={signup} />
     <main>
       <Hero niche={validNiche} signup={signup} />

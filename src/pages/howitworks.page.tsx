@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { Link } from "react-router";
 import { ArrowRight, Check, CheckCircle2, Play, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/user section/navbar/navbar";
@@ -115,11 +115,7 @@ export default function HowItWorksPage() {
 
   return (
     <div className="hiw" ref={root}>
-      <Helmet>
-        <title>How Flowlio works: from first lead to approved delivery</title>
-        <meta name="description" content="See how agencies run a client job in Flowlio: win the lead, plan the project with Lio, run the work, get the client's approval and keep them informed." />
-        <link rel="canonical" href="https://flowlioapp.com/how-it-works" />
-      </Helmet>
+      <PageSeo path="/how-it-works" />
       <ShowcaseSchema features={availableFeatures} useCases={availableUseCases} />
       <Navbar />
 

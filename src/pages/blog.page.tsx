@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { PageSeo, SITE_URL } from "@/components/seo/PageSeo";
 import { Link, useParams, useSearchParams } from "react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Loader2 } from "lucide-react";
 import { Navbar } from "@/components/user section/navbar/navbar";
@@ -9,8 +9,6 @@ import { BlogCta } from "@/components/blog/BlogCta";
 import { BlogListSchema } from "@/components/blog/BlogSchema";
 import { useBlogPosts } from "@/hooks/useBlog";
 import "./blog.css";
-
-const SITE_URL = "https://flowlioapp.com";
 
 export const BlogPage = () => {
   const { category } = useParams<{ category?: string }>();
@@ -29,11 +27,11 @@ export const BlogPage = () => {
   const gridPosts = featuredPost ? posts.filter((p) => p.id !== featuredPost.id) : posts;
 
   const canonicalUrl = category ? `${SITE_URL}/blog/category/${category}` : `${SITE_URL}/blog`;
-  const title = category
-    ? `${category[0].toUpperCase()}${category.slice(1)} Articles — Flowlio Blog`
-    : "Blog Flowlio — Project Management, CRM & Client Workflow Insights";
-  const description =
-    "Practical guides on project management, client relationships, invoicing and automation — from the team building Flowlio.";
+  // The main blog page uses the title and description in src/seo/pages.json; a category page names its topic.
+  const title = category ? `${category[0].toUpperCase()}${category.slice(1)} Articles | Flowlio Blog` : undefined;
+  const description = category
+    ? `Flowlio articles about ${category.replace(/-/g, " ")}: practical guides for agencies and freelancers.`
+    : undefined;
 
   const handlePageChange = (newPage: number) => {
     setSearchParams((prev) => {
@@ -46,16 +44,7 @@ export const BlogPage = () => {
 
   return (
     <div className="blog-page">
-      <Helmet>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      <PageSeo path="/blog" title={title} description={description} canonical={canonicalUrl} />
 
       {posts.length > 0 && <BlogListSchema posts={posts} />}
 

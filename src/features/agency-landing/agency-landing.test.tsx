@@ -2,6 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router";
+import { HelmetProvider } from "react-helmet-async";
 import i18n from "@/configs/i18n.config";
 import pt from "@/locales/agency-landing/pt.json";
 import en from "@/locales/agency-landing/en.json";
@@ -30,7 +31,7 @@ beforeEach(() => { vi.spyOn(window, "scrollTo").mockImplementation(() => undefin
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 function page(path = "/agencias") {
-  return render(<MemoryRouter initialEntries={[path]}><AgencyLandingPage /></MemoryRouter>);
+  return render(<HelmetProvider><MemoryRouter initialEntries={[path]}><AgencyLandingPage /></MemoryRouter></HelmetProvider>);
 }
 
 it("has the same copy structure in every language", () => {
