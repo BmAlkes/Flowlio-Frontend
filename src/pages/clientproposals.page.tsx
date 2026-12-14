@@ -32,6 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { openExternal } from "@/utils/sanitize";
 
 interface Proposal {
   id: string;
@@ -104,7 +105,7 @@ const ClientProposalsPage = () => {
 
   const handleDownload = async (proposal: Proposal) => {
     if (proposal.proposalData?.isManual && proposal.proposalData?.fileUrl) {
-      window.open(proposal.proposalData.fileUrl, "_blank");
+      openExternal(proposal.proposalData.fileUrl);
       return;
     }
     

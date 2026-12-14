@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { openExternal } from "@/utils/sanitize";
 
 interface Proposal {
   id: string;
@@ -117,7 +118,7 @@ const OrgProposalsPage = () => {
 
   const handleDownload = async (proposal: Proposal) => {
     if (proposal.proposalData?.isManual && proposal.proposalData?.fileUrl) {
-      window.open(proposal.proposalData.fileUrl, "_blank");
+      openExternal(proposal.proposalData.fileUrl);
       return;
     }
 

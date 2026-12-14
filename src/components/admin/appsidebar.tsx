@@ -57,6 +57,7 @@ import { cloneElement } from "react";
 import { Flex } from "../ui/flex";
 import { authClient } from "@/providers/user.provider";
 import { toast } from "sonner";
+import { clearPrivateLocalData } from "@/utils/sessionPersistence.util";
 
 const renderIcon = (icon: NavItem["icon"], className?: string) => {
   if (icon) {
@@ -91,10 +92,8 @@ export const AppSidebar: FC<AppSidebarProps> = ({ navItems, ...props }) => {
       // Remove all queries to prevent refetching
       queryClient.removeQueries();
 
-      // Clear any localStorage items (if any)
-      localStorage.removeItem("auth-token");
-      localStorage.removeItem("user-session");
-      localStorage.removeItem("organizationId");
+      // Clear auth leftovers and this person's Lio chat history from the device
+      clearPrivateLocalData();
 
       // Sign out from Better Auth (this handles server-side session cleanup)
       const result = await authClient.signOut();

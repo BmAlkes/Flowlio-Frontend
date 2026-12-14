@@ -17,6 +17,7 @@ import { format } from "date-fns";
 import { FileVersion } from "@/types";
 import { useFetchFileVersions } from "@/hooks/usefetchfileversions";
 import { cn } from "@/lib/utils";
+import { openExternal } from "@/utils/sanitize";
 
 interface FileVersionHistoryModalProps {
   fileName: string;
@@ -124,7 +125,7 @@ export const FileVersionHistoryModal: React.FC<FileVersionHistoryModalProps> = (
                         variant="outline"
                         size="sm"
                         className="h-8 w-8 p-0 rounded-full"
-                        onClick={() => window.open(version.url, "_blank")}
+                        onClick={() => openExternal(version.url)}
                         title="Preview"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />

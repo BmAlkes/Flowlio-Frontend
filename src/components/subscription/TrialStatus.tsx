@@ -5,6 +5,7 @@ import { Clock, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient, useUser } from "@/providers/user.provider";
 import { useSubscriptionStatus } from "@/hooks/usesubscription";
+import { clearPrivateLocalData } from "@/utils/sessionPersistence.util";
 
 /** Subscription status of the signed-in organization member; other roles have no organization subscription. */
 function useOrganizationSubscription() {
@@ -51,6 +52,7 @@ export function TrialEndedGate() {
   const signOut = async () => {
     await queryClient.cancelQueries();
     queryClient.clear();
+    clearPrivateLocalData();
     await authClient.signOut().catch(() => undefined);
     navigate("/auth/signin", { replace: true });
   };

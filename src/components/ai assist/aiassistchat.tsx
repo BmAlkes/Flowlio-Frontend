@@ -21,6 +21,7 @@ import { useEffect } from "react";
 import { ImageGenerationModal } from "./ImageGenerationModal";
 import { ProposalGeneratorModal } from "./ProposalGeneratorModal";
 import welcomeIcon from "/dashboard/ailogocircleicon.svg";
+import { openExternal } from "@/utils/sanitize";
 
 const content = [
   {
@@ -406,7 +407,7 @@ const ChatBox: React.FC<{
                                 } catch (error) {
                                   console.error("Download failed:", error);
                                   // Fallback: open in new tab
-                                  window.open(msg.imageUrl!, "_blank");
+                                  openExternal(msg.imageUrl);
                                 }
                               }}
                               className="absolute top-1 right-1 bg-card/90 hover:bg-background text-foreground hover:text-foreground p-1.5 rounded-full shadow-lg border border-border transition-all duration-200 cursor-pointer"

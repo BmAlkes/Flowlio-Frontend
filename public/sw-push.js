@@ -25,7 +25,14 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = event.notification.data?.url || "/";
+  // Only ever navigate inside Flowlio, whatever URL a push carries.
+  let url = "/";
+  try {
+    const target = new URL(event.notification.data?.url || "/", self.location.origin);
+    if (target.origin === self.location.origin) url = target.href;
+  } catch {
+    url = "/";
+  }
 
   event.waitUntil(
     self.clients

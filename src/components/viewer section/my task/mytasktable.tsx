@@ -27,6 +27,7 @@ import { useAllTimeEntries } from "@/hooks/useAllTimeEntries";
 import { useFetchProjectComments } from "@/hooks/usefetchprojectcomments";
 import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
+import { openExternal } from "@/utils/sanitize";
 
 export type Data = {
   id: string;
@@ -435,7 +436,7 @@ export const MyTaskTable = ({ filteredTasks }: MyTaskTableProps) => {
                             <div
                               key={attachment.id}
                               className="relative group rounded-xl overflow-hidden border border-border aspect-video bg-muted cursor-pointer"
-                              onClick={() => window.open(attachment.url, "_blank")}
+                              onClick={() => openExternal(attachment.url)}
                             >
                               <img
                                 src={attachment.url}
@@ -485,7 +486,7 @@ export const MyTaskTable = ({ filteredTasks }: MyTaskTableProps) => {
                                     size="sm"
                                     className="w-7 h-7 p-0 cursor-pointer"
                                     title="View"
-                                    onClick={() => window.open(attachment.url, "_blank")}
+                                    onClick={() => openExternal(attachment.url)}
                                   >
                                     <Eye className="w-3.5 h-3.5" />
                                   </Button>
