@@ -91,6 +91,7 @@
     "create_lead": "Registrar lead",
     "log_time": "Registrar horas",
     "reschedule_event": "Reprogramar evento",
+    "update_event": "Actualizar evento",
     "delete_event": "Cancelar evento",
     "create_project": "Crear proyecto",
     "add_client_note": "Añadir nota al cliente",
@@ -210,5 +211,6 @@
   "confirmMessage": "Revisé este mensaje y autorizo enviarlo por email al cliente.",
   "internalNote": "Interno · el cliente no lo ve",
   "emailedTo": "Email al cliente",
-  "removesEvent": "Lo quita de tu agenda"
+  "removesEvent": "Lo quita de tu agenda",
+  "noDescription": "Sin descripción"
 }

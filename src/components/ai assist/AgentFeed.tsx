@@ -45,6 +45,7 @@ export function AgentTurn({run,latest,onConfirm,onRefresh,onCancel}:{run:AgentRu
 // Edits the server would reject keep the confirm button off
 const ready=(action:AgentAction)=>action.type==='create_event'?action.endHour>action.startHour&&!!action.title.trim()
  :action.type==='reschedule_event'?action.endHour>action.startHour
+ :action.type==='update_event'?!!action.title.trim()
  :action.type==='create_lead'?!!action.name.trim()&&/^\S+@\S+\.\S+$/.test(action.email.trim())
  :action.type==='create_project'?!!action.name.trim()&&!(action.startDate&&action.endDate&&action.startDate>action.endDate)
  :action.type==='add_client_note'?!!action.content.trim()
@@ -74,6 +75,7 @@ function ActionCard({run,index,action,legacy,onConfirm}:{run:AgentRun;index:numb
   case 'create_lead':return[current.name,[current.email,current.phone,current.businessIndustry,current.followUpAt?t('agent.followupOn',{date:when(current.followUpAt)}):null]];
   case 'log_time':return[sourceTitle(current.taskId)??current.taskId,[day(current.date),t('agent.duration',{hours:Math.floor(current.minutes/60),minutes:String(current.minutes%60).padStart(2,'0')}),short(current.description)]];
   case 'reschedule_event':return[sourceTitle(current.eventId)??current.eventId,[`→ ${day(current.date)}`,`${hour(current.startHour)} – ${hour(current.endHour)}`]];
+  case 'update_event':return[current.title,[short(current.description)||t('agent.noDescription')]];
   case 'delete_event':return[sourceTitle(current.eventId)??current.eventId,[t('agent.removesEvent')]];
   case 'create_project':return[current.name,[current.clientId?sourceTitle(current.clientId):null,range(current.startDate,current.endDate),short(current.description)]];
   case 'add_client_note':return[sourceTitle(current.clientId)??current.clientId,[t(`agent.interactionTypes.${current.interactionType}`),short(current.content),t('agent.internalNote')]];
@@ -98,7 +100,7 @@ function ActionEditor({action,run,index,disabled,onChange}:{action:AgentAction;r
  const {t}=useTranslation();const id=`agent-action-${index}`;
  return <fieldset disabled={disabled} className="ai-action-editor">
   {'title'in action&&<label className="block text-xs">{t('agent.title')}<Input className="mt-1" value={action.title} maxLength={160} onChange={e=>onChange({...action,title:e.target.value})}/></label>}
-  {'description'in action&&<label className="block text-xs">{t('agent.description')}<Textarea className="mt-1" value={action.description} maxLength={action.type==='log_time'?500:action.type==='create_event'?2000:4000} onChange={e=>onChange({...action,description:e.target.value})}/></label>}
+  {'description'in action&&<label className="block text-xs">{t('agent.description')}<Textarea className="mt-1" value={action.description} maxLength={action.type==='log_time'?500:action.type==='create_event'||action.type==='update_event'?2000:4000} onChange={e=>onChange({...action,description:e.target.value})}/></label>}
   {'assignedTo'in action&&<><label className="block text-xs" htmlFor={`${id}-assignee`}>{t('agent.assignee')}</label><select id={`${id}-assignee`} className={selectClass} value={action.assignedTo??''} onChange={e=>onChange({...action,assignedTo:e.target.value||null})}><option value="">{t('agent.unassigned')}</option>{run.members.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select><div className="grid grid-cols-2 gap-2">{(['startDate','endDate'] as const).map(field=><label key={field} className="text-xs min-w-0">{t(`agent.${field}`)}<Input type="date" className="mt-1 max-w-full" value={action[field]??''} onChange={e=>onChange({...action,[field]:e.target.value||null})}/></label>)}</div></>}
   {action.type==='create_task'&&<label className="block text-xs">{t('agent.hours')}<Input className="mt-1" type="number" min={0} max={10000} step="0.25" value={action.estimatedHours??''} onChange={e=>onChange({...action,estimatedHours:e.target.value===''?null:Number(e.target.value)})}/></label>}
   {action.type==='followup'&&<><label className="block text-xs">{t('agent.followupDate')}<Input className="mt-1" value={action.date} onChange={e=>onChange({...action,date:e.target.value})}/></label><label className="block text-xs">{t('agent.note')}<Textarea className="mt-1" value={action.note} maxLength={2000} onChange={e=>onChange({...action,note:e.target.value})}/></label></>}

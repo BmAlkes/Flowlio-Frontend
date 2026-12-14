@@ -34,6 +34,7 @@ export type AgentAction =
   | {type:'create_lead';name:string;email:string;phone:string|null;businessIndustry:string|null;note:string|null;followUpAt:string|null}
   | {type:'log_time';taskId:string;date:string;minutes:number;description:string}
   | {type:'reschedule_event';eventId:string;date:string;startHour:number;endHour:number}
+  | {type:'update_event';eventId:string;title:string;description:string}
   | {type:'delete_event';eventId:string}
   | {type:'create_project';name:string;description:string;clientId:string|null;startDate:string|null;endDate:string|null}
   | {type:'add_client_note';clientId:string;interactionType:InteractionType;content:string}

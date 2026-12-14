@@ -91,6 +91,7 @@
     "create_lead": "הוספת ליד",
     "log_time": "רישום שעות",
     "reschedule_event": "שינוי מועד אירוע",
+    "update_event": "עדכון אירוע",
     "delete_event": "ביטול אירוע",
     "create_project": "יצירת פרויקט",
     "add_client_note": "הוספת הערה ללקוח",
@@ -210,5 +211,6 @@
   "confirmMessage": "בדקתי את ההודעה ואני מאשר/ת לשלוח אותה ללקוח באימייל.",
   "internalNote": "פנימי · הלקוח לא רואה",
   "emailedTo": "אימייל ללקוח",
-  "removesEvent": "מסיר אותו מהיומן שלך"
+  "removesEvent": "מסיר אותו מהיומן שלך",
+  "noDescription": "ללא תיאור"
 }
