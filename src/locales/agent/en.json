@@ -91,6 +91,7 @@
     "create_lead": "Add lead",
     "log_time": "Log time",
     "reschedule_event": "Reschedule event",
+    "update_event": "Update event",
     "delete_event": "Cancel event",
     "create_project": "Create project",
     "add_client_note": "Add client note",
@@ -240,5 +241,7 @@
   "confirmMessage": "I reviewed this message and authorize emailing it to the client.",
   "internalNote": "Internal · the client does not see it",
   "emailedTo": "Email to the client",
-  "removesEvent": "Removes it from your calendar"
+  "removesEvent": "Removes it from your calendar",
+  "noDescription": "No description",
+  "keepsDescription": "Keeps the current description"
 }
