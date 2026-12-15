@@ -212,5 +212,6 @@
   "internalNote": "Interno · el cliente no lo ve",
   "emailedTo": "Email al cliente",
   "removesEvent": "Lo quita de tu agenda",
-  "noDescription": "Sin descripción"
+  "noDescription": "Sin descripción",
+  "keepsDescription": "Mantiene la descripción actual"
 }

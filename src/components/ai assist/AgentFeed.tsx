@@ -45,7 +45,7 @@ export function AgentTurn({run,latest,onConfirm,onRefresh,onCancel}:{run:AgentRu
 // Edits the server would reject keep the confirm button off
 const ready=(action:AgentAction)=>action.type==='create_event'?action.endHour>action.startHour&&!!action.title.trim()
  :action.type==='reschedule_event'?action.endHour>action.startHour
- :action.type==='update_event'?!!action.title.trim()
+ :action.type==='update_event'?action.title===undefined||!!action.title.trim()
  :action.type==='create_lead'?!!action.name.trim()&&/^\S+@\S+\.\S+$/.test(action.email.trim())
  :action.type==='create_project'?!!action.name.trim()&&!(action.startDate&&action.endDate&&action.startDate>action.endDate)
  :action.type==='add_client_note'?!!action.content.trim()
@@ -75,7 +75,7 @@ function ActionCard({run,index,action,legacy,onConfirm}:{run:AgentRun;index:numb
   case 'create_lead':return[current.name,[current.email,current.phone,current.businessIndustry,current.followUpAt?t('agent.followupOn',{date:when(current.followUpAt)}):null]];
   case 'log_time':return[sourceTitle(current.taskId)??current.taskId,[day(current.date),t('agent.duration',{hours:Math.floor(current.minutes/60),minutes:String(current.minutes%60).padStart(2,'0')}),short(current.description)]];
   case 'reschedule_event':return[sourceTitle(current.eventId)??current.eventId,[`→ ${day(current.date)}`,`${hour(current.startHour)} – ${hour(current.endHour)}`]];
-  case 'update_event':return[current.title,[short(current.description)||t('agent.noDescription')]];
+  case 'update_event':return[current.title??sourceTitle(current.eventId)??current.eventId,[current.description===undefined?t('agent.keepsDescription'):short(current.description)||t('agent.noDescription')]];
   case 'delete_event':return[sourceTitle(current.eventId)??current.eventId,[t('agent.removesEvent')]];
   case 'create_project':return[current.name,[current.clientId?sourceTitle(current.clientId):null,range(current.startDate,current.endDate),short(current.description)]];
   case 'add_client_note':return[sourceTitle(current.clientId)??current.clientId,[t(`agent.interactionTypes.${current.interactionType}`),short(current.content),t('agent.internalNote')]];

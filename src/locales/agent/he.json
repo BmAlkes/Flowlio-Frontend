@@ -212,5 +212,6 @@
   "internalNote": "פנימי · הלקוח לא רואה",
   "emailedTo": "אימייל ללקוח",
   "removesEvent": "מסיר אותו מהיומן שלך",
-  "noDescription": "ללא תיאור"
+  "noDescription": "ללא תיאור",
+  "keepsDescription": "התיאור הנוכחי נשמר"
 }

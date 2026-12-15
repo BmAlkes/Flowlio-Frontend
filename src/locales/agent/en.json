@@ -242,5 +242,6 @@
   "internalNote": "Internal · the client does not see it",
   "emailedTo": "Email to the client",
   "removesEvent": "Removes it from your calendar",
-  "noDescription": "No description"
+  "noDescription": "No description",
+  "keepsDescription": "Keeps the current description"
 }
