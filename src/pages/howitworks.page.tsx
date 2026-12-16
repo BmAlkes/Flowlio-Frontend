@@ -16,7 +16,7 @@ const availableUseCases = useCases.filter((useCase) => hasVideo(useCase.videoId)
 const videoById = (id: string) => availableFeatures.find((feature) => feature.id === id);
 
 type Video = { videoId: string; title: string; duration?: string };
-const overview: Video = { videoId: "tuhGvLdxhVw", title: "The Flowlio overview" };
+const overview: Video = { videoId: "OcRjwPOZgbs", title: "The Flowlio overview" };
 const LIO = "/dashboard/lio/lio-hello-still.webp";
 const shot = (name: string) => `/landing/en/${name}.webp`;
 
