@@ -16,7 +16,17 @@ const availableUseCases = useCases.filter((useCase) => hasVideo(useCase.videoId)
 const videoById = (id: string) => availableFeatures.find((feature) => feature.id === id);
 
 type Video = { videoId: string; title: string; duration?: string };
-const overview: Video = { videoId: "tuhGvLdxhVw", title: "The Flowlio overview" };
+const overview: Video = { videoId: "OcRjwPOZgbs", title: "The Flowlio overview" };
+const OVERVIEW_POINTS = [
+  "Manage leads, clients and sales pipelines with CRM",
+  "Create AI-powered business proposals",
+  "Organize projects, tasks and timelines",
+  "Manage your calendar and team workload",
+  "Track working hours and productivity",
+  "Collaborate with clients through a dedicated client portal",
+  "Create invoices, manage payments and track revenue",
+  "Generate reports and spot project risks with Lio, our AI assistant",
+];
 const LIO = "/dashboard/lio/lio-hello-still.webp";
 const shot = (name: string) => `/landing/en/${name}.webp`;
 
@@ -202,16 +212,23 @@ export default function HowItWorksPage() {
               <h2 id="tour-title">See it in motion.</h2>
               <p>Short screen recordings of the real product. Start with the overview, or pick the part of Flowlio you want to see.</p>
             </div>
-            <button className="hiw-video main" onClick={() => setVideo(overview)} data-reveal="">
-              <span className="hiw-video-media">
+            <div className="hiw-video main" data-reveal="">
+              <button className="hiw-video-media" onClick={() => setVideo(overview)} aria-label={`Watch ${overview.title}`}>
                 <Thumb videoId={overview.videoId} title={overview.title} />
                 <span className="hiw-video-play"><Play size={22} fill="currentColor" /></span>
-              </span>
-              <span className="hiw-video-text">
-                <strong>{overview.title}</strong>
+              </button>
+              <div className="hiw-video-text">
                 <small>Full overview</small>
-              </span>
-            </button>
+                <strong>{overview.title}</strong>
+                <p className="hiw-overview-lead">From your first lead to your final payment, manage your entire business in one intelligent workspace. Spend less time switching between tools and more time growing your business.</p>
+                <ul className="hiw-overview-list">
+                  {OVERVIEW_POINTS.map((point) => (
+                    <li key={point}><Check size={16} aria-hidden="true" /> {point}</li>
+                  ))}
+                </ul>
+                <p className="hiw-overview-tag">One platform. One workspace. A better way to run your business.</p>
+              </div>
+            </div>
 
             <div className="hiw-library-bar" data-reveal="">
               <div className="hiw-filters" role="group" aria-label="Filter videos by area">

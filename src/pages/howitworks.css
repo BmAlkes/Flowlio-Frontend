@@ -107,6 +107,16 @@
 .hiw-video.main .hiw-video-text strong { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.02em; line-height: 1.15; }
 .hiw-video-text small { font-size: 14px; color: #8fb0ba; font-variant-numeric: tabular-nums; }
 .hiw-video.main { margin-bottom: 56px; }
+.hiw-video.main { align-items: center; }
+.hiw-video.main .hiw-video-text { gap: 10px; }
+.hiw-video.main > .hiw-video-media:hover .hiw-thumb-img { transform: scale(1.03); }
+.hiw-video.main > .hiw-video-media:hover .hiw-video-play { transform: scale(1.08); }
+.hiw-video.main > .hiw-video-media:focus-visible { outline: 2px solid #6fd0e8; outline-offset: 3px; }
+.hiw-overview-lead { font-size: 16px; line-height: 1.6; color: #a8c3cc; }
+.hiw-overview-list { display: grid; gap: 8px; margin-block: 4px; }
+.hiw-overview-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.45; color: #dcebef; }
+.hiw-overview-list svg { flex: none; margin-top: 2px; color: #6fd0e8; }
+.hiw-overview-tag { font-size: 15px; font-weight: 600; color: #fff; }
 .hiw-video-cat { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6fd0e8; }
 
 /* Feature library: filters, and cards for videos still being recorded */
