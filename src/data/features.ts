@@ -37,7 +37,7 @@ export const features: Feature[] = [
     title: "Create & Manage Projects",
     description: "Set up a project in seconds, assign team members, define milestones and track every phase from kick-off to delivery.",
     category: "Projects",
-    videoId: "abEVtIjgIK4",
+    videoId: "ytD1rM96EIY",
     duration: "1:45",
     uploadDate: "2024-11-01",
   },
