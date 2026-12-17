@@ -38,7 +38,7 @@ export const features: Feature[] = [
     description: "Set up a project in seconds, assign team members, define milestones and track every phase from kick-off to delivery.",
     category: "Projects",
     videoId: "ytD1rM96EIY",
-    duration: "1:45",
+    duration: "0:47",
     uploadDate: "2024-11-01",
   },
   {
@@ -74,7 +74,7 @@ export const features: Feature[] = [
     description: "Drag deals through custom stages, set close-date targets and get a real-time total of your projected revenue at a glance.",
     category: "CRM",
     videoId: "9YNiRhWD2Bc",
-    duration: "2:00",
+    duration: "0:41",
     uploadDate: "2024-11-15",
   },
   {
@@ -128,7 +128,7 @@ export const features: Feature[] = [
     description: "Turn tracked hours and approved quotes into a professional invoice in one click. Customise branding, add taxes and send directly by email.",
     category: "Billing",
     videoId: "kdzceGiME24",
-    duration: "2:05",
+    duration: "0:41",
     uploadDate: "2024-11-27",
   },
   {
@@ -164,7 +164,7 @@ export const features: Feature[] = [
     description: "Give each client their own branded portal where they can view project progress, approve deliverables, download files and message your team.",
     category: "Client Portal",
     videoId: "_4nAEIGpTH4",
-    duration: "2:20",
+    duration: "0:53",
     uploadDate: "2024-12-08",
   },
   {
