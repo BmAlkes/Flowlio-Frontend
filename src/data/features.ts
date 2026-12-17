@@ -73,7 +73,7 @@ export const features: Feature[] = [
     title: "Visual Sales Pipeline",
     description: "Drag deals through custom stages, set close-date targets and get a real-time total of your projected revenue at a glance.",
     category: "CRM",
-    videoId: "xP6L68CMIW0",
+    videoId: "9YNiRhWD2Bc",
     duration: "2:00",
     uploadDate: "2024-11-15",
   },
