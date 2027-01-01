@@ -16,38 +16,38 @@ export const TeamMember2 = () => {
       <Box className="bg-[url(/home/grid.png)] bg-contain bg-center bg-no-repeat z-10 w-full h-[40rem] absolute top-10 max-sm:top-0 left-0"></Box>
 
       <Center ref={headingRef} className="p-2 flex-col gap-2 text-5xl font-[100] max-sm:text-2xl text-white text-center  ">
-        <h1>
+        <h2>
           A Team That
           <span className="text-[#F98618] font-semibold "> Works </span>
           With You,
-        </h1>
-        <h1>Not Just For You</h1>
+          <span className="block">Not Just For You</span>
+        </h2>
       </Center>
 
       <Center ref={contentRef} className="max-md:flex-col">
         <img
           src="/home/calenderimg.svg"
-          alt="calender"
+          alt="Flowlio calendar with events and meetings"
+          loading="lazy"
           className="size-120 max-sm:size-72 z-20"
         />
         <Box className="bg-[#4E43C3] w-md h-[22rem] max-lg:w-full max-md:h-full p-2 max-sm:mt-10 z-20 rounded-2xl">
           <Center className="bg-[#6255FA] flex-col w-full h-full p-4 rounded-2xl overflow-hidden">
             <Center className="gap-5 flex-col text-start items-start w-full max-sm:mt-10">
               <Flex className="gap-0 w-60 max-sm:w-full">
-                <h1 className="text-white font-[100] text-5xl max-sm:text-3xl">
-                  Meet the Minds Behind
-                  <span className="text-[#F98618] text-5xl max-sm:text-3xl font-semibold ms-1">
-                    Dotvizion
+                <h3 className="text-white font-[100] text-5xl max-sm:text-3xl">
+                  Your Team in One
+                  <span className="text-[#F98618] text-5xl max-sm:text-3xl font-semibold ms-2">
+                    Calendar
                   </span>
-                </h1>
+                </h3>
               </Flex>
 
-              <h1 className="text-white text-[17px] font-extralight w-sm leading-5 text-start max-lg:w-full">
-                Our leadership team brings together decades of hands-on
-                experience in product innovation, strategic collaboration, and
-                flawless execution—fully committed to helping your business
-                operate smarter, faster, and more efficiently.
-              </h1>
+              <p className="text-white text-[17px] font-extralight w-sm leading-5 text-start max-lg:w-full">
+                See deadlines, meetings and events next to the projects they
+                belong to. Flowlio syncs both ways with Google Calendar, so a
+                change in one shows up in the other.
+              </p>
 
               <Button
                 onClick={() => {

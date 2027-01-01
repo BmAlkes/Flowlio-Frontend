@@ -14,7 +14,6 @@ const content: WIFContent = {
     sub: "Flowlio combines project management and CRM so agencies, freelancers, and service businesses work with more control and less chaos.",
     cta1: "Try Flowlio for Free",
     cta2: "See how it works",
-    trust: "Trusted by teams in 40+ countries · 4.9/5 from 1,200+ reviews",
     dashboardGreeting: "Good morning, Alex — here's what's happening with your projects today.",
     dashboardStats: [
       { label: "Active projects", value: "12" },
@@ -124,7 +123,6 @@ const content: WIFContent = {
         name: "Enterprise",
         price: "$12",
         period: "per user / month",
-        badge: "⭐ Most popular",
         featured: true,
         items: [
           "Unlimited projects",

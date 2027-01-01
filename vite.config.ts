@@ -36,6 +36,7 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
+    manifest: true, // read, then deleted, by scripts/prerender-seo.mjs
     minify: 'terser',
     terserOptions: {
       compress: {

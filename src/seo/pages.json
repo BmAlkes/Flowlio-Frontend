@@ -110,13 +110,6 @@
     "intro": "Project progress, team performance, revenue and time in one real-time dashboard.",
     "sections": []
   },
-  "/support": {
-    "title": "Support | Flowlio",
-    "description": "Get help with Flowlio: contact the support team, report a problem or ask a question about your account.",
-    "h1": "Flowlio support",
-    "intro": "Contact the Flowlio team for help with your account.",
-    "sections": []
-  },
   "/privacy-policy": {
     "title": "Privacy Policy | Flowlio",
     "description": "How Flowlio collects, uses and protects your personal data.",
