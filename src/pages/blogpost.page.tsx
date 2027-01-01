@@ -16,6 +16,14 @@ import "./blog.css";
 
 const SITE_URL = "https://flowlioapp.com";
 
+/** The address when it is an http(s) page on another site; undefined for anything else. */
+function externalUrl(value?: string | null) {
+  if (!value || !URL.canParse(value)) return undefined;
+  const { protocol, hostname } = new URL(value);
+  const ownSite = hostname === "flowlioapp.com" || hostname.endsWith(".flowlioapp.com");
+  return /^https?:$/.test(protocol) && !ownSite ? value : undefined;
+}
+
 export const BlogPostPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data, isLoading, isError } = useBlogPost(slug);
@@ -55,7 +63,7 @@ export const BlogPostPage = () => {
   const url = `${SITE_URL}/blog/${post.slug}`;
   // A custom canonical is only for posts first published on another site. On this site the post's own
   // address is the right one: a canonical to a page that does not exist keeps the post out of Google.
-  const canonical = post.canonicalUrl && !/^(https?:\/\/(www\.)?flowlioapp\.com|\/)/i.test(post.canonicalUrl) ? post.canonicalUrl : url;
+  const canonical = externalUrl(post.canonicalUrl) ?? url;
   const pageTitle = post.metaTitle || post.title;
   const pageDescription = post.metaDescription || post.excerpt || "";
   const ogImage = post.ogImage || post.coverImage;
