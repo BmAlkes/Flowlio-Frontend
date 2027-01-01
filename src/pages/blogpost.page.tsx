@@ -53,6 +53,9 @@ export const BlogPostPage = () => {
   }
 
   const url = `${SITE_URL}/blog/${post.slug}`;
+  // A custom canonical is only for posts first published on another site. On this site the post's own
+  // address is the right one: a canonical to a page that does not exist keeps the post out of Google.
+  const canonical = post.canonicalUrl && !/^(https?:\/\/(www\.)?flowlioapp\.com|\/)/i.test(post.canonicalUrl) ? post.canonicalUrl : url;
   const pageTitle = post.metaTitle || post.title;
   const pageDescription = post.metaDescription || post.excerpt || "";
   const ogImage = post.ogImage || post.coverImage;
@@ -65,7 +68,7 @@ export const BlogPostPage = () => {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         {post.metaKeywords && <meta name="keywords" content={post.metaKeywords} />}
-        <link rel="canonical" href={post.canonicalUrl || url} />
+        <link rel="canonical" href={canonical} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         {ogImage && <meta property="og:image" content={ogImage} />}

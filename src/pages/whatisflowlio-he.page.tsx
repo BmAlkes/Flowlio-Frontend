@@ -14,7 +14,6 @@ const content: WIFContent = {
     sub: "Flowlio משלבת ניהול פרויקטים ו-CRM כדי שסוכנויות, פרילנסרים ועסקי שירות יעבדו עם יותר שליטה ופחות כאוס.",
     cta1: "נסה את Flowlio בחינם",
     cta2: "ראה איך זה עובד",
-    trust: "צוותים ביותר מ-40 מדינות · 4.9/5 מיותר מ-1,200 ביקורות",
     dashboardGreeting: "בוקר טוב, Alex — הנה מה שקורה עם הפרויקטים שלך היום.",
     dashboardStats: [
       { label: "פרויקטים פעילים", value: "12" },
@@ -124,7 +123,6 @@ const content: WIFContent = {
         name: "Enterprise",
         price: "$12",
         period: "למשתמש / לחודש",
-        badge: "⭐ הכי פופולרי",
         featured: true,
         items: [
           "פרויקטים ללא הגבלה",
