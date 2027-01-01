@@ -2,7 +2,7 @@
 // canonical, Open Graph tags, structured data and a readable summary, so search engines and link
 // previews get the page without running JavaScript. Also writes sitemap.xml with the blog posts.
 // The app replaces the summary when it starts (see the [data-seo] cleanup in src/main.tsx).
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,34 @@ const BLOG_API = (process.env.BLOG_API_URL || "https://api.flowlioapp.com/api").
 
 const pages = JSON.parse(await readFile(join(ROOT, "src/seo/pages.json"), "utf8"));
 const template = await readFile(join(DIST, "index.html"), "utf8");
+
+// Each page's own code is loaded by the router, so the browser would only find it after running the
+// main bundle. Listing it in the HTML lets both download together.
+const PAGE_FILES = { "/": "home", "/how-it-works": "howitworks", "/pricing": "pricing", "/blog": "blog", "/agencies": "agency-landing", "/agencias": "agency-landing", "/workflow": "workflow", "/insights": "insights", "/privacy-policy": "privacypolicy", "/terms-of-service": "termsofservice" };
+const PAGE_IMAGES = { "/": "/home/blocks2.png", "/workflow": "/workflow/workflow-bg2.png", "/insights": "/workflow/workflow-bg2.png" };
+const manifest = JSON.parse(await readFile(join(DIST, ".vite/manifest.json"), "utf8"));
+await rm(join(DIST, ".vite"), { recursive: true });
+function preloads(path) {
+  const page = PAGE_FILES[path] || (path.startsWith("/blog/") && "blogpost");
+  const files = new Set();
+  const styles = new Set();
+  const visit = (key) => {
+    const chunk = manifest[key];
+    if (!chunk || files.has(chunk.file)) return;
+    files.add(chunk.file);
+    chunk.css?.forEach((file) => styles.add(file));
+    chunk.imports?.forEach(visit);
+  };
+  if (page) {
+    if (!manifest[`src/pages/${page}.page.tsx`]) throw new Error(`prerender-seo: no built file for the page ${path} (src/pages/${page}.page.tsx)`);
+    visit(`src/pages/${page}.page.tsx`);
+  }
+  return [
+    PAGE_IMAGES[path] && `<link rel="preload" href="${PAGE_IMAGES[path]}" as="image" />`,
+    ...[...files].filter((file) => !template.includes(`/${file}"`)).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+    ...[...styles].filter((file) => !template.includes(`/${file}"`)).map((file) => `<link rel="preload" crossorigin href="/${file}" as="style" />`),
+  ].filter(Boolean);
+}
 
 const escape = (value = "") =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -59,6 +87,7 @@ function head({ path, title, description, keywords, canonical, lang, ogLocale, o
     `<meta name="twitter:description" content="${escape(description)}" data-seo />`,
     `<meta name="twitter:image" content="${escape(image)}" data-seo />`,
     ...schemas.map(jsonLd),
+    ...preloads(path),
     STYLE,
     routeCheck(path),
   ];
@@ -155,7 +184,7 @@ for (const post of posts) {
   written.push({ path, lastmod: post.publishedAt?.slice(0, 10) || null });
 }
 
-const priority = (path) => (path === "/" ? "1.0" : path.startsWith("/blog/") ? "0.7" : ["/privacy-policy", "/terms-of-service", "/support"].includes(path) ? "0.3" : "0.8");
+const priority = (path) => (path === "/" ? "1.0" : path.startsWith("/blog/") ? "0.7" : ["/privacy-policy", "/terms-of-service"].includes(path) ? "0.3" : "0.8");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${written.map(({ path, lastmod }) => {
