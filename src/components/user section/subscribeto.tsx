@@ -32,14 +32,15 @@ export const SubscribeTo = () => {
   const navigate = useNavigate();
 
   return (
-    <Box className="p-14 w-full h-full bg-[url(/home/material.png)] bg-cover bg-center bg-no-repeat max-sm:p-10">
+    <Box className="p-14 w-full h-full bg-[url(/home/material.webp)] bg-cover bg-center bg-no-repeat max-sm:p-10">
       <Flex className="px-4 justify-between items-center w-full mx-auto max-w-5xl max-lg:flex-col max-sm:px-0 mb-4">
         <Flex className="max-w-4xl flex-col gap-0 items-start max-sm:items-center leading-2 text-white font-[200] text-4xl max-sm:text-xl max-sm:text-center">
-          <h1>Streamline Your </h1>
-          <h1>
-            Content Creation with
-            <span className="font-semibold"> Ease</span>
-          </h1>
+          <h2>
+            Run Your Agency
+            <span className="block">
+              From <span className="font-semibold">One Place</span>
+            </span>
+          </h2>
         </Flex>
 
         <Stack className="max-w-4xl max-sm:w-full">

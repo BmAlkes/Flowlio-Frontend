@@ -18,8 +18,9 @@ export const Hero = () => {
   useEffect(() => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    tl.from(headingRef.current, { opacity: 0, y: 30, duration: 0.9 })
-      .from(descRef.current, { opacity: 0, y: 20, duration: 0.7 }, "-=0.4")
+    // The heading and text only slide: fading them in would delay the first paint of the page's main content.
+    tl.from(headingRef.current, { y: 30, duration: 0.9 })
+      .from(descRef.current, { y: 20, duration: 0.7 }, "<")
       .from(ctaRef.current, { opacity: 0, y: 15, duration: 0.5 }, "-=0.3")
       .from(imageRef.current, { opacity: 0, y: 40, scale: 0.97, duration: 1 }, "-=0.4");
 
@@ -34,7 +35,7 @@ export const Hero = () => {
       <Center className="items-center justify-center text-center gap-2">
         <img
           src="/home/dotvizion.svg"
-          alt="logo"
+          alt="Dotvizion"
           className="size-36"
           onClick={() => navigate("https://www.dotvizion.com")}
         />
@@ -46,26 +47,22 @@ export const Hero = () => {
       <Center className="-mt-2 px-2 relative z-[40]">
         <Stack className="text-center max-sm:w-full justify-between items-center">
           <div ref={headingRef}>
-            <Box className="max-w-2xl max-sm:w-full text-6xl max-sm:text-3xl font-[100] text-[#333333]">
-              Work
-              <span className="text-[#F98618] font-semibold"> Better,</span> Track
-              Faster, Grow Stronger
-            </Box>
+            <h1 className="max-w-3xl max-sm:w-full text-6xl max-sm:text-3xl font-[100] text-[#333333]">
+              <span className="text-[#F98618] font-semibold">CRM</span> and project
+              management for agencies
+            </h1>
           </div>
 
           <div ref={descRef}>
             <Box className="w-xl max-sm:w-full mt-4 font-normal text-foreground text-[16px] max-sm:text-[16px] leading-relaxed">
-              Flowlio is a comprehensive work management and productivity platform
-              designed to help individuals, teams, and organizations streamline
-              their workflow processes, manage tasks and projects, track time, and
-              synchronize with Google Calendar.
+              Flowlio is one workspace for the whole client job: win the lead,
+              plan the project, run the work, get the client's approval and send
+              the invoice.
             </Box>
             <Box className="w-xl max-sm:w-full mt-3 font-normal text-muted-foreground text-[15px] leading-relaxed">
-              Our platform enables you to create and manage tasks, organize
-              projects, track work hours with precision, and seamlessly sync
-              calendar events with Google Calendar through bidirectional
-              synchronization. Flowlio also provides AI-enhanced insights to
-              optimize your workflow efficiency and boost team performance.
+              Keep your sales pipeline, projects, tasks, tracked hours and
+              invoices together, with two-way Google Calendar sync and Lio, an AI
+              assistant that drafts project plans and creates tasks for you.
             </Box>
           </div>
 
@@ -82,13 +79,13 @@ export const Hero = () => {
           <div ref={imageRef} className="relative max-sm:mt-10 w-full gap-0 px-2">
             <img
               src="/home/robo.svg"
-              alt="hero"
+              alt=""
               className="size-34 absolute right-16 -top-18 max-sm:hidden"
             />
-            <img src="/home/dash.png" alt="hero" className="w-full max-w-4xl mt-8" />
+            <img src="/home/dash.webp" alt="Flowlio dashboard with clients, projects, tracked hours and pending tasks" className="w-full max-w-4xl mt-8" />
             <img
               src="/home/brain.svg"
-              alt="hero"
+              alt=""
               className="size-35 absolute bottom-64 -left-11 max-sm:hidden"
             />
           </div>
