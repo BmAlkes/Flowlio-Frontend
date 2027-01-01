@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import {
   ArrowRight, Check, X, FolderKanban, CheckSquare, Users, Clock,
-  FileText, Sparkles,  BarChart2, Zap, Star, Monitor, Laptop,
+  FileText, Sparkles,  BarChart2, Zap, Monitor, Laptop,
   Building2, TrendingUp, DollarSign, BarChart3, Calendar,
 } from "lucide-react";
 import { Navbar } from "@/components/user section/navbar/navbar";
@@ -20,7 +20,6 @@ export interface WIFContent {
     sub: string;
     cta1: string;
     cta2: string;
-    trust: string;
     dashboardGreeting: string;
     dashboardStats: { label: string; value: string }[];
   };
@@ -417,29 +416,13 @@ export const WhatIsFlowlioTemplate = ({ c }: { c: WIFContent }) => {
               <p className="text-base sm:text-lg mb-8 leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
                 {c.hero.sub}
               </p>
-              <div className="flex flex-wrap gap-3 mb-10">
+              <div className="flex flex-wrap gap-3">
                 <button className="wif-btn-teal" onClick={() => navigate("/pricing")}>
                   {c.hero.cta1} <ArrowRight size={14} />
                 </button>
                 <a href="#what-is" className="wif-btn-ghost-dark">
                   {c.hero.cta2}
                 </a>
-              </div>
-              {/* Trust row */}
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  {["#0D9488","#7C3AED","#EA580C","#1D4ED8"].map((color, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 flex items-center justify-center text-white font-bold" style={{ background: color, borderColor: "#07091A", fontSize: 10 }}>
-                      {["A","B","C","D"][i]}
-                    </div>
-                  ))}
-                </div>
-                <div>
-                  <div className="flex gap-0.5 mb-0.5">
-                    {[0,1,2,3,4].map((i) => <Star key={i} size={10} fill="#F59E0B" color="#F59E0B" />)}
-                  </div>
-                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)" }}>{c.hero.trust}</div>
-                </div>
               </div>
             </div>
 
